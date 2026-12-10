@@ -862,8 +862,7 @@
         // 🔒 ADMIN PANEL - URUTAN ITEM TOTAL FIX + CREATOR
         // ============================================================
         
-        let ADMIN_PASSWORD = null;
-        let ADMIN_SECRET_KEY = null;
+        let ADMIN_TOKEN = null; // token sesi dari server (password TIDAK ada di browser)
         let db = null;
         let loginAttempts = 0;
         let lockoutUntil = 0;
@@ -950,11 +949,7 @@
                 const res = await fetch('/api/config');
                 if (!res.ok) throw new Error(`HTTP ${res.status}: Server error`);
                 const config = await res.json();
-                if (!config.admin || !config.admin.password) throw new Error('Password not found!');
-                if (config.admin.password === '') throw new Error('Password is empty!');
-                
-                ADMIN_PASSWORD = config.admin.password;
-                ADMIN_SECRET_KEY = config.admin.secretKey;
+                if (!config.firebase || !config.firebase.apiKey) throw new Error('Firebase config not found!');
                 configLoaded = true;
                 
                 console.log("✅ Config loaded from server!");
@@ -966,13 +961,10 @@
                 document.getElementById("dbStatusText").textContent = "✅ Database connected";
                 document.getElementById("dbStatus").style.borderColor = "rgba(46,213,115,0.3)";
                 
-                const sessionSecret = localStorage.getItem("admin_secret");
-                if (sessionSecret && sessionSecret !== ADMIN_SECRET_KEY) {
-                    localStorage.removeItem("admin_session");
-                    localStorage.removeItem("admin_secret");
-                    console.log("🔄 Old session cleared");
-                }
-                checkSession();
+                // bersihkan sisa sesi versi lama
+                localStorage.removeItem("admin_session");
+                localStorage.removeItem("admin_secret");
+                await checkSession();
                 
             } catch(e) {
                 console.error("❌ Failed to load config:", e);
@@ -1017,31 +1009,41 @@
             }
         }
         
-        function checkSession() {
-            if (!configLoaded || !ADMIN_PASSWORD) {
-                console.warn('⚠️ Password belum di-load dari server!');
-                return;
-            }
-            const session = localStorage.getItem("admin_session");
-            const sessionSecret = localStorage.getItem("admin_secret");
-            if (session === "true" && sessionSecret === ADMIN_SECRET_KEY && db) {
-                loginForm.style.display = "none";
-                adminPanel.classList.add("active");
-                isLoggedIn = true;
-                loadStats();
-                loadMaintenanceStatus();
-                loadItems();
-                console.log("✅ Session restored");
-            } else if (session === "true" && sessionSecret !== ADMIN_SECRET_KEY) {
-                localStorage.removeItem("admin_session");
-                localStorage.removeItem("admin_secret");
-                console.log("🔄 Auto-logout: Secret key changed!");
-                showToast("🔒 Password changed! Please login again.", 'warning');
+        async function enterPanel() {
+            isLoggedIn = true;
+            loginForm.style.display = "none";
+            adminPanel.classList.add("active");
+            await loadStats();
+            await loadMaintenanceStatus();
+            await loadItems();
+        }
+        
+        async function checkSession() {
+            if (!configLoaded) return;
+            const token = localStorage.getItem("admin_token");
+            if (!token || !db) return;
+            try {
+                const res = await fetch('/api/admin-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.valid) {
+                    ADMIN_TOKEN = token;
+                    await enterPanel();
+                    console.log("✅ Session restored");
+                } else {
+                    localStorage.removeItem("admin_token");
+                    if (res.status === 401) showToast("🔒 Session expired. Please login again.", 'warning');
+                }
+            } catch (e) {
+                console.error("Session check failed:", e);
             }
         }
         
         loginBtn.addEventListener("click", async () => {
-            if (!configLoaded || !ADMIN_PASSWORD) {
+            if (!configLoaded) {
                 showToast("⚠️ Config belum siap! Refresh halaman.", 'error');
                 return;
             }
@@ -1050,28 +1052,54 @@
                 return;
             }
             const inputPassword = adminPassword.value;
-            if (inputPassword === ADMIN_PASSWORD) {
-                loginAttempts = 0;
-                isLoggedIn = true;
-                loginForm.style.display = "none";
-                adminPanel.classList.add("active");
-                localStorage.setItem("admin_session", "true");
-                localStorage.setItem("admin_secret", ADMIN_SECRET_KEY);
-                showToast("✅ Login successful!");
-                await loadStats();
-                await loadMaintenanceStatus();
-                await loadItems();
-            } else {
-                loginAttempts++;
-                const remaining = MAX_LOGIN_ATTEMPTS - loginAttempts;
-                showToast(`❌ Wrong password! ${remaining} attempts remaining.`, 'error');
-                if (loginAttempts >= MAX_LOGIN_ATTEMPTS) {
-                    lockoutUntil = Date.now() + LOCKOUT_TIME;
-                    showToast("🔒 Too many attempts. Locked for 5 minutes.", 'error');
+            if (!inputPassword) {
+                showToast("⚠️ Masukkan password dulu.", 'warning');
+                return;
+            }
+            
+            const originalHTML = loginBtn.innerHTML;
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Checking...';
+            
+            try {
+                const res = await fetch('/api/admin-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: inputPassword })
+                });
+                const data = await res.json().catch(() => ({}));
+                
+                if (res.ok && data.success && data.token) {
+                    loginAttempts = 0;
+                    ADMIN_TOKEN = data.token;
+                    localStorage.setItem("admin_token", data.token);
+                    adminPassword.value = "";
+                    showToast("✅ Login successful!");
+                    await enterPanel();
+                } else if (res.status === 401) {
+                    loginAttempts++;
+                    const remaining = MAX_LOGIN_ATTEMPTS - loginAttempts;
+                    showToast(`❌ Wrong password! ${remaining} attempts remaining.`, 'error');
+                    if (loginAttempts >= MAX_LOGIN_ATTEMPTS) {
+                        lockoutUntil = Date.now() + LOCKOUT_TIME;
+                        showToast("🔒 Too many attempts. Locked for 5 minutes.", 'error');
+                    }
+                    adminPassword.value = "";
+                    adminPassword.focus();
+                } else if (res.status === 429) {
+                    showToast("🔒 Terlalu banyak percobaan. Coba lagi nanti.", 'error');
+                } else if (res.status === 500) {
+                    showToast("⚠️ ADMIN_PASSWORD belum diset di Vercel (Environment Variables).", 'error');
+                } else {
+                    showToast("⚠️ " + (data.error || ("Server error " + res.status)), 'error');
                 }
+            } catch (e) {
+                console.error(e);
+                showToast("⚠️ Tidak bisa menghubungi server.", 'error');
+            } finally {
+                loginBtn.innerHTML = originalHTML;
+                loginBtn.disabled = false;
                 updateLoginAttempts();
-                adminPassword.value = "";
-                adminPassword.focus();
             }
         });
         
@@ -1089,8 +1117,8 @@
             loginForm.style.display = "block";
             adminPanel.classList.remove("active");
             adminPassword.value = "";
-            localStorage.removeItem("admin_session");
-            localStorage.removeItem("admin_secret");
+            ADMIN_TOKEN = null;
+            localStorage.removeItem("admin_token");
             showToast("👋 Logged out");
         });
         
