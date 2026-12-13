@@ -1311,6 +1311,8 @@ async function saveSubscription(token, on) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, on, lang: currentLanguage })
     });
+    const info = res.ok ? null : await res.json().catch(() => null);
+    if (info && info.error) throw new Error(info.error);
     if (!res.ok) throw new Error(res.status === 404 ? '/api/subscribe belum ada (404)' : '/api/subscribe error ' + res.status + ', cek FIREBASE_SERVICE_ACCOUNT dan log Vercel');
 }
 
