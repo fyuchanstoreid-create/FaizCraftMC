@@ -603,6 +603,46 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     return a;
   }
 
+  // Unduh semua: menjalankan unduhan tiap file satu per satu (link situs luar tetap dibuka satu-satu)
+  function downloadAllButton(files, t) {
+    var rows = files.querySelectorAll('.frow'), list = [];
+    data.f.forEach(function (f, i) {
+      var a = rows[i] && rows[i].querySelector('a.btn');
+      if (a && f.u.local) list.push({ f: f, a: a });
+    });
+    if (list.length < 2) return null;
+    var label = (lang === 'id' ? 'Unduh semua' : 'Download all') + ' (' + list.length + ' file)';
+    var btn = el('a', 'btn big'); btn.href = '#';
+    var lbl = el('span', 'lbl'), ic = icon('fa-download'), tx = el('span', null, label);
+    lbl.appendChild(ic); lbl.appendChild(tx); btn.appendChild(lbl);
+    var ref = { a: btn, ic: ic, tx: tx, t: { dl: label, locked: t.locked } };
+    lockRefs.push(ref); paintLock(ref);
+    var running = false;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!unlocked) return nudgeLock(t);
+      if (running) return;
+      running = true;
+      var n = 0;
+      function finish() { running = false; btn.classList.remove('work'); ic.className = 'fas fa-download'; tx.textContent = label; }
+      function next() {
+        if (!btn.isConnected) return;
+        if (n >= list.length) return finish();
+        var item = list[n++];
+        ic.className = 'fas fa-circle-notch spin'; tx.textContent = t.starting + ' ' + n + '/' + list.length;
+        if (item.f.st) {
+          item.a.classList.remove('done'); item.a.click(); wait(item.a);
+        } else {
+          var x = document.createElement('a'); x.href = item.f.u.href; x.download = fileName(item.f.u);
+          document.body.appendChild(x); x.click(); x.remove(); setTimeout(next, 1500);
+        }
+      }
+      function wait(a) { setTimeout(function () { if (a.classList.contains('work')) wait(a); else next(); }, 800); }
+      btn.classList.add('work'); next();
+    });
+    return btn;
+  }
+
   // Kunci unduhan: tombol sponsor diklik 5 kali (tiap klik membuka link sponsor), lalu tombol unduh terbuka.
   function sponsorBox(t) {
     var box = el('div', 'sponsor' + (unlocked ? ' ok' : '')); sponsorRef = box;
@@ -766,6 +806,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
         row.appendChild(tx); row.appendChild(dlButton(f, i, 'sm', t)); files.appendChild(row);
       });
       body.appendChild(files);
+      var all = downloadAllButton(files, t); if (all) body.appendChild(all);
     }
 
     // transparansi tujuan unduhan + peringatan file hilang
