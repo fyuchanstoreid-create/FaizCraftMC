@@ -510,7 +510,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
   function icon(cls) { return el('i', 'fas ' + cls); }
   var app = document.getElementById('app'), app2 = document.getElementById('app2'), adslot = document.getElementById('adslot');
   // Iklan banner dijalankan di dalam iframe terpisah supaya skrip iklan tidak mengganggu tombol unduh.
-  var AD_SANDBOX = true;   // ubah ke false bila iklan tidak tampil di dalam iframe terkunci
+  var AD_SANDBOX = false;   // ubah ke false bila iklan tidak tampil di dalam iframe terkunci
   var AD_HTML = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body>'
     + '<scr' + 'ipt>atOptions = {\'key\' : \'68a7921eefd690e820781f2f084aff44\', \'format\' : \'iframe\', \'height\' : 50, \'width\' : 320, \'params\' : {}};</scr' + 'ipt>'
     + '<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/68a7921eefd690e820781f2f084aff44"></scr' + 'ipt></body></html>';
@@ -525,7 +525,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     document.getElementById('adbox').appendChild(f);
   }
   var saveRef = null;
-  var SPONSOR_URL = 'https://arwf.org/4/522fbeac79e6dcc40cc557f9e60674e8', SPONSOR_NEED = 5, sponsorCount = 0, unlocked = false, lockRefs = [], failRef = null, sponsorRef = null;
+  var SPONSOR_URL = 'https://araplhn.org/4/0d0752c125f42b101878da775a273611', SPONSOR_NEED = 5, sponsorCount = 0, unlocked = false, lockRefs = [], failRef = null, sponsorRef = null;
   try { sponsorCount = Math.min(SPONSOR_NEED, parseInt(sessionStorage.getItem('fc_sp') || '0', 10) || 0); unlocked = sponsorCount >= SPONSOR_NEED; } catch (e) {}
   function saveSp() { try { sessionStorage.setItem('fc_sp', String(sponsorCount)); } catch (e) {} }
   function clearAll() { lockRefs = []; failRef = null; sponsorRef = null; saveRef = null;
