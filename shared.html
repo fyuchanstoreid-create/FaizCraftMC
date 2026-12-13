@@ -151,8 +151,6 @@
         .rec-rate{color:var(--orange);font-weight:700}
         .rec-dl{color:var(--muted)}
 
-        .toast{position:fixed;bottom:110px;right:30px;background:#1e1f2e;padding:.8rem 1.5rem;border-radius:50px;color:#fff;z-index:2500;animation:slideInRight .3s ease;border-left:4px solid var(--green);font-size:.85rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
-        .toast.error{border-left-color:var(--red)}
         @keyframes slideInRight{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
 
         @media (min-width:1025px) and (min-height:900px){.detail-side{position:sticky;top:5rem}}
@@ -170,13 +168,37 @@
             .rec-section{margin-top:2.2rem}
             .rec-card{flex-basis:62%}
             .rec-nav{display:none}
-            .toast{bottom:110px;right:15px;font-size:.75rem;padding:.6rem 1.2rem}
         }
         @media (prefers-reduced-motion:reduce){
             .bg-animation,.particle,.detail-layout,.rec-section,.toast{animation:none}
             *{transition-duration:.01ms!important}
         }
-    </style>
+    /* ===== Notifikasi di web (toast) ===== */
+.toast-stack {
+    position: fixed; z-index: 3000; top: calc(72px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    width: min(360px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+    --tone: #2ed573; position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
+    padding: 12px 12px 15px; border-radius: 20px; color: #fff; pointer-events: auto;
+    background: rgba(24, 26, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.toast.error { --tone: #ff4757; }
+.toast.new-item { --tone: #ffa502; }
+.toast-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--tone); color: #12141f; font-size: 1.05rem; }
+.toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.toast-body strong { font-size: 0.86rem; }
+.toast-body span { opacity: 0.75; }
+.toast-close { flex-shrink: 0; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; }
+.toast-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tone); transform-origin: left; animation: toastBar 4.5s linear forwards; }
+.toast.leaving { opacity: 0; transform: translateY(-12px); transition: opacity 0.25s, transform 0.25s; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-18px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes toastBar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } .toast-bar { display: none; } }
+
+</style>
 </head>
 <body class="detail-open">
 
@@ -242,11 +264,35 @@ function sanitizeHTML(str) {
 function safeEscape(str) { return sanitizeHTML(str); }
 
 function showToast(msg, isErr = false) {
+    let stack = document.getElementById("toastStack");
+    if (!stack) {
+        stack = document.createElement("div");
+        stack.id = "toastStack";
+        stack.className = "toast-stack";
+        stack.setAttribute("aria-live", "polite");
+        document.body.appendChild(stack);
+    }
+    const tone = isErr ? "error" : "success";
+    const icon = { success: "fa-check", error: "fa-triangle-exclamation", "new-item": "fa-circle-info" }[tone];
+    const title = { success: ["Success", "Berhasil"], error: ["Oops", "Gagal"], "new-item": ["Note", "Perhatian"] }[tone][currentLanguage === "id" ? 1 : 0];
+    // Ikon sudah ada di kartu, jadi emoji di depan/belakang teks dibuang
+    const text = String(msg).replace(/^(?:⚠️|✅|⏳|❌|🔒|👋|🔧|📌|⬆️|⬇️|🔄)\s*|\s*✅$/gu, "");
+
     const toast = document.createElement("div");
-    toast.className = `toast ${isErr ? "error" : ""}`;
-    toast.innerHTML = `<i class="fas ${isErr ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${safeEscape(msg)}`;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
+    toast.className = `toast ${tone}`;
+    toast.innerHTML = `
+        <span class="toast-icon"><i class="fas ${icon}"></i></span>
+        <span class="toast-body"><strong>${title}</strong><span>${safeEscape(text)}</span></span>
+        <button type="button" class="toast-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <span class="toast-bar"></span>`;
+    const close = () => {
+        toast.classList.add("leaving");
+        setTimeout(() => toast.remove(), 250);
+    };
+    toast.querySelector(".toast-close").addEventListener("click", close);
+    stack.appendChild(toast);
+    if (stack.children.length > 3) stack.firstElementChild.remove();
+    setTimeout(close, 4500);
 }
 
 // ============================================================
