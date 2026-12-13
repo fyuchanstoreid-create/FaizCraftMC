@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faizcraftmc.my.id/sitemap.xml
+Sitemap: https://www.faizcraftmc.my.id/sitemap.xml
