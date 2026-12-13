@@ -54,7 +54,8 @@ export default async function handler(req, res) {
     // Batasi hanya dari domain sendiri (sama seperti feedback.js)
     const host = String(req.headers.host || '').split(':')[0].toLowerCase();
     const origin = req.headers.origin;
-    const allowedHosts = ['faizcraftmc.vercel.app', 'localhost', '127.0.0.1'];
+    // Izinkan domain produksi resmi dan host lokal untuk pengembangan.
+    const allowedHosts = ['www.faizcraftmc.my.id', 'localhost', '127.0.0.1'];
     if (origin) {
         let originHost = '';
         try { originHost = new URL(origin).hostname.toLowerCase(); } catch (_) {}
