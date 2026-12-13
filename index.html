@@ -324,7 +324,8 @@ const translations = {
         notifOn: "Notifications are on.", notifWait: "Please wait...",
         notifDenied: "Notifications are blocked. Allow them in your browser's site settings.",
         notifUnsupported: "This browser doesn't support notifications. Open in Chrome (iPhone: Add to Home Screen first).",
-        notifFail: "Couldn't change notifications. Try again.",
+        notifAllowed: "Notifications allowed ✅", notifTurnedOff: "Notifications turned off",
+        notifLocalOnly: "Allowed, but new pack notifications aren't connected to the server yet.",
         byCreator: "by"
     },
     id: {
@@ -348,7 +349,8 @@ const translations = {
         notifOn: "Notifikasi aktif.", notifWait: "Sebentar...",
         notifDenied: "Notifikasi diblokir. Izinkan lewat pengaturan situs di browser.",
         notifUnsupported: "Browser ini belum mendukung notifikasi. Buka di Chrome (iPhone: Tambahkan ke Layar Utama dulu).",
-        notifFail: "Gagal mengubah notifikasi. Coba lagi.",
+        notifAllowed: "Notifikasi diizinkan ✅", notifTurnedOff: "Notifikasi dimatikan",
+        notifLocalOnly: "Sudah diizinkan, tapi notif pack baru belum tersambung ke server.",
         byCreator: "oleh"
     }
 };
@@ -1277,28 +1279,45 @@ function showTutorialList() {
 const VAPID_KEY = "ISI_VAPID_KEY_DI_SINI";
 const NOTIF_KEY = "faizcraftmc_push_on";
 
-function pushSupported() {
-    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && firebase.messaging.isSupported();
+const TOKEN_KEY = "faizcraftmc_push_token";
+let notifBusy = false;
+
+function notifSupported() {
+    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 }
 
-async function getPushToken() {
+function isNotifOn() {
+    return notifSupported() && Notification.permission === 'granted' && localStorage.getItem(NOTIF_KEY) === '1';
+}
+
+async function getPushRegistration() {
     const reg = await navigator.serviceWorker.register('/push-sw.js', { scope: '/push/' });
     if (!reg.active) {
-        await new Promise(resolve => {
+        await new Promise((resolve, reject) => {
             const sw = reg.installing || reg.waiting;
-            sw.addEventListener('statechange', () => { if (sw.state === 'activated') resolve(); });
+            const timer = setTimeout(() => reject(new Error('service worker timeout')), 10000);
+            const check = () => { if (sw.state === 'activated') { clearTimeout(timer); resolve(); } };
+            sw.addEventListener('statechange', check);
+            check();
         });
     }
-    return firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    return reg;
 }
 
-async function saveSubscription(token, on, welcome) {
+async function saveSubscription(token, on) {
     const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, on, welcome, lang: currentLanguage })
+        body: JSON.stringify({ token, on, lang: currentLanguage })
     });
     if (!res.ok) throw new Error('subscribe ' + res.status);
+}
+
+// Daftarkan HP ini ke server supaya dapat notif pack baru
+async function registerPush(reg) {
+    const token = await firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    await saveSubscription(token, true);
+    localStorage.setItem(TOKEN_KEY, token);
 }
 
 function updateNotifUI(statusKey) {
@@ -1307,31 +1326,64 @@ function updateNotifUI(statusKey) {
     if (!toggle || !status) return;
     const t = translations[currentLanguage];
     document.getElementById('notifLabel').innerText = t.notifLabel;
-    let supported = false;
-    try { supported = pushSupported(); } catch (e) {}
+    const supported = notifSupported();
     const denied = supported && Notification.permission === 'denied';
-    const on = supported && !denied && localStorage.getItem(NOTIF_KEY) === '1';
+    const on = isNotifOn();
     toggle.checked = on;
-    toggle.disabled = !supported || statusKey === 'notifWait';
-    status.textContent = t[statusKey || (!supported ? 'notifUnsupported' : denied ? 'notifDenied' : on ? 'notifOn' : 'notifOff')];
+    let key = statusKey;
+    if (!key) {
+        if (!supported) key = 'notifUnsupported';
+        else if (denied) key = 'notifDenied';
+        else if (!on) key = 'notifOff';
+        else key = localStorage.getItem(TOKEN_KEY) ? 'notifOn' : 'notifLocalOnly';
+    }
+    status.textContent = t[key];
 }
 
 async function setNotifications(on) {
-    updateNotifUI('notifWait');
+    const toggle = document.getElementById('notifToggle');
+    if (notifBusy) { toggle.checked = !on; return; }
+    const t = translations[currentLanguage];
+
+    if (!notifSupported()) {
+        updateNotifUI();
+        showToast(t.notifUnsupported, true);
+        return;
+    }
+
+    notifBusy = true;
     try {
         if (on) {
-            if (await Notification.requestPermission() !== 'granted') { updateNotifUI(); return; }
-            await saveSubscription(await getPushToken(), true, true);
+            const permission = await Notification.requestPermission();
+            if (permission !== 'granted') {
+                updateNotifUI();
+                if (permission === 'denied') showToast(t.notifDenied, true);
+                return;
+            }
             localStorage.setItem(NOTIF_KEY, '1');
+            updateNotifUI('notifWait');
+            toggle.checked = true;
+            showToast(t.notifAllowed);
+            const reg = await getPushRegistration();
+            await reg.showNotification('FaizCraftMC', { body: t.notifAllowed, icon: '/favicon.png' });
+            await registerPush(reg);
         } else {
-            await saveSubscription(await getPushToken(), false, false);
             localStorage.removeItem(NOTIF_KEY);
+            updateNotifUI();
+            showToast(t.notifTurnedOff);
+            const token = localStorage.getItem(TOKEN_KEY);
+            localStorage.removeItem(TOKEN_KEY);
+            const reg = await getPushRegistration();
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) await sub.unsubscribe();
+            if (token) await saveSubscription(token, false);
         }
-        updateNotifUI();
     } catch (e) {
         console.error('Push error:', e);
-        updateNotifUI('notifFail');
+    } finally {
+        notifBusy = false;
     }
+    updateNotifUI();
 }
 
 function initNotifications() {
@@ -1339,7 +1391,7 @@ function initNotifications() {
     toggle.addEventListener('change', () => setNotifications(toggle.checked));
     updateNotifUI();
     // Token bisa berganti, jadi disegarkan tiap buka web
-    if (toggle.checked) getPushToken().then(tk => saveSubscription(tk, true, false)).catch(() => {});
+    if (isNotifOn()) getPushRegistration().then(registerPush).then(() => updateNotifUI()).catch(e => console.error('Push error:', e));
 }
 
 // Minta server cek pack baru / yang diedit, lalu muat ulang kalau ada perubahan
