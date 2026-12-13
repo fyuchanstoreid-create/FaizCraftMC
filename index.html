@@ -14,7 +14,6 @@
     <meta property="og:site_name" content="FaizCraftMC Marketplace">
     <title>FaizCraftMC Marketplace</title>
     <meta name="description" content="Download addon, texture pack, world, skin, dan mashups terbaru di FaizCraftMC Marketplace.">
-    <meta name="monetag" content="fbf82b7109e3498e057df1baac0bdf25">
     <meta name="monetag" content="582a4d4a08d31c498419544b6d4848b3">
     <link rel="icon" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.png">
@@ -1019,7 +1018,7 @@ const CATEGORIES = [
     { id: "mashup", name: { en: "Mashups", id: "Mashup" }, icon: "fas fa-code-branch" }
 ];
 
-// Item yang diedit di admin panel tampil di "Update" selama sekian hari
+// Item yang dicentang "Masukkan ke kategori Update" di admin panel tampil di "Update"
 const UPDATE_SHOW_DAYS = 7;
 function getUpdatedTime(item) {
     const u = item.updatedAt;
@@ -1028,7 +1027,8 @@ function getUpdatedTime(item) {
     return typeof u === 'number' ? u : (Date.parse(u) || 0);
 }
 function isRecentlyUpdated(item) {
-    return Date.now() - getUpdatedTime(item) < UPDATE_SHOW_DAYS * 86400000;
+    // Masuk "Update" hanya kalau dicentang di admin panel
+    return item.inUpdate === true;
 }
 
 function renderCategories() {
@@ -1089,8 +1089,8 @@ function renderSections(items, t) {
     const sections = [];
     const popular = items.slice().sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || byNewest(a, b)).slice(0, 12);
     if (popular.length) sections.push({ key: "popular", icon: "fas fa-fire", title: t.sectionPopular, items: popular });
-    const updated = items.filter(isRecentlyUpdated).sort((a, b) => getUpdatedTime(b) - getUpdatedTime(a)).slice(0, 12);
-    if (updated.length) sections.unshift({ key: "updated", cat: "updated", icon: "fas fa-rotate", title: t.sectionUpdated, items: updated });
+    const updated = items.filter(isRecentlyUpdated).sort((a, b) => (getUpdatedTime(b) - getUpdatedTime(a)) || byNewest(a, b)).slice(0, 12);
+    if (updated.length) sections.push({ key: "updated", cat: "updated", icon: "fas fa-rotate", title: t.sectionUpdated, items: updated });
     CATEGORIES.filter(c => c.id !== "all").forEach(cat => {
         const list = items.filter(i => i.category === cat.id).sort(byNewest).slice(0, 12);
         if (list.length) sections.push({ key: cat.id, cat: cat.id, icon: cat.icon, title: t.sectionNewest.replace("{cat}", cat.name[currentLanguage]), items: list });

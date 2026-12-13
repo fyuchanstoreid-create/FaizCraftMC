@@ -866,6 +866,10 @@
                         <input type="checkbox" id="itemVisible" checked>
                         <label for="itemVisible">Show on Marketplace</label>
                     </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="itemInUpdate">
+                        <label for="itemInUpdate">Masukkan ke kategori Update</label>
+                    </div>
                     <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Add Item</button>
                 </form>
                 
@@ -963,6 +967,10 @@
                 <div class="checkbox-group">
                     <input type="checkbox" id="editVisible">
                     <label for="editVisible">Show on Marketplace</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="editInUpdate">
+                    <label for="editInUpdate">Masukkan ke kategori Update</label>
                 </div>
                 <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Save Changes</button>
             </form>
@@ -1639,6 +1647,7 @@
                         <strong>${icon} ${title}</strong>
                         ${pinnedBadge}
                         ${creatorBadge}
+                        ${item.inUpdate === true ? '<span class="pinned-badge">🔄 UPDATE</span>' : ''}
                         ${!visibility ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : 
                                        `<span style="color:#2ed573; font-size:0.7rem;"><i class="fas fa-eye"></i> Public</span>`}
                         <br><small>${safeEscape(category)} | ${downloads} downloads | Rating: ${rating}/5${item.creator ? ' | Creator: ' + safeEscape(item.creator) : ''}</small>
@@ -1785,6 +1794,7 @@
             const videoUrl = document.getElementById("itemVideo").value.trim() || "";
             const extraImagesRaw = document.getElementById("itemExtraImages").value.trim();
             const isVisible = document.getElementById("itemVisible").checked;
+            const inUpdate = document.getElementById("itemInUpdate").checked;
             
             if (!title || !description) {
                 showToast("⚠️ Title and description are required!", 'error');
@@ -1812,6 +1822,8 @@
                 order: maxOrder + 1,
                 visible: isVisible,
                 pinned: false,
+                inUpdate: inUpdate,
+                updatedAt: inUpdate ? new Date().toISOString() : null,
                 createdAt: new Date().toISOString()
             };
             
@@ -1823,6 +1835,7 @@
                 addImagePicker.reset();
                 addExtraPicker.reset();
                 document.getElementById("itemVisible").checked = true;
+                document.getElementById("itemInUpdate").checked = false;
                 await loadItems();
                 await loadStats();
             } catch(e) {
@@ -1852,6 +1865,7 @@
             document.getElementById("editExtraImages").value = extraSplit.links.join(', ');
             editExtraPicker.setValues(extraSplit.data);
             document.getElementById("editVisible").checked = item.visible !== false;
+            document.getElementById("editInUpdate").checked = item.inUpdate === true;
             document.getElementById("editModal").classList.add("show");
         }
         
@@ -1878,6 +1892,7 @@
             const videoUrl = document.getElementById("editVideoUrl").value.trim() || "";
             const extraImagesRaw = document.getElementById("editExtraImages").value.trim();
             const isVisible = document.getElementById("editVisible").checked;
+            const inUpdate = document.getElementById("editInUpdate").checked;
             
             if (!title || !description) {
                 showToast("⚠️ Title and description are required!", 'error');
@@ -1896,7 +1911,9 @@
                 downloadUrl: downloadUrl,
                 visible: isVisible,
                 videoUrl: videoUrl,
-                extraImages: extraImages
+                extraImages: extraImages,
+                inUpdate: inUpdate,
+                updatedAt: inUpdate ? new Date().toISOString() : null
             };
             if (imageUrl) updatedData.imageUrl = imageUrl;
             
