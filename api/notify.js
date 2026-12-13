@@ -52,8 +52,10 @@ export default async function handler(req, res) {
         add(added, 'Pack baru!', 'pack baru!');
         if (NOTIFY_UPDATES) add(updated, 'Pack diupdate', 'pack diupdate');
 
+        let devices = 0, delivered = 0;
         if (notes.length) {
             const tokenDocs = (await db.collection('push_tokens').get()).docs;
+            devices = tokenDocs.length;
             for (const data of notes) {
                 for (let i = 0; i < tokenDocs.length; i += 500) {
                     const group = tokenDocs.slice(i, i + 500);
@@ -62,13 +64,14 @@ export default async function handler(req, res) {
                         data,
                         webpush: { headers: { Urgency: 'high' } }
                     });
+                    delivered += result.successCount;
                     // Buang token yang sudah mati
                     await Promise.all(result.responses.map((r, n) =>
                         r.error?.code === 'messaging/registration-token-not-registered' ? group[n].ref.delete() : null));
                 }
             }
         }
-        res.status(200).json({ added: added.length, updated: updated.length });
+        res.status(200).json({ added: added.length, updated: updated.length, devices, delivered });
     } catch (e) {
         console.error(e);
         res.status(500).json({ error: 'gagal' });

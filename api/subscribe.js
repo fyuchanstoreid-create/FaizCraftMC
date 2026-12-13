@@ -3,7 +3,7 @@ import { firebaseAdmin } from './_firebase.js';
 
 export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).end();
-    const { token, on, test, lang } = req.body || {};
+    const { token, on } = req.body || {};
     if (typeof token !== 'string' || token.length < 50 || token.length > 4096) {
         return res.status(400).json({ error: 'token tidak valid' });
     }
@@ -21,23 +21,12 @@ export default async function handler(req, res) {
         return res.status(500).json({ error: 'FIREBASE_SERVICE_ACCOUNT bukan file service account' });
     }
     try {
-        const { db, messaging } = firebaseAdmin();
+        const { db } = firebaseAdmin();
         const ref = db.collection('push_tokens').doc(createHash('sha256').update(token).digest('hex'));
         if (!on) {
             await ref.delete();
         } else {
             await ref.set({ token, at: Date.now() });
-            if (test) {
-                await messaging.send({
-                    token,
-                    data: {
-                        title: 'FaizCraftMC',
-                        body: lang === 'en' ? 'Test notification received.' : 'Notif tes berhasil masuk.',
-                        url: '/'
-                    },
-                    webpush: { headers: { Urgency: 'high' } }
-                });
-            }
         }
         res.status(200).json({ ok: true });
     } catch (e) {
