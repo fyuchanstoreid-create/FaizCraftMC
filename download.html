@@ -301,9 +301,11 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       return u ? { l: str(f.l, 80), s: str(f.s, 30), u: u } : null;
     }).filter(Boolean);
     if (!files.length) return null;
-    var img = safeUrl(raw.img);
+    var im = /^fs:([A-Za-z0-9]{4,40}):(\d{1,3}):(image\/(?:webp|jpeg|png))$/.exec(str(raw.img, 200));
+    var imgSt = (im && slug && parseInt(im[2], 10) >= 1 && parseInt(im[2], 10) <= 60) ? { fid: im[1], cn: parseInt(im[2], 10), mime: im[3], slug: slug } : null;
+    var img = imgSt ? null : safeUrl(raw.img);
     return { n: str(raw.n, 120) || 'Pack', t: TYPE_ICON[raw.t] ? raw.t : 'addon', v: str(raw.v, 30), mc: str(raw.mc, 30),
-             c: str(raw.c, 60), s: str(raw.s, 30), desc: str(raw.desc, 1200), img: img ? img.href : '', f: files };
+             c: str(raw.c, 60), s: str(raw.s, 30), desc: str(raw.desc, 1200), img: img ? img.href : '', imgSt: imgSt, f: files };
   }
 
   /* ---------- baca link: panjang (?d=) atau pendek (?nama-pack) ---------- */
@@ -456,6 +458,31 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       var blob = new Blob(parts, { type: 'application/octet-stream' });
       return saveBlob(blob, st.fn);
     });
+  }
+
+  // gambar addon yang diupload lewat tambah-pack.html: dirakit dari potongan data di Firestore (dipakai ulang saat render ulang)
+  function loadStoredImage(d, cb) {
+    if (d.imgUrl) return cb(d.imgUrl);
+    (d.imgCbs = d.imgCbs || []).push(cb);
+    if (d.imgLoading) return;
+    d.imgLoading = true;
+    var st = d.imgSt, parts = new Array(st.cn), done = 0, next = 0, base = 'packs/' + st.slug + '/chunks/';
+    function get(i, tries) {
+      return readDoc(base + st.fid + '_' + i).then(function (x) { if (!x || typeof x.d !== 'string') throw new Error('chunk'); return x.d; })
+        .catch(function (e) { if (tries > 1 && !(e && e.code === 'permission-denied')) return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return get(i, tries - 1); }); throw e; });
+    }
+    new Promise(function (res, rej) {
+      var failed = false;
+      function pump() {
+        if (failed || next >= st.cn) return;
+        var i = next++;
+        get(i, 3).then(function (b64) { parts[i] = b64ToBytes(b64); done++; if (done >= st.cn) res(); else pump(); }).catch(function (e) { failed = true; rej(e); });
+      }
+      for (var k = 0; k < Math.min(3, st.cn); k++) pump();
+    }).then(function () {
+      d.imgUrl = URL.createObjectURL(new Blob(parts, { type: st.mime }));
+      var cbs = d.imgCbs; d.imgCbs = []; cbs.forEach(function (f) { f(d.imgUrl); });
+    }).catch(function () { d.imgLoading = false; d.imgCbs = []; });   // gagal: tetap tampil ikon
   }
 
   /* ---------- diagnosa koneksi (muncul saat unduhan gagal, atau buka dengan &debug=1) ---------- */
@@ -652,10 +679,11 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     // sampul: gambar utuh (tidak terpotong) di atas latar blur dari gambar yang sama
     var cover = el('div', 'cover');
     function placeholder() { cover.textContent = ''; var ph = el('div', 'cover-ph'); ph.appendChild(icon(TYPE_ICON[data.t])); cover.appendChild(ph); }
-    if (data.img) {
-      var bg = el('div', 'cover-bg'); bg.style.backgroundImage = 'url("' + data.img.replace(/"/g, '%22') + '")'; cover.appendChild(bg);
+    function fillCover(src) {
+      cover.textContent = '';
+      var bg = el('div', 'cover-bg'); bg.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; cover.appendChild(bg);
       var tilt = el('div', 'tilt');
-      var im = el('img'); im.alt = data.n; im.referrerPolicy = 'no-referrer'; im.src = data.img; im.onerror = placeholder;
+      var im = el('img'); im.alt = data.n; im.referrerPolicy = 'no-referrer'; im.src = src; im.onerror = placeholder;
       tilt.appendChild(im); cover.appendChild(tilt);
       if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
         cover.addEventListener('pointermove', function (e) {
@@ -664,7 +692,11 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
         });
         cover.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
       }
-    } else placeholder();
+    }
+    var shownData = data;
+    if (data.img) fillCover(data.img);
+    else if (data.imgSt) { placeholder(); loadStoredImage(data, function (url) { if (shownData === data) fillCover(url); }); }
+    else placeholder();
     card.appendChild(cover);
 
     var info = el('div', 'info');
