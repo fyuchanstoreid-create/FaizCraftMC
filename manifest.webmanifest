@@ -1,0 +1,9 @@
+{
+  "name": "FaizCraftMC Marketplace",
+  "short_name": "FaizCraftMC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0c15",
+  "theme_color": "#0a0c15",
+  "icons": [{ "src": "/favicon.png", "sizes": "any", "type": "image/png" }]
+}
