@@ -10,7 +10,7 @@
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta property="og:title" content="FaizCraftMC Marketplace">
     <meta property="og:description" content="Download addon Minecraft gratis & terbaru.">
-    <meta property="og:image" content="https://www.faizcraftmc.my.id/thumbnail.png">
+    <meta property="og:image" content="https://faizcraftmc.vercel.app/thumbnail.png">
     <meta property="og:site_name" content="FaizCraftMC Marketplace">
     <title>FaizCraftMC Marketplace</title>
     <meta name="description" content="Download addon, texture pack, world, skin, dan mashups terbaru di FaizCraftMC Marketplace.">
@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="canonical" href="https://www.faizcraftmc.my.id/">
+    <link rel="canonical" href="https://faizcraftmc.vercel.app/">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XY6DZNWBK"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -29,13 +29,6 @@
         gtag('js', new Date());
         gtag('config', 'G-0XY6DZNWBK');
     </script>
-    
-    <script>
-        const BANNER_IMAGES = [
-            "BANNER.jpg"
-        ];
-    </script>
-    
     <style>
         @font-face {
             font-family: 'DaFontMinecraft';
@@ -54,12 +47,17 @@
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo-icon"><img src="icon1.png" alt="Logo"></div>
-        <div class="nav-search-wrapper">
-            <i class="fas fa-search"></i>
-            <input type="text" id="navSearchInput" class="nav-search-box" placeholder="Search...">
-        </div>
+        <div class="nav-brand"><span class="gradient-text nav-brand-title">FaizCraftMC</span><span class="subtitle-text nav-brand-sub">MARKETPLACE</span></div>
     </div>
 </nav>
+
+<!-- Filter lup untuk navbar liquid glass (Chrome/Edge). Browser lain tetap memakai kaca bening. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage preserveAspectRatio="none" result="map" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='64'><defs><linearGradient id='r' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23f00'/><stop offset='1' stop-color='%23000'/></linearGradient><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2300a300'/><stop offset='1' stop-color='%23005c00'/></linearGradient></defs><rect width='240' height='64' fill='%23000'/><rect width='240' height='64' fill='url(%23r)'/><rect width='240' height='64' fill='url(%23g)' style='mix-blend-mode:screen'/></svg>"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+</svg>
 
 <div class="bottom-nav">
     <button class="nav-tab active" data-tab="home"><i class="fas fa-home"></i><span id="navHomeText">Home</span></button>
@@ -75,26 +73,9 @@
 
 <div class="main-content">
     <div id="homePage">
-        <div class="categories-wrapper">
-            <div class="categories-container">
-                <div class="category-grid" id="categoryGrid"></div>
-            </div>
-        </div>
-        
         <div class="banner-slider-container" id="bannerSlider">
             <div class="banner-slider-wrapper" id="bannerWrapper"></div>
             <div class="banner-dots" id="bannerDots"></div>
-        </div>
-        
-        <div class="support-section">
-            <div class="support-container">
-                <div class="support-icon"><i class="fas fa-heart"></i></div>
-                <h2 class="support-title"><span id="supportTitle">Support</span> <span class="gradient-text">FaizCraftMC</span></h2>
-                <p class="support-desc" id="supportDesc">Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️</p>
-                <a href="https://saweria.co/FaizCraftMC" target="_blank" rel="noopener noreferrer" class="support-btn">
-                    <i class="fas fa-coffee"></i> <span id="supportBtnText">Support Us</span>
-                </a>
-            </div>
         </div>
         
         <section class="hero">
@@ -106,6 +87,20 @@
                 <div class="hero-description" id="heroDesc">Download The Best Addons, Texture Packs, Worlds, Skins, And Even Mashups</div>
             </div>
         </section>
+        <div class="search-row">
+            <div class="search-row-inner">
+                <div class="nav-search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="navSearchInput" class="nav-search-box" placeholder="Search...">
+                </div>
+                <button type="button" class="category-toggle" id="categoryToggle" aria-haspopup="true" aria-expanded="false" aria-controls="categoryPanel">
+                    <i class="fas fa-search"></i><span id="categoryToggleLabel" class="sr-only">All</span><i class="fas fa-caret-down category-caret"></i>
+                </button>
+                <div class="category-panel" id="categoryPanel">
+                    <div class="category-grid" id="categoryGrid"></div>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <div class="content-header">
                 <div class="result-info"><span id="showingText">Showing</span> <strong id="resultCount">0</strong> <span id="itemsText">Items</span></div>
@@ -146,11 +141,19 @@
             </div>
             <div class="settings-note"><i class="fas fa-info-circle"></i> <span id="settingsNote">Language will change immediately</span></div>
         </div>
-        <div class="footer"><p>© 2026 FaizCraftMC Marketplace</p></div>
     </div>
 </div>
 
-<div class="footer" id="mainFooter"><p>© 2026 FaizCraftMC Marketplace</p></div>
+<div class="footer" id="mainFooter">
+    <div class="follow-section">
+        <h3 class="follow-title"><span id="followTitleText">Follow</span> <span class="gradient-text">FaizCraftMC</span></h3>
+        <div class="follow-links">
+            <a class="follow-btn follow-tiktok" href="https://tiktok.com/@faiz_craftmc" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+            <a class="follow-btn follow-youtube" href="https://youtube.com/@faizcraftmc" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+            <a class="follow-btn follow-channel" href="https://whatsapp.com/channel/0029VaxJXqeDp2Q2AzLEWk0g" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span id="followChannelText">Saluran</span></a>
+        </div>
+    </div>
+</div>
 <div class="security-badge">🔒 Secured v2.0</div>
 
 <div id="tutorialModal" class="tutorial-modal">
@@ -248,10 +251,14 @@ let currentCharIndex = 0;
 let isDeleting = false;
 let currentTab = "home";
 
-let bannerImages = [];
+let bannerItems = [];
 let bannerCurrentIndex = 0;
 let bannerAutoSlideInterval = null;
 let isBannerTransitioning = false;
+let bannerDragMoved = false;
+let bannerSignature = "";
+const TOP_BANNER_LIMIT = 5;          // jumlah addon di banner
+const TOP_BANNER_CATEGORY = "all";   // "all" = semua item, ganti "addon" kalau hanya kategori Addon
 
 let isDragging = false;
 let startX = 0;
@@ -297,9 +304,10 @@ const translations = {
         emptyDesc: "There are no items available at this time", notFoundTitle: "Item Not Found",
         notFoundDesc: "Sorry, \"{keyword}\" is not available at this time. Try another keyword",
         clickHint: "Click for details & download",
+        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", sectionPopular: "Popular", sectionNewest: "Newest {cat}", seeAll: "See All", bannerDownloadBtn: "Download", bannerLinkNone: "Unavailable",
         tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
         supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
-        socialChannel: "Channel", socialAllLink: "All Link",
+        socialChannel: "Channel", socialAllLink: "All Link", followUs: "Follow",
         feedbackLimit: "You can send {remaining} more feedback in this minute",
         feedbackLimitReached: "Limit reached! Please wait {seconds} seconds",
         newItemAdded: "+{count} New Item Added",
@@ -314,9 +322,10 @@ const translations = {
         emptyDesc: "Saat ini belum ada item yang tersedia", notFoundTitle: "Item Tidak Ditemukan",
         notFoundDesc: "Maaf, \"{keyword}\" tidak tersedia saat ini. Coba kata kunci lain",
         clickHint: "Klik untuk detail & unduh",
+        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", sectionPopular: "Populer", sectionNewest: "{cat} Terbaru", seeAll: "Lihat Semua", bannerDownloadBtn: "Unduh", bannerLinkNone: "Tidak tersedia",
         tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
         supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
-        socialChannel: "Saluran", socialAllLink: "Semua Link",
+        socialChannel: "Saluran", socialAllLink: "Semua Link", followUs: "Ikuti",
         feedbackLimit: "Anda bisa kirim {remaining} lagi dalam menit ini",
         feedbackLimitReached: "Batas tercapai! Tunggu {seconds} detik",
         newItemAdded: "+{count} Item Baru Ditambahkan",
@@ -393,13 +402,77 @@ function calculateAverageRating(item) {
 // 🔒 BANNER SLIDER FUNCTIONS
 // ============================================================
 
-function loadBannerImages() {
-    if (typeof BANNER_IMAGES !== 'undefined' && BANNER_IMAGES.length > 0) {
-        bannerImages = BANNER_IMAGES;
-    } else {
-        bannerImages = [DEFAULT_BANNER];
+function saveMainState() {
+    const rows = {};
+    document.querySelectorAll('.row-track').forEach(t => { if (t.dataset.key) rows[t.dataset.key] = t.scrollLeft; });
+    sessionStorage.setItem('mainState', JSON.stringify({ y: window.scrollY, cat: activeCategory, q: searchKeyword, rows: rows, t: Date.now() }));
+}
+
+function restoreMainState() {
+    const wanted = sessionStorage.getItem('returnToMain') === '1';
+    let s = null;
+    try { s = JSON.parse(sessionStorage.getItem('mainState') || 'null'); } catch (e) {}
+    sessionStorage.removeItem('returnToMain');
+    sessionStorage.removeItem('mainState');
+    if (!wanted || !s || Date.now() - s.t > 60 * 60 * 1000) return;
+    activeCategory = s.cat || 'all';
+    searchKeyword = s.q || '';
+    const si = document.getElementById('navSearchInput');
+    if (si) si.value = searchKeyword;
+    renderCategories();
+    renderItems();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('.row-track').forEach(t => { if (s.rows && s.rows[t.dataset.key] != null) t.scrollLeft = s.rows[t.dataset.key]; });
+        window.scrollTo({ top: s.y || 0, behavior: 'instant' });
+    }));
+}
+
+function openItemDetail(id) {
+    const item = allItems.find(i => i.id === id);
+    if (!item) return;
+    sessionStorage.setItem('detailItem', JSON.stringify(item));
+    sessionStorage.setItem('detailScrollPos', window.scrollY.toString()); saveMainState();
+    sessionStorage.setItem('detailLanguage', currentLanguage);
+    window.location.href = '/shared/' + encodeURIComponent(getItemSlug(item));
+}
+
+function downloadFromBanner(id) {
+    const item = allItems.find(i => i.id === id);
+    if (!item) return;
+    const url = item.downloadUrl;
+    if (!isLinkValid(url)) {
+        showToast(currentLanguage === "id" ? "⚠️ Link download belum tersedia!" : "⚠️ Download link not available!", true);
+        return;
     }
+    window.open(url, "_blank");
+    if (db) {
+        db.collection("items").doc(id).update({ downloads: (item.downloads || 0) + 1 })
+            .then(() => { item.downloads = (item.downloads || 0) + 1; updateTopBanner(); })
+            .catch(() => {});
+    }
+}
+
+function getTopDownloadedItems() {
+    return allItems
+        .filter(i => i.visible !== false && (TOP_BANNER_CATEGORY === "all" || i.category === TOP_BANNER_CATEGORY))
+        .sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || ((b.order || 0) - (a.order || 0)))
+        .slice(0, TOP_BANNER_LIMIT);
+}
+
+// Dipanggil setiap data item dimuat ulang: ranking dihitung ulang, banner berubah otomatis
+function updateTopBanner() {
+    const slider = document.getElementById('bannerSlider');
+    if (!slider) return;
+    const top = getTopDownloadedItems();
+    slider.style.display = top.length ? '' : 'none';
+    const signature = currentLanguage + '|' + top.map(i => [i.id, i.downloads || 0, i.title, i.imageUrl].join(':')).join('|');
+    if (signature === bannerSignature) return;
+    bannerSignature = signature;
+    const prevId = bannerItems[bannerCurrentIndex] && bannerItems[bannerCurrentIndex].id;
+    bannerItems = top;
     renderBannerSlider();
+    const keep = top.findIndex(i => i.id === prevId);
+    if (keep > 0) { bannerCurrentIndex = keep; updateBannerPosition(); }
     startBannerAutoSlide();
 }
 
@@ -408,14 +481,32 @@ function renderBannerSlider() {
     const dotsContainer = document.getElementById('bannerDots');
     
     if (!wrapper || !dotsContainer) return;
+    const t = translations[currentLanguage];
     
-    wrapper.innerHTML = bannerImages.map((img, index) => `
-        <div class="banner-slide" data-index="${index}">
-            <img src="${safeEscape(img)}" alt="Banner ${index + 1}" loading="lazy" onerror="this.src='${DEFAULT_BANNER}'">
-        </div>
-    `).join('');
+    wrapper.innerHTML = bannerItems.map((item, index) => {
+        const imgUrl = getValidImageUrl(item.imageUrl, true);
+        const rating = calculateAverageRating(item).avg;
+        const desc = safeEscape((item.description || '').substring(0, 120)) + ((item.description || '').length > 120 ? '...' : '');
+        return `
+        <div class="banner-slide" data-index="${index}" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${safeEscape(item.title)}">
+            <img src="${safeEscape(imgUrl)}" alt="${safeEscape(item.title)}" loading="${index === 0 ? 'eager' : 'lazy'}" onerror="this.src='${DEFAULT_IMAGE}'">
+            <div class="banner-overlay"></div>
+            <div class="banner-info">
+                <span class="banner-cat">${getCategoryIcon(item.category)} ${safeEscape((item.category || '').toUpperCase())}</span>
+                <h3 class="banner-title">${safeEscape(item.title)}</h3>
+                <p class="banner-desc">${desc}</p>
+                <div class="banner-meta">
+                    ${rating > 0 ? `<span><i class="fas fa-star"></i> ${rating.toFixed(1)}</span>` : ''}
+                    ${item.creator ? `<span>by ${safeEscape(item.creator)}</span>` : ''}
+                </div>
+            </div>
+            <button type="button" class="banner-download" data-id="${safeEscape(item.id)}">
+                <i class="fas fa-download"></i> ${safeEscape(t.bannerDownloadBtn)}
+            </button>
+        </div>`;
+    }).join('');
     
-    dotsContainer.innerHTML = bannerImages.map((_, index) => `
+    dotsContainer.innerHTML = bannerItems.map((_, index) => `
         <div class="banner-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
     `).join('');
     
@@ -437,7 +528,7 @@ function renderBannerSlider() {
 function updateBannerPosition() {
     const wrapper = document.getElementById('bannerWrapper');
     if (!wrapper) return;
-    const totalSlides = bannerImages.length;
+    const totalSlides = bannerItems.length;
     if (totalSlides === 0) return;
     const offset = -bannerCurrentIndex * 100;
     wrapper.style.transform = `translateX(${offset}%)`;
@@ -448,7 +539,7 @@ function updateBannerPosition() {
 
 function goToBannerSlide(index) {
     if (isBannerTransitioning) return;
-    if (index < 0 || index >= bannerImages.length) return;
+    if (index < 0 || index >= bannerItems.length) return;
     isBannerTransitioning = true;
     bannerCurrentIndex = index;
     updateBannerPosition();
@@ -456,8 +547,8 @@ function goToBannerSlide(index) {
 }
 
 function nextBannerSlide() {
-    if (bannerImages.length === 0) return;
-    const nextIndex = (bannerCurrentIndex + 1) % bannerImages.length;
+    if (bannerItems.length === 0) return;
+    const nextIndex = (bannerCurrentIndex + 1) % bannerItems.length;
     goToBannerSlide(nextIndex);
 }
 
@@ -466,7 +557,7 @@ function startBannerAutoSlide() {
         clearInterval(bannerAutoSlideInterval);
         bannerAutoSlideInterval = null;
     }
-    if (bannerImages.length <= 1) return;
+    if (bannerItems.length <= 1) return;
     bannerAutoSlideInterval = setInterval(() => { nextBannerSlide(); }, 5000);
 }
 
@@ -479,7 +570,21 @@ function stopBannerAutoSlide() {
 
 function setupBannerDrag() {
     const wrapper = document.getElementById('bannerWrapper');
-    if (!wrapper) return;
+    if (!wrapper || wrapper.dataset.dragReady) return;
+    wrapper.dataset.dragReady = "1";
+    wrapper.addEventListener('click', (e) => {
+        if (bannerDragMoved) return;
+        const dl = e.target.closest('.banner-download');
+        // Sementara tombol Download membuka halaman detail addon (downloadFromBanner siap dipakai nanti)
+        if (dl) { openItemDetail(dl.dataset.id); return; }
+        const slide = e.target.closest('.banner-slide');
+        if (slide) openItemDetail(slide.dataset.id);
+    });
+    wrapper.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.target.closest('.banner-download')) return;
+        const slide = e.target.closest('.banner-slide');
+        if (slide) openItemDetail(slide.dataset.id);
+    });
     wrapper.addEventListener('touchstart', dragStart, { passive: true });
     wrapper.addEventListener('touchmove', dragMove, { passive: true });
     wrapper.addEventListener('touchend', dragEnd, { passive: true });
@@ -490,9 +595,10 @@ function setupBannerDrag() {
 }
 
 function dragStart(e) {
-    if (bannerImages.length <= 1) return;
+    if (bannerItems.length <= 1) return;
     stopBannerAutoSlide();
     isDragging = true;
+    bannerDragMoved = false;
     startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
     dragStartIndex = bannerCurrentIndex;
     prevTranslate = -bannerCurrentIndex * 100;
@@ -505,11 +611,12 @@ function dragMove(e) {
     if (!isDragging) return;
     e.preventDefault();
     const currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    if (Math.abs(currentX - startX) > 6) bannerDragMoved = true;
     const container = e.target.closest('.banner-slider-container');
     const diff = (currentX - startX) / (container ? container.offsetWidth : 1) * 100;
     currentTranslate = prevTranslate + diff;
     const maxTranslate = 0;
-    const minTranslate = -(bannerImages.length - 1) * 100;
+    const minTranslate = -(bannerItems.length - 1) * 100;
     if (currentTranslate > maxTranslate) currentTranslate = maxTranslate - (currentTranslate - maxTranslate) * 0.3;
     if (currentTranslate < minTranslate) currentTranslate = minTranslate - (currentTranslate - minTranslate) * 0.3;
     const wrapper = document.getElementById('bannerWrapper');
@@ -521,7 +628,7 @@ function dragEnd(e) {
     isDragging = false;
     const wrapper = document.getElementById('bannerWrapper');
     wrapper.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-    const totalSlides = bannerImages.length;
+    const totalSlides = bannerItems.length;
     const currentPos = -currentTranslate / 100;
     let targetIndex = Math.round(currentPos);
     targetIndex = Math.max(0, Math.min(targetIndex, totalSlides - 1));
@@ -761,16 +868,19 @@ function applyLanguage() {
     document.getElementById("settingsNote").innerText = t.settingsNote;
     if (document.getElementById("tutorialModalTitle")) document.getElementById("tutorialModalTitle").innerText = t.tutorialModalTitle;
     if (document.getElementById("backToListText")) document.getElementById("backToListText").innerText = t.backToListText;
-    document.getElementById("supportTitle").innerText = t.supportTitle;
-    document.getElementById("supportDesc").innerText = t.supportDesc;
-    document.getElementById("supportBtnText").innerText = t.supportBtn;
+    if (document.getElementById("supportTitle")) document.getElementById("supportTitle").innerText = t.supportTitle;
+    if (document.getElementById("supportDesc")) document.getElementById("supportDesc").innerText = t.supportDesc;
+    if (document.getElementById("supportBtnText")) document.getElementById("supportBtnText").innerText = t.supportBtn;
     document.getElementById("socialChannelText").innerText = t.socialChannel;
+    if (document.getElementById("followTitleText")) document.getElementById("followTitleText").innerText = t.followUs;
+    if (document.getElementById("followChannelText")) document.getElementById("followChannelText").innerText = t.socialChannel;
     document.getElementById("socialAllLinkText").innerText = t.socialAllLink;
     updateFeedbackUI();
     renderTutorialList();
     restartTypingAnimation();
     renderCategories();
     renderItems();
+    updateTopBanner();
 }
 
 function getPlaceholderTexts() {
@@ -866,6 +976,11 @@ function renderCategories() {
     const counts = {};
     visibleItems.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
     counts["all"] = visibleItems.length;
+    const activeCat = CATEGORIES.find(c => c.id === activeCategory);
+    const toggleLabel = document.getElementById("categoryToggleLabel");
+    if (activeCat && toggleLabel) toggleLabel.textContent = activeCat.name[currentLanguage];
+    const toggleBtn = document.getElementById("categoryToggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-label", currentLanguage === "id" ? "Kategori" : "Categories");
     document.getElementById("categoryGrid").innerHTML = CATEGORIES.map(cat => `
         <div class="category-chip ${activeCategory === cat.id ? 'active' : ''}" data-category="${cat.id}">
             <i class="${cat.icon}"></i>
@@ -878,8 +993,56 @@ function renderCategories() {
             activeCategory = chip.dataset.category; 
             renderCategories(); 
             renderItems(); 
+            setCategoryPanel(false);
         }); 
     });
+}
+
+function getCategoryLabel(cat) {
+    const c = CATEGORIES.find(x => x.id === cat);
+    return c ? c.name[currentLanguage] : (cat || "");
+}
+
+function buildMiniCard(item) {
+    const imgUrl = getValidImageUrl(item.imageUrl, false);
+    const title = safeEscape(item.title);
+    return `
+    <div class="mini-card" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${title}">
+        <div class="mini-img"><img src="${safeEscape(imgUrl)}" alt="${title}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'"></div>
+        <div class="mini-title">${title}</div>
+        <div class="mini-type">${getCategoryIcon(item.category)} ${safeEscape(getCategoryLabel(item.category))}</div>
+    </div>`;
+}
+
+// Beranda: Populer, lalu "terbaru" untuk tiap kategori, masing-masing satu baris mendatar
+function renderSections(items, t) {
+    const grid = document.getElementById("contentGrid");
+    const saved = {};
+    grid.querySelectorAll(".row-track").forEach(el => { saved[el.dataset.key] = el.scrollLeft; });
+    
+    const byNewest = (a, b) => (b.order || 0) - (a.order || 0);
+    const sections = [];
+    const popular = items.slice().sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || byNewest(a, b)).slice(0, 12);
+    if (popular.length) sections.push({ key: "popular", icon: "fas fa-fire", title: t.sectionPopular, items: popular });
+    CATEGORIES.filter(c => c.id !== "all").forEach(cat => {
+        const list = items.filter(i => i.category === cat.id).sort(byNewest).slice(0, 12);
+        if (list.length) sections.push({ key: cat.id, cat: cat.id, icon: cat.icon, title: t.sectionNewest.replace("{cat}", cat.name[currentLanguage]), items: list });
+    });
+    
+    grid.innerHTML = sections.map(sec => `
+    <section class="row-section">
+        <div class="row-head">
+            <h3 class="row-title"><i class="${sec.icon}"></i> ${safeEscape(sec.title)}</h3>
+            <div class="row-tools">
+                <button type="button" class="row-arrow" data-dir="-1" data-key="${sec.key}" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="row-arrow" data-dir="1" data-key="${sec.key}" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+                ${sec.cat ? `<button type="button" class="row-all" data-cat="${sec.cat}">${safeEscape(t.seeAll)} <i class="fas fa-chevron-right"></i></button>` : ""}
+            </div>
+        </div>
+        <div class="row-track" data-key="${sec.key}">${sec.items.map(buildMiniCard).join("")}</div>
+    </section>`).join("");
+    
+    grid.querySelectorAll(".row-track").forEach(el => { if (saved[el.dataset.key]) el.scrollLeft = saved[el.dataset.key]; });
 }
 
 function renderItems() {
@@ -901,6 +1064,10 @@ function renderItems() {
     const t = translations[currentLanguage];
     document.getElementById("resultCount").innerText = filtered.length;
     const grid = document.getElementById("contentGrid");
+    // Tanpa kategori & tanpa pencarian: beranda berupa baris-baris mendatar per bagian.
+    // Saat kategori dipilih atau mencari: daftar biasa ke bawah.
+    const sectionMode = activeCategory === "all" && !searchKeyword.trim();
+    grid.classList.toggle("content-sections", sectionMode);
     
     if (!filtered.length) {
         if (searchKeyword.trim() !== "") { 
@@ -908,6 +1075,11 @@ function renderItems() {
         } else { 
             grid.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><h3>${safeEscape(t.emptyTitle)}</h3><p>${safeEscape(t.emptyDesc)}</p></div>`; 
         }
+        return;
+    }
+    
+    if (sectionMode) {
+        renderSections(filtered, t);
         return;
     }
     
@@ -957,7 +1129,7 @@ function renderItems() {
             const item = allItems.find(i => i.id === id); 
             if (item) {
                 sessionStorage.setItem('detailItem', JSON.stringify(item));
-                sessionStorage.setItem('detailScrollPos', window.scrollY.toString());
+                sessionStorage.setItem('detailScrollPos', window.scrollY.toString()); saveMainState();
                 sessionStorage.setItem('detailLanguage', currentLanguage);
                 const slug = getItemSlug(item);
                 window.location.href = '/shared/' + encodeURIComponent(slug);
@@ -1075,15 +1247,19 @@ async function startApp() {
         loadMaintenanceStatus();
         loadLanguagePreference();
         await loadItems();
-        loadBannerImages();
         startTypingAnimation();
         switchTab("home");
+        restoreMainState();
         
         setInterval(async () => { 
             if (db && !isMaintenanceMode) {
                 await loadItems();
             }
         }, 30000);
+        
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && db && !isMaintenanceMode) loadItems();
+        });
         
         const slider = document.getElementById('bannerSlider');
         if (slider) {
@@ -1094,9 +1270,7 @@ async function startApp() {
     } catch(e) {
         console.error('❌ Error:', e);
         showToast('⚠️ Gagal koneksi ke server!', true);
-        bannerImages = [DEFAULT_BANNER];
-        renderBannerSlider();
-        startBannerAutoSlide();
+        updateTopBanner();
     }
 }
 
@@ -1105,7 +1279,7 @@ async function loadItems() {
         allItems = []; 
         renderCategories(); 
         renderItems(); 
-        updateStats(); 
+        updateStats(); updateTopBanner(); 
         return; 
     }
     try { 
@@ -1119,7 +1293,7 @@ async function loadItems() {
     } catch(e) { allItems = []; }
     renderCategories(); 
     renderItems(); 
-    updateStats(); 
+    updateStats(); updateTopBanner(); 
 }
 
 async function sendToTelegram(name, rating, message) {
@@ -1155,26 +1329,84 @@ async function sendToTelegram(name, rating, message) {
     }
 }
 
+const tabScrollPos = { home: 0, settings: 0 };
+let tabTransitionTimer = null;
+
+// Selesaikan transisi yang masih berjalan: halaman yang keluar benar-benar disembunyikan
+function finishTabTransition() {
+    clearTimeout(tabTransitionTimer);
+    document.querySelectorAll('.page-leaving').forEach(el => {
+        el.classList.remove('page-leaving', 'page-out-left', 'page-out-right');
+        el.removeAttribute('style');
+        if (el.id === 'settingsPage') el.classList.remove('active');
+        else el.style.display = 'none';
+    });
+    document.querySelectorAll('.page-in-left, .page-in-right').forEach(el => el.classList.remove('page-in-left', 'page-in-right'));
+}
+
+// Halaman lama "dibekukan" di posisinya (fixed) lalu memudar, sementara halaman baru masuk bersamaan
+function leavePage(el, dirClass) {
+    const r = el.getBoundingClientRect();
+    el.style.cssText += ';position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;max-width:none;margin:0;box-sizing:border-box;pointer-events:none;';
+    el.classList.add('page-leaving', dirClass);
+}
+
+function enterPage(el, dirClass) {
+    el.classList.remove('page-in-left', 'page-in-right');
+    void el.offsetWidth;
+    el.classList.add(dirClass);
+}
+
 function switchTab(tab) {
-    currentTab = tab;
+    const prevTab = currentTab;
     const homePage = document.getElementById("homePage");
     const settingsPage = document.getElementById("settingsPage");
     const mainFooter = document.getElementById("mainFooter");
     const homeTab = document.querySelector('.nav-tab[data-tab="home"]');
     const settingsTab = document.querySelector('.nav-tab[data-tab="settings"]');
-    if (tab === "home") { 
-        homePage.style.display = "block"; 
-        settingsPage.classList.remove("active"); 
-        homeTab.classList.add("active"); 
-        settingsTab.classList.remove("active");
-        mainFooter.style.display = "block";
-    } else { 
-        homePage.style.display = "none"; 
-        settingsPage.classList.add("active"); 
-        homeTab.classList.remove("active"); 
-        settingsTab.classList.add("active");
-        mainFooter.style.display = "none";
+    
+    homeTab.classList.toggle("active", tab === "home");
+    settingsTab.classList.toggle("active", tab === "settings");
+    
+    if (prevTab === tab) {
+        // keadaan awal / klik tab yang sama: cukup pastikan tampilan benar
+        finishTabTransition();
+        homePage.style.display = tab === "home" ? "block" : "none";
+        settingsPage.classList.toggle("active", tab === "settings");
+        mainFooter.style.display = tab === "home" ? "block" : "none";
+        return;
     }
+    
+    tabScrollPos[prevTab] = window.scrollY;
+    finishTabTransition();
+    currentTab = tab;
+    
+    const toSettings = tab === "settings";
+    const outClass = toSettings ? "page-out-left" : "page-out-right";
+    const inClass = toSettings ? "page-in-right" : "page-in-left";
+    
+    // 1) bekukan halaman yang keluar sebelum apa pun berubah
+    const outgoing = toSettings ? homePage : settingsPage;
+    leavePage(outgoing, outClass);
+    if (toSettings && mainFooter.style.display !== "none") leavePage(mainFooter, outClass);
+    
+    // 2) tampilkan halaman yang masuk
+    if (toSettings) {
+        settingsPage.classList.add("active");
+        enterPage(settingsPage, inClass);
+    } else {
+        homePage.style.display = "block";
+        mainFooter.style.display = "block";
+        enterPage(homePage, inClass);
+        enterPage(mainFooter, inClass);
+    }
+    window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
+    
+    // 3) setelah transisi selesai, rapikan
+    tabTransitionTimer = setTimeout(() => {
+        finishTabTransition();
+        if (toSettings) mainFooter.style.display = "none";
+    }, 380);
 }
 
 startApp();
@@ -1248,6 +1480,52 @@ if (navSearchInput) navSearchInput.addEventListener("input", (e) => {
     searchKeyword = e.target.value; 
     renderItems(); 
 });
+
+(function () {
+    const gridEl = document.getElementById("contentGrid");
+    if (!gridEl) return;
+    gridEl.addEventListener("click", (e) => {
+        const mini = e.target.closest(".mini-card");
+        if (mini) { openItemDetail(mini.dataset.id); return; }
+        const arrow = e.target.closest(".row-arrow");
+        if (arrow) {
+            const track = gridEl.querySelector('.row-track[data-key="' + arrow.dataset.key + '"]');
+            if (track) track.scrollBy({ left: Number(arrow.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" });
+            return;
+        }
+        const all = e.target.closest(".row-all");
+        if (all) {
+            activeCategory = all.dataset.cat;
+            renderCategories();
+            renderItems();
+            window.scrollTo({ top: Math.max(0, gridEl.getBoundingClientRect().top + window.scrollY - 150), behavior: "smooth" });
+        }
+    });
+    gridEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const mini = e.target.closest(".mini-card");
+        if (mini) openItemDetail(mini.dataset.id);
+    });
+})();
+
+function setCategoryPanel(open) {
+    const panel = document.getElementById("categoryPanel");
+    const toggle = document.getElementById("categoryToggle");
+    if (!panel || !toggle) return;
+    panel.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+(function () {
+    const toggle = document.getElementById("categoryToggle");
+    if (toggle) toggle.addEventListener("click", () => {
+        const panel = document.getElementById("categoryPanel");
+        setCategoryPanel(!(panel && panel.classList.contains("open")));
+    });
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-row-inner")) setCategoryPanel(false);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setCategoryPanel(false); });
+})();
 
 document.addEventListener("keydown", (e) => { 
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { 

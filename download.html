@@ -2,263 +2,822 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download - FaizCraftMC</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Download - FaizCraftMC Marketplace</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0c15">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.68);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}
 
-body{
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#ffffff;
-  font-family:'Inter',sans-serif;
-  overflow:hidden;
+/* ===== LATAR: aurora, grid piksel, balok melayang ===== */
+.bg{position:fixed;inset:0;z-index:-4;background:radial-gradient(1100px 700px at 12% -10%,#2b0f30 0%,transparent 60%),radial-gradient(900px 600px at 100% 8%,#0b2447 0%,transparent 55%),linear-gradient(160deg,#0a0c15,#14091a 55%,#0a0c15)}
+.grid{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;will-change:transform;animation:blob 20s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:var(--acc)}
+.b2{width:40vmax;height:40vmax;right:-14vmax;top:22vh;background:var(--cy);animation-duration:24s}
+.b3{width:36vmax;height:36vmax;left:18vw;bottom:-18vmax;background:var(--pu);animation-duration:28s}
+@keyframes blob{to{transform:translate(4vmax,3vmax) scale(1.12)}}
+.cubes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cube{position:absolute;bottom:0;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02));animation:drift linear infinite;will-change:transform}
+@keyframes drift{from{transform:translateY(20vh) rotate(0)}to{transform:translateY(-115vh) rotate(360deg)}}
+
+/* ===== KACA CAIR ===== */
+.glass{position:relative;border-radius:32px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.06),inset 0 0 40px rgba(255,255,255,.03),0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.16),transparent 45%)}
+/* cincin cahaya berputar di tepi kartu */
+.pack::after,.ringed::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:conic-gradient(from var(--a),transparent 0 68%,rgba(255,71,87,.95) 84%,rgba(255,165,2,.95) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ring 7s linear infinite}
+@keyframes ring{to{--a:360deg}}
+
+/* ===== TOPBAR ===== */
+.top{max-width:980px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.brand span{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-size:1.15rem;font-weight:800;letter-spacing:1.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-size:.58rem;font-weight:700;letter-spacing:4px;color:#fff}
+.tools{display:flex;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:50px;cursor:pointer;color:#fff;font:600 .75rem 'Poppins',sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,transform .25s;-webkit-tap-highlight-color:transparent}
+.chip:hover{background:rgba(255,255,255,.16)}
+.chip:active{transform:scale(.94)}
+
+/* ===== KARTU PACK ===== */
+.wrap{max-width:980px;margin:0 auto;padding:14px 20px 48px}
+.pack{display:grid;grid-template-columns:1fr;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.cover{position:relative;min-height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#12141f;perspective:800px}
+.cover-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(30px) saturate(160%);opacity:.8;transform:scale(1.1)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,12,21,.55));pointer-events:none}
+.tilt{position:relative;z-index:1;margin:18px;transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;will-change:transform}
+.tilt img{display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:20px;box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18)}
+.cover-ph{position:relative;z-index:1;width:104px;height:104px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;background:linear-gradient(135deg,rgba(255,71,87,.5),rgba(142,92,255,.5));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 60px rgba(255,71,87,.35)}
+.info{position:relative;padding:22px 20px 24px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .8rem;border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.badge.type{background:linear-gradient(135deg,rgba(255,71,87,.45),rgba(255,165,2,.35));border-color:rgba(255,255,255,.28)}
+.ib{flex:none;width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s,transform .25s}
+.ib:hover{background:rgba(255,255,255,.18)}
+.ib:active{transform:scale(.92)}
+h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-break:break-word}
+.by{margin-top:.4rem;font-size:.82rem;color:var(--dim)}
+.by b{color:#fff;font-weight:600}
+.desc{margin-top:.9rem;font-size:.86rem;line-height:1.65;color:var(--dim);white-space:pre-line;word-break:break-word}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.stat{flex:1;min-width:96px;padding:.75rem .6rem;text-align:center;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);transition:transform .3s,background .3s}
+.stat:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+.stat i{display:block;margin-bottom:.3rem;font-size:.9rem;color:var(--acc2)}
+.stat b{display:block;font-size:.95rem;font-weight:700;word-break:break-word}
+.stat span{display:block;margin-top:.15rem;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.files{display:flex;flex-direction:column;gap:.65rem;margin-top:1.2rem}
+.files h2{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.frow{display:flex;align-items:center;gap:.8rem;padding:.7rem .75rem;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.ficon{flex:none;width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:linear-gradient(135deg,rgba(255,71,87,.4),rgba(142,92,255,.35));border:1px solid rgba(255,255,255,.22)}
+.ftxt{flex:1;min-width:0}
+.ftxt b{display:block;font-size:.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftxt span{display:flex;align-items:center;gap:.4rem;margin-top:.1rem;font-size:.68rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:#8a8f9c}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.bad{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+
+/* ===== TOMBOL DOWNLOAD: cairan naik saat diklik ===== */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.4rem;border-radius:22px;font:700 .95rem 'Poppins',sans-serif;color:#fff;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(255,71,87,.96),rgba(232,65,24,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 16px rgba(0,0,0,.12),0 10px 26px rgba(255,71,87,.32);overflow:hidden;transition:transform .25s,box-shadow .25s,background .4s;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.btn .lbl{position:relative;z-index:2;display:flex;align-items:center;gap:.6rem}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;z-index:1}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.wave{position:absolute;left:-10%;right:-10%;bottom:-130%;height:130%;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12));border-radius:42% 58% 0 0/18% 22% 0 0;transition:bottom 1.9s cubic-bezier(.3,.7,.2,1);animation:sway 2.4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(6%) scaleY(1.15)}}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 16px rgba(0,0,0,.12),0 14px 32px rgba(255,71,87,.45)}
+.btn:active{transform:scale(.97)}
+.btn.busy,.btn.work{pointer-events:none}
+.btn.busy .wave{bottom:-5%}
+.btn.done{pointer-events:none;background:linear-gradient(135deg,rgba(46,213,115,.95),rgba(0,168,255,.85));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 26px rgba(46,213,115,.35)}
+.btn.done .wave{bottom:-130%;transition:none}
+.btn.off{cursor:not-allowed;background:linear-gradient(135deg,#59606e,#3a3f4b);box-shadow:inset 0 1px 1px rgba(255,255,255,.3);pointer-events:none}
+.btn.off::after{display:none}
+.btn.big{width:100%;margin-top:1.3rem;padding:1.15rem 1.4rem;font-size:1.05rem}
+.btn.sm{flex:none;padding:.62rem 1rem;border-radius:16px;font-size:.78rem}
+.btn:focus-visible,.chip:focus-visible,.ib:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.note{display:flex;align-items:flex-start;gap:.6rem;margin-top:.9rem;padding:.65rem .8rem;border-radius:16px;font-size:.72rem;line-height:1.45;border:1px solid}
+.note i{margin-top:.1rem}
+.note.ok{color:#8ff0b3;background:rgba(46,213,115,.1);border-color:rgba(46,213,115,.3)}
+.note.warn{color:#ffd47a;background:rgba(255,165,2,.1);border-color:rgba(255,165,2,.35)}
+.note.bad{color:#ffb3ba;background:rgba(255,71,87,.12);border-color:rgba(255,71,87,.4)}
+.note b{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;color:#fff;overflow-wrap:anywhere}
+
+/* ===== CARA PASANG ===== */
+.how{margin-top:1rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.how summary{cursor:pointer;list-style:none;padding:.85rem 1rem;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;margin-left:auto;font-size:.7rem;transition:transform .3s}
+.how[open] summary::after{transform:rotate(180deg)}
+.steps{list-style:none;padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.6rem;counter-reset:s}
+.steps li{display:flex;gap:.7rem;align-items:flex-start;font-size:.78rem;line-height:1.55;color:var(--dim);counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+
+/* ===== KERANGKA MEMUAT & ERROR ===== */
+.sk{border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 70%);background-size:200% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.err{max-width:480px;margin:6vh auto 0;padding:34px 24px;text-align:center;animation:rise .6s both}
+.err .ico{width:74px;height:74px;margin:0 auto 1rem;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:rgba(255,71,87,.25);border:1px solid rgba(255,255,255,.25)}
+.err h1{font-size:1.3rem}
+.err p{margin:.6rem 0 1.3rem;font-size:.85rem;line-height:1.6;color:var(--dim)}
+.err .btn{display:inline-flex}
+.foot{text-align:center;margin-top:1.4rem;font-size:.7rem;color:rgba(255,255,255,.4)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;padding:.7rem 1.2rem;border-radius:50px;font-size:.78rem;font-weight:600;background:rgba(18,20,35,.92);border:1px solid rgba(255,255,255,.2);transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:820px){
+  .top{padding-top:26px}
+  .pack{grid-template-columns:minmax(300px,5fr) 7fr}
+  .cover{min-height:100%}
+  .tilt img{max-height:380px}
+  .info{padding:32px 32px 30px}
+  h1{font-size:2.1rem}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* glow */
-.bg-glow{
-  position:absolute;
-  width:500px;
-  height:500px;
-  background:#020617;
-  filter:blur(140px);
-  opacity:0.15;
-  border-radius:50%;
-  animation:move 10s infinite alternate ease-in-out;
-}
-
-@keyframes move{
-  from{transform:translate(-100px,-100px);}
-  to{transform:translate(120px,120px);}
-}
-
-/* brand */
-.brand{
-  position:absolute;
-  top:30px;
-  font-family:'Poppins',sans-serif;
-  font-size:26px;
-  font-weight:700;
-  color:#020617;
-}
-
-/* card */
-.box{
-  width:360px;
-  padding:45px;
-  border-radius:28px;
-  background:rgba(255,255,255,0.9);
-  backdrop-filter:blur(25px);
-  box-shadow:0 30px 80px rgba(0,0,0,0.08);
-  text-align:center;
-}
-
-/* loader */
-.loader{
-  width:60px;
-  height:60px;
-  border:5px solid rgba(0,0,0,0.1);
-  border-top:5px solid #020617;
-  border-radius:50%;
-  margin:auto;
-  animation:spin 1s linear infinite;
-}
-
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* success */
-.check{
-  display:none;
-  font-size:52px;
-  color:#020617;
-}
-
-/* text */
-h2{
-  margin-top:25px;
-  font-size:22px;
-  font-weight:600;
-}
-
-p{
-  font-size:14px;
-  color:#64748b;
-  margin-top:8px;
-}
-
-/* filename */
-.filename{
-  margin-top:10px;
-  font-size:13px;
-  color:#020617;
-  word-break:break-all;
-}
-
-/* progress */
-.progress{
-  margin-top:20px;
-  width:100%;
-  height:8px;
-  background:#e2e8f0;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.bar{
-  height:100%;
-  width:0%;
-  background:#020617;
-  transition:0.3s;
-}
-
-/* button */
-button{
-  margin-top:25px;
-  padding:12px 22px;
-  border:none;
-  border-radius:14px;
-  background:#020617;
-  color:white;
-  cursor:pointer;
-  transition:0.25s;
-}
-
-button:hover{
-  transform:translateY(-3px);
-  box-shadow:0 10px 25px rgba(2,6,23,0.4);
-}
-
-button:active{
-  transform:scale(0.95);
-}
+/* ===== UPGRADE TAMPILAN: kartu info, iklan di tengah, kartu unduh ===== */
+.wrap{display:flex;flex-direction:column;gap:18px}
+#app,#app2{display:contents}
+.titlebar{width:56px;height:4px;border-radius:4px;margin-top:.8rem;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(255,71,87,.5)}
+.cover-ph::after{content:"";position:absolute;inset:-16px;border-radius:38px;border:1px dashed rgba(255,255,255,.3);animation:spinSlow 20s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.adslot{display:none;width:100%;max-width:420px;margin:0 auto;padding:.7rem .4rem .9rem;text-align:center;border-radius:26px}
+.adslot.show{display:block;animation:rise .7s .05s both}
+.adlabel{display:block;margin-bottom:.45rem;font-size:.58rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.adbox{position:relative;z-index:3;min-height:50px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden;border-radius:12px}
+.getcard{width:100%;max-width:760px;margin:0 auto;padding:22px 20px 24px;animation:rise .7s .12s both}
+.sechead{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
+.secic{flex:none;width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.35)}
+.sechead h2{font-size:1.1rem;font-weight:800;letter-spacing:.3px}
+.sechead p{margin-top:.1rem;font-size:.72rem;color:var(--dim)}
+.getbody .btn.big{margin-top:.2rem}
+.ftxt span .ext,.ext{display:inline-block;flex:none;overflow:visible;margin:0;padding:.05rem .45rem;border-radius:6px;font-size:.58rem;font-weight:700;letter-spacing:.5px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.sponsor{margin-top:1rem;padding:1rem .9rem;border-radius:22px;text-align:center;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.25)}
+.sp-top{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.85rem}
+.sp-top i{color:var(--acc)}
+.sponsor p{margin:.45rem auto .8rem;max-width:420px;font-size:.72rem;line-height:1.55;color:var(--dim)}
+.spbtn{display:inline-flex;align-items:center;gap:.8rem;padding:.7rem 1.2rem;border-radius:50px;cursor:pointer;color:#fff;font:700 .8rem 'Poppins',sans-serif;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);transition:transform .2s,background .25s;-webkit-tap-highlight-color:transparent}
+.spbtn:hover{background:rgba(255,255,255,.18)}
+.spbtn:active{transform:scale(.95)}
+.spbtn.pulse{animation:pulse .35s ease}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.spbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.spdots{display:flex;gap:.35rem}
+.btn.locked{background:linear-gradient(135deg,#59606e,#3a3f4b);box-shadow:inset 0 1px 1px rgba(255,255,255,.3);cursor:not-allowed}
+.btn.locked::after{display:none}
+.btn.locked:hover{transform:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
+.btn.unlock{animation:unlock .9s cubic-bezier(.22,1,.36,1)}
+@keyframes unlock{0%{transform:scale(.94);filter:brightness(1.5)}60%{transform:scale(1.04)}100%{transform:none;filter:none}}
+.sponsor.ok{border-style:solid;border-color:rgba(46,213,115,.45);background:rgba(46,213,115,.08)}
+.sponsor.ok .sp-top i{color:var(--ok)}
+.sponsor{margin-top:0;margin-bottom:1rem}
+.sponsor.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.spbtn[disabled]{opacity:.7;cursor:default;pointer-events:none}
+.getbody .note{margin-top:.7rem}
+.diag{display:none;margin-top:.6rem;padding:.6rem .7rem;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);color:#fff;font:500 .62rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.savelink{color:#fff;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.sd{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);transition:all .25s}
+.sd.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 10px rgba(255,71,87,.8)}
+@media (max-width:380px){.wrap{padding-left:14px;padding-right:14px}.getcard{padding:18px 14px 20px}}
 </style>
 </head>
-
 <body>
+<div class="bg"></div><div class="grid"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="cubes" id="cubes" aria-hidden="true"></div>
 
-<div class="bg-glow"></div>
-<div class="brand">FaizCraftMC</div>
+<header class="top">
+  <a class="brand" href="/"><img src="icon1.png" alt="" onerror="this.style.display='none'"><span><b>FaizCraftMC</b><small>MARKETPLACE</small></span></a>
+  <div class="tools"><button class="chip" id="lang" type="button" aria-label="Language"><i class="fas fa-globe"></i><span id="langTxt">ID</span></button></div>
+</header>
 
-<div class="box">
-  <div class="loader" id="loader"></div>
-  <div class="check" id="check">✔</div>
-
-  <h2 id="title">Menyiapkan download...</h2>
-  <p id="status">Menghubungkan ke server</p>
-
-  <div class="filename" id="filename"></div>
-
-  <div class="progress">
-    <div class="bar" id="bar"></div>
+<main class="wrap">
+  <div id="app">
+    <noscript><div class="glass err"><h1>JavaScript diperlukan</h1><p>Aktifkan JavaScript untuk membuka halaman unduhan ini.</p></div></noscript>
   </div>
 
-  <button onclick="manualDownload()">Download Manual</button>
-</div>
+  <!-- Iklan banner: tepat di tengah antara info pack dan tombol unduh -->
+  <section class="adslot glass" id="adslot" aria-label="Advertisement">
+    <span class="adlabel" id="adLabel">Iklan</span>
+    <div class="adbox" id="adbox"></div>
+  </section>
+
+  <div id="app2"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const file = params.get("file");
+(function () {
+  'use strict';
 
-let progress = 0;
-let interval;
-let fileValid = false;
+  // Situs penyimpanan file yang dikenal aman. Link ke situs lain tetap bisa dipakai, tapi diberi peringatan.
+  var KNOWN_HOSTS = ['mediafire.com','drive.google.com','docs.google.com','mega.nz','mega.io','github.com','githubusercontent.com','dropbox.com','gofile.io','pixeldrain.com','sfile.mobi','workupload.com','mcpedl.com','curseforge.com','modrinth.com','catbox.moe','cdn.discordapp.com','media.discordapp.net','t.me','terabox.com','4shared.com','files.fm','vercel.app'];
+  var EXTS = ['mcaddon','mcpack','mcworld','mctemplate','zip'];
+  var TYPE_ICON = { addon:'fa-puzzle-piece', texture:'fa-palette', world:'fa-earth-asia', skin:'fa-user', mashup:'fa-bolt' };
 
-const bar = document.getElementById("bar");
+  var T = {
+    id: { dl:'Unduh', starting:'Memulai unduhan...', started:'Unduhan dimulai', pick:'Pilih file pack', size:'Ukuran', ver:'Versi', mc:'Minecraft', by:'oleh',
+          local:'Diunduh langsung dari server FaizCraftMC.', trusted:'Sumber dikenal:', unknown:'Link menuju situs luar. Pastikan kamu percaya pada sumbernya:',
+          how:'Cara pasang', s1:'Unduh file pack di atas.', s2:'Buka file .mcaddon / .mcpack / .mcworld. Minecraft akan mengimpornya otomatis.', s3:'Aktifkan pack di pengaturan dunia (Behavior Pack atau Resource Pack), lalu masuk ke dunia.',
+          getTitle:'Unduh', adLabel:'Iklan', spT:'Buka kunci unduhan', spD:'Klik tombol sponsor di bawah 5 kali. Setiap klik membuka link sponsor (iklan) di tab baru. Setelah 5 kali, tombol unduh terbuka.', spBtn:'Buka sponsor', spDone:'Terbuka', spOkT:'Unduhan terbuka', spOkD:'Terima kasih sudah mendukung! Silakan unduh pack-nya.', spThanks:'Terima kasih! Tombol unduh terbuka', locked:'Terkunci', needUnlock:'Klik tombol sponsor 5 kali dulu untuk membuka unduhan', nfiles:'file',
+          diagBtn:'Diagnosa', failed:'Gagal mengunduh. Coba lagi.', saveHint:'Unduhan selesai. Jika file belum tersimpan, ketuk:', saveBtn:'Simpan', inapp:'Kamu membuka halaman ini dari dalam aplikasi (TikTok/Instagram/dll). Unduhan sering diblokir di sini. Jika gagal, buka link ini di Chrome atau Safari.', copyLinkBtn:'Salin link', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
+          missingNote:'File pack belum ada di server. Admin: upload file ke folder files/ dengan nama persis:',
+          denyT:'Pack tidak bisa dibuka', denyD:'Server menolak membaca data pack ini. Admin: periksa aturan Firestore (koleksi packs harus boleh dibaca publik), lalu coba lagi.', errT:'Link tidak valid', errD:'Halaman unduhan ini tidak punya data pack yang benar. Minta link baru ke admin, atau kembali ke beranda.',
+          nfT:'Pack tidak ditemukan', nfD:'Tidak ada pack dengan nama ini. Periksa lagi link-nya, atau minta link baru ke admin.', home:'Ke beranda', foot:'Marketplace addon Minecraft', copied:'Link disalin', copy:'Salin link',
+          types:{addon:'Addon',texture:'Paket Tekstur',world:'Dunia',skin:'Kulit',mashup:'Mashup'} },
+    en: { dl:'Download', starting:'Starting download...', started:'Download started', pick:'Choose a pack file', size:'Size', ver:'Version', mc:'Minecraft', by:'by',
+          local:'Downloaded directly from the FaizCraftMC server.', trusted:'Known source:', unknown:'This link goes to an outside site. Make sure you trust the source:',
+          how:'How to install', s1:'Download the pack file above.', s2:'Open the .mcaddon / .mcpack / .mcworld file. Minecraft will import it automatically.', s3:'Enable the pack in the world settings (Behavior Pack or Resource Pack), then enter the world.',
+          getTitle:'Download', adLabel:'Advertisement', spT:'Unlock the download', spD:'Tap the sponsor button below 5 times. Each tap opens a sponsor link (ad) in a new tab. After 5 taps, the download button unlocks.', spBtn:'Open sponsor', spDone:'Unlocked', spOkT:'Download unlocked', spOkD:'Thanks for your support! You can download the pack now.', spThanks:'Thanks! Download unlocked', locked:'Locked', needUnlock:'Tap the sponsor button 5 times first to unlock the download', nfiles:'files',
+          diagBtn:'Diagnose', failed:'Download failed. Please try again.', saveHint:'Download finished. If the file was not saved, tap:', saveBtn:'Save', inapp:'You are viewing this page inside an app (TikTok/Instagram/etc). Downloads are often blocked here. If it fails, open this link in Chrome or Safari.', copyLinkBtn:'Copy link', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
+          missingNote:'The pack file is not on the server yet. Admin: upload the file to the files/ folder with this exact name:',
+          denyT:'This pack cannot be opened', denyD:'The server refused to read this pack. Admin: check the Firestore rules (the packs collection must be publicly readable), then try again.', errT:'Invalid link', errD:'This download page has no valid pack data. Ask the admin for a new link, or go back home.',
+          nfT:'Pack not found', nfD:'There is no pack with this name. Check the link again, or ask the admin for a new one.', home:'Go home', foot:'Minecraft addon marketplace', copied:'Link copied', copy:'Copy link',
+          types:{addon:'Addon',texture:'Texture Pack',world:'World',skin:'Skin',mashup:'Mashup'} }
+  };
 
-if(file){
-  document.getElementById("filename").innerText = file.split("/").pop();
-}
+  var lang = (function () {
+    try { var s = localStorage.getItem('faizcraft_language'); if (s === 'id' || s === 'en') return s; } catch (e) {}
+    return /^id/i.test(navigator.language || '') ? 'id' : 'en';
+  })();
 
-// cek file
-async function checkFile(url){
-  try{
-    const res = await fetch(url,{method:"HEAD"});
-    return res.ok;
-  }catch{
-    return false;
+  /* ---------- util ---------- */
+  function slugify(t) { return String(t || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '').replace(/\-\-+/g, '-').replace(/^-+/, '').replace(/-+$/, ''); }
+  function str(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200); }
+  function fmtBytes(b) { if (b < 1024) return b + ' B'; var u = ['KB','MB','GB'], i = -1; do { b /= 1024; i++; } while (b >= 1024 && i < 2); return (b >= 100 ? b.toFixed(0) : b.toFixed(1)).replace(/\.0$/, '') + ' ' + u[i]; }
+  function pretty(slug) { return slug.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+  function b64urlDecode(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
   }
-}
+  function safeUrl(u) {
+    u = str(u, 2000);
+    if (!u) return null;
+    if (/^\/(?![\/\\])/.test(u)) return { href: u, host: location.hostname, local: true };
+    try {
+      var x = new URL(u);
+      if (x.protocol !== 'https:' && x.protocol !== 'http:') return null;
+      return { href: x.href, host: x.hostname.replace(/^www\./, ''), local: false };
+    } catch (e) { return null; }
+  }
+  function isKnown(host) {
+    if (host === location.hostname) return true;
+    return KNOWN_HOSTS.some(function (h) { return host === h || host.slice(-h.length - 1) === '.' + h; });
+  }
+  function fnameOf(f) { return f.st ? f.st.fn : fileName(f.u); }
+  function fileName(url) { try { return decodeURIComponent(url.href.split(/[?#]/)[0].split('/').pop() || ''); } catch (e) { return ''; } }
+  function extIcon(url) { return /\.(mcaddon|mcpack|mcworld|mctemplate|zip|rar|7z)$/.test(url.href.split(/[?#]/)[0].toLowerCase()) ? 'fa-file-zipper' : 'fa-file-arrow-down'; }
 
-// progress sekali
-function startProgress(callback){
-  clearInterval(interval);
-  progress = 0;
-  bar.style.width = "0%";
+  // ubah data mentah (dari link panjang atau berkas json) menjadi data bersih
+  function normalize(raw, slug) {
+    if (!raw || typeof raw !== 'object') return null;
+    var files = (Array.isArray(raw.f) ? raw.f : []).slice(0, 20).map(function (f) {
+      if (!f) return null;
+      if (f.fid && slug && /^[A-Za-z0-9]{4,40}$/.test(String(f.fid))) {
+        var cn = parseInt(f.cn, 10), z = parseInt(f.z, 10) || 0;
+        if (!(cn >= 1 && cn <= 400)) return null;
+        var fn = str(f.fn, 120).replace(/[\\\/:*?"<>|]+/g, '-') || 'pack.mcaddon';
+        return { l: str(f.l, 80), s: str(f.s, 30) || (z ? fmtBytes(z) : ''), u: { href: '#', host: 'FaizCraftMC', local: true, stored: true }, st: { fid: String(f.fid), fn: fn, z: z, cn: cn, slug: slug } };
+      }
+      var u = safeUrl(f.u);
+      return u ? { l: str(f.l, 80), s: str(f.s, 30), u: u } : null;
+    }).filter(Boolean);
+    if (!files.length) return null;
+    var img = safeUrl(raw.img);
+    return { n: str(raw.n, 120) || 'Pack', t: TYPE_ICON[raw.t] ? raw.t : 'addon', v: str(raw.v, 30), mc: str(raw.mc, 30),
+             c: str(raw.c, 60), s: str(raw.s, 30), desc: str(raw.desc, 1200), img: img ? img.href : '', f: files };
+  }
 
-  interval = setInterval(()=>{
-    progress += Math.random()*7;
-    if(progress >= 100){
-      progress = 100;
-      bar.style.width = "100%";
-      clearInterval(interval);
-      callback();
+  /* ---------- baca link: panjang (?d=) atau pendek (?nama-pack) ---------- */
+  var q = new URLSearchParams(location.search);
+  function requestedSlug() {
+    var p = q.get('pack') || q.get('p');
+    if (p) return slugify(p);
+    var m = location.pathname.match(/\/download\/([^\/]+)\/?$/);
+    if (m) { try { return slugify(decodeURIComponent(m[1])); } catch (e) {} }
+    var raw = location.search.slice(1).split('&')[0];
+    if (raw && raw.indexOf('=') === -1) { try { return slugify(decodeURIComponent(raw)); } catch (e) {} }
+    return '';
+  }
+
+  function fetchOk(url, method) {
+    return fetch(url, { method: method || 'HEAD', cache: 'no-store' }).then(function (r) {
+      var ct = (r.headers.get('content-type') || '').toLowerCase();
+      return { ok: r.ok && ct.indexOf('text/html') === -1, size: parseInt(r.headers.get('content-length') || '0', 10) || 0, res: r };
+    });
+  }
+
+  // 1) berkas data packs/<nama>.json  2) tebak file files/<nama>.mcaddon dst.
+  function loadBySlug(slug) {
+    return readDoc('packs/' + slug)
+      .then(function (d) { return d ? normalize(d, slug) : null; })
+      .catch(function (e) { if (e && e.code === 'permission-denied') loadErr = 'permission-denied'; return null; })
+      .then(function (d) { return d || loadFromRepo(slug); });
+  }
+  function loadFromRepo(slug) {
+    return fetch('/packs/' + encodeURIComponent(slug) + '.json', { cache: 'no-store' }).then(function (r) {
+      var ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (r.ok && ct.indexOf('text/html') === -1) return r.json().then(normalize);
+      return null;
+    }).catch(function () { return null; }).then(function (d) {
+      if (d) return d;
+      var i = 0;
+      function next() {
+        if (i >= EXTS.length) return null;
+        var ext = EXTS[i++], href = '/files/' + slug + '.' + ext;
+        return fetchOk(href).then(function (r) {
+          if (!r.ok) return next();
+          var type = ext === 'mcworld' || ext === 'mctemplate' ? 'world' : 'addon';
+          return normalize({ n: pretty(slug), t: type, f: [{ u: href, s: r.size ? fmtBytes(r.size) : '' }] });
+        }).catch(next);
+      }
+      return next();
+    });
+  }
+
+  /* ---------- Firebase (dimuat saat dibutuhkan) ---------- */
+  var dbP = null;
+  function loadScript(src) {
+    return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error('script')); }; document.head.appendChild(s); });
+  }
+  function getDb() {
+    if (dbP) return dbP;
+    dbP = loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js')
+      .then(function () { return loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js'); })
+      .then(function () { return fetch('/api/config', { cache: 'no-store' }); })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        if (!firebase.apps.length) firebase.initializeApp(c.firebase);
+        var db = firebase.firestore();
+        try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
+        return db;
+      });
+    dbP.catch(function () { dbP = null; });
+    return dbP;
+  }
+  // REST: satu permintaan HTTPS biasa, jauh lebih tahan terhadap jaringan HP/aplikasi dibanding SDK (WebChannel).
+  var cfgP = null;
+  function getCfg() {
+    if (cfgP) return cfgP;
+    cfgP = fetch('/api/config', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('config'); return r.json(); }).then(function (c) { return c.firebase; });
+    cfgP.catch(function () { cfgP = null; });
+    return cfgP;
+  }
+  function fromFs(v) {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return parseInt(v.integerValue, 10);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if (v.mapValue) return fieldsToObj(v.mapValue.fields || {});
+    if (v.arrayValue) return (v.arrayValue.values || []).map(fromFs);
+    return null;
+  }
+  function fieldsToObj(f) { var o = {}; Object.keys(f).forEach(function (k) { o[k] = fromFs(f[k]); }); return o; }
+  function restGet(path) {
+    return getCfg().then(function (cfg) {
+      var url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/' + path + '?key=' + encodeURIComponent(cfg.apiKey);
+      return fetch(url).then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) { var e = new Error('HTTP ' + r.status); e.code = (r.status === 401 || r.status === 403) ? 'permission-denied' : 'http-' + r.status; throw e; }
+        return r.json().then(function (j) { return fieldsToObj(j.fields || {}); });
+      });
+    });
+  }
+  // baca satu dokumen: SDK Firebase dulu (cara yang sama dengan index.html), kalau gagal baru REST. null = dokumen tidak ada.
+  function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { var e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
+  function sdkGet(path) {
+    return withTimeout(getDb().then(function (db) { return db.doc(path).get(); }), 25000).then(function (snap) { return snap.exists ? snap.data() : null; });
+  }
+  function readDoc(path) {
+    return sdkGet(path).catch(function (e1) {
+      if (e1 && e1.code === 'permission-denied') throw e1;
+      return restGet(path).catch(function (e2) {
+        if (e2 && e2.code === 'permission-denied') throw e2;
+        var e = new Error(((e2 && e2.message) || 'gagal') + ' | sdk: ' + ((e1 && (e1.code || e1.message)) || '?'));
+        e.code = (e2 && e2.code) || (e1 && e1.code) || 'read-failed';
+        throw e;
+      });
+    });
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); }, 1000);
+    return url;      // tidak dilepas: dipakai tautan cadangan "Simpan file" bila unduhan otomatis diblokir peramban
+  }
+  // ambil semua potongan file (3 sekaligus, tiap potongan dicoba ulang sampai 3 kali), lalu rakit menjadi satu file
+  function downloadStored(file, onProgress) {
+    var st = file.st, parts = new Array(st.cn), done = 0, next = 0, base = 'packs/' + st.slug + '/chunks/';
+    function getChunk(i, tries) {
+      return readDoc(base + st.fid + '_' + i).then(function (d) {
+        if (!d || typeof d.d !== 'string') { var e = new Error('chunk ' + i + ' hilang'); e.code = 'chunk-missing'; throw e; }
+        return d.d;
+      }).catch(function (e) {
+        if (tries > 1 && !(e && (e.code === 'permission-denied' || e.code === 'chunk-missing'))) return new Promise(function (r) { setTimeout(r, 700); }).then(function () { return getChunk(i, tries - 1); });
+        throw e;
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      var failed = false;
+      function pump() {
+        if (failed || next >= st.cn) return;
+        var i = next++;
+        getChunk(i, 3).then(function (b64) {
+          parts[i] = b64ToBytes(b64); done++; onProgress(done / st.cn);
+          if (done >= st.cn) resolve(); else pump();
+        }).catch(function (e) { failed = true; reject(e); });
+      }
+      for (var k = 0; k < Math.min(3, st.cn); k++) pump();
+    }).then(function () {
+      var blob = new Blob(parts, { type: 'application/octet-stream' });
+      return saveBlob(blob, st.fn);
+    });
+  }
+
+  /* ---------- diagnosa koneksi (muncul saat unduhan gagal, atau buka dengan &debug=1) ---------- */
+  function runDiag(slug, fid, out) {
+    var lines = [];
+    function log(x) { lines.push(x); out.textContent = lines.join('\n'); }
+    function tryStep(label, fn) {
+      var t0 = Date.now();
+      return fn().then(function (r) { log('[OK]    ' + label + (r ? ' - ' + r : '') + ' (' + (Date.now() - t0) + ' ms)'); }, function (e) { log('[GAGAL] ' + label + ' - ' + ((e && (e.code ? e.code + ': ' : '') + e.message) || e)); });
+    }
+    log('Halaman : ' + location.origin + (slug ? '  pack=' + slug : ''));
+    log('Browser : ' + (navigator.userAgent || '').slice(0, 110));
+    log('Blob/URL: ' + (typeof Blob !== 'undefined' && !!URL.createObjectURL ? 'ada' : 'TIDAK ADA') + ', aman(https): ' + window.isSecureContext);
+    return tryStep('/api/config', function () { return getCfg().then(function (c) { return 'project ' + c.projectId + ', domain ' + c.authDomain; }); })
+      .then(function () { return tryStep('SDK Firebase dimuat', function () { return getDb().then(function () { return 'siap'; }); }); })
+      .then(function () { return tryStep('SDK baca packs/' + slug, function () { return sdkGet('packs/' + slug).then(function (d) { return d ? 'ada, ' + (d.f || []).length + ' file' : 'TIDAK ADA'; }); }); })
+      .then(function () { return tryStep('REST baca packs/' + slug, function () { return restGet('packs/' + slug).then(function (d) { return d ? 'ada' : 'TIDAK ADA'; }); }); })
+      .then(function () { if (!fid) return; return tryStep('SDK baca potongan 0', function () { return sdkGet('packs/' + slug + '/chunks/' + fid + '_0').then(function (d) { return d && d.d ? Math.round(d.d.length / 1024) + ' KB' : 'TIDAK ADA'; }); }); })
+      .then(function () { if (!fid) return; return tryStep('REST baca potongan 0', function () { return restGet('packs/' + slug + '/chunks/' + fid + '_0').then(function (d) { return d && d.d ? Math.round(d.d.length / 1024) + ' KB' : 'TIDAK ADA'; }); }); })
+      .then(function () { log('Selesai. Salin atau foto hasil ini lalu kirim ke admin.'); });
+  }
+
+  /* ---------- DOM ---------- */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function icon(cls) { return el('i', 'fas ' + cls); }
+  var app = document.getElementById('app'), app2 = document.getElementById('app2'), adslot = document.getElementById('adslot');
+  // Iklan banner dijalankan di dalam iframe terpisah supaya skrip iklan tidak mengganggu tombol unduh.
+  var AD_SANDBOX = true;   // ubah ke false bila iklan tidak tampil di dalam iframe terkunci
+  var AD_HTML = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body>'
+    + '<scr' + 'ipt>atOptions = {\'key\' : \'6f4c2319f366af3c381bbbc33127847d\', \'format\' : \'iframe\', \'height\' : 50, \'width\' : 320, \'params\' : {}};</scr' + 'ipt>'
+    + '<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/6f4c2319f366af3c381bbbc33127847d"></scr' + 'ipt></body></html>';
+  var adLoaded = false;
+  function loadAd() {
+    if (adLoaded) return; adLoaded = true;
+    var f = document.createElement('iframe');
+    f.title = 'Advertisement'; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0');
+    if (AD_SANDBOX) f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+    f.style.cssText = 'border:0;width:320px;height:50px;max-width:100%;background:transparent;display:block';
+    f.srcdoc = AD_HTML;
+    document.getElementById('adbox').appendChild(f);
+  }
+  var saveRef = null;
+  var SPONSOR_URL = 'https://arwf.org/4/522fbeac79e6dcc40cc557f9e60674e8', SPONSOR_NEED = 5, sponsorCount = 0, unlocked = false, lockRefs = [], failRef = null, sponsorRef = null;
+  try { sponsorCount = Math.min(SPONSOR_NEED, parseInt(sessionStorage.getItem('fc_sp') || '0', 10) || 0); unlocked = sponsorCount >= SPONSOR_NEED; } catch (e) {}
+  function saveSp() { try { sessionStorage.setItem('fc_sp', String(sponsorCount)); } catch (e) {} }
+  function clearAll() { lockRefs = []; failRef = null; sponsorRef = null; saveRef = null;
+    app.textContent = ''; app2.textContent = ''; document.getElementById('foot').textContent = ''; adslot.classList.remove('show'); }
+  var toastT;
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2000); }
+
+  var loadErr = '';
+  var data = null, state = 'loading', avail = [], slugReq = requestedSlug();
+
+  function paintLock(r) {
+    if (unlocked) { r.a.classList.remove('locked'); r.a.removeAttribute('aria-disabled'); if (!r.a.classList.contains('work') && !r.a.classList.contains('done')) { r.ic.className = 'fas fa-download'; r.tx.textContent = r.t.dl; } }
+    else { r.a.classList.add('locked'); r.a.setAttribute('aria-disabled', 'true'); r.ic.className = 'fas fa-lock'; r.tx.textContent = r.t.locked; }
+  }
+  function nudgeLock(t) {
+    toast(t.needUnlock);
+    if (sponsorRef) { sponsorRef.classList.remove('shake'); void sponsorRef.offsetWidth; sponsorRef.classList.add('shake'); }
+  }
+  function dlButton(file, idx, cls, t) {
+    if (avail[idx] === 'missing') {
+      var off = el('span', 'btn off ' + cls); var l0 = el('span', 'lbl'); l0.appendChild(icon('fa-ban')); l0.appendChild(el('span', null, t.unavailable)); off.appendChild(l0); return off;
+    }
+    var a = el('a', 'btn ' + cls);
+    a.href = file.u.href;
+    a.rel = 'noopener noreferrer';
+    if (!file.u.local) a.target = '_blank';
+    var wave = el('span', 'wave'), lbl = el('span', 'lbl'), ic = icon('fa-download'), tx = el('span', null, t.dl);
+    lbl.appendChild(ic); lbl.appendChild(tx); a.appendChild(wave); a.appendChild(lbl);
+    function reset() { a.classList.remove('busy', 'done', 'work'); wave.style.cssText = ''; ic.className = 'fas fa-download'; tx.textContent = t.dl; }
+    // terkunci sampai tombol sponsor diklik 5 kali
+    lockRefs.push({ a: a, ic: ic, tx: tx, t: t });
+    paintLock({ a: a, ic: ic, tx: tx, t: t });
+    a.addEventListener('click', function (e) {
+      if (!unlocked) { e.preventDefault(); e.stopImmediatePropagation(); nudgeLock(t); }
+    }, true);
+    if (file.st) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (a.classList.contains('work') || a.classList.contains('done')) return;
+        a.classList.add('work'); ic.className = 'fas fa-circle-notch spin'; tx.textContent = t.starting;
+        wave.style.transition = 'bottom .25s linear'; wave.style.bottom = '-130%';
+        if (failRef) failRef.style.display = 'none';
+        downloadStored(file, function (p) { var pc = Math.round(p * 100); tx.textContent = pc + '%'; wave.style.bottom = (-130 + 125 * p) + '%'; })
+          .then(function (blobUrl) {
+            if (saveRef && blobUrl) {
+              saveRef.textContent = ''; saveRef.appendChild(icon('fa-circle-check'));
+              var sd = el('div'); sd.appendChild(document.createTextNode(t.saveHint + ' ')); var sa = el('a', 'savelink', t.saveBtn + ' ' + file.st.fn);
+              sa.href = blobUrl; sa.setAttribute('download', file.st.fn); sd.appendChild(sa); saveRef.appendChild(sd); saveRef.style.display = 'flex';
+            }
+            a.classList.remove('work'); a.classList.add('done'); wave.style.cssText = ''; ic.className = 'fas fa-circle-check'; tx.textContent = t.started;
+            setTimeout(reset, 4200);
+          })
+          .catch(function (err) {
+            reset();
+            var why = (err && (err.code || err.message)) || '';
+            toast(T[lang].failed);
+            if (failRef) { failRef.textContent = ''; failRef.appendChild(icon('fa-circle-exclamation')); var d = el('div'); d.appendChild(document.createTextNode(T[lang].failed + ' ')); if (why) d.appendChild(el('code', null, String(why).slice(0, 160))); failRef.appendChild(d);
+              var db2 = el('button', 'savelink', T[lang].diagBtn); db2.type = 'button'; db2.style.cssText = 'background:none;border:0;cursor:pointer;font:inherit;margin-left:.5rem';
+              var pre = el('pre', 'diag');
+              db2.addEventListener('click', function () { db2.disabled = true; pre.style.display = 'block'; pre.textContent = '...'; runDiag(file.st.slug, file.st.fid, pre); });
+              d.appendChild(db2); d.appendChild(pre); failRef.style.display = 'flex'; }
+          });
+      });
+      return a;
+    }
+    a.addEventListener('click', function () {
+      a.classList.add('busy'); ic.className = 'fas fa-circle-notch spin'; tx.textContent = t.starting;
+      setTimeout(function () { a.classList.remove('busy'); a.classList.add('done'); ic.className = 'fas fa-circle-check'; tx.textContent = t.started; }, 1900);
+      setTimeout(function () { a.classList.remove('done'); ic.className = 'fas fa-download'; tx.textContent = t.dl; }, 5200);
+    });
+    return a;
+  }
+
+  // Kunci unduhan: tombol sponsor diklik 5 kali (tiap klik membuka link sponsor), lalu tombol unduh terbuka.
+  function sponsorBox(t) {
+    var box = el('div', 'sponsor' + (unlocked ? ' ok' : '')); sponsorRef = box;
+    var top = el('div', 'sp-top'), tic = icon(unlocked ? 'fa-lock-open' : 'fa-lock'), tt = el('b', null, unlocked ? t.spOkT : t.spT);
+    top.appendChild(tic); top.appendChild(tt); box.appendChild(top);
+    var pd = el('p', null, unlocked ? t.spOkD : t.spD); box.appendChild(pd);
+    var btn = el('button', 'spbtn'); btn.type = 'button';
+    var dots = el('span', 'spdots'), ds = [];
+    for (var i = 0; i < SPONSOR_NEED; i++) { var d = el('i', 'sd'); ds.push(d); dots.appendChild(d); }
+    var lab = el('span');
+    function paint() {
+      ds.forEach(function (d, i) { d.className = 'sd' + (i < sponsorCount ? ' on' : ''); });
+      lab.textContent = unlocked ? t.spDone : t.spBtn + ' ' + sponsorCount + '/' + SPONSOR_NEED;
+      btn.disabled = unlocked; box.classList.toggle('ok', unlocked);
+      tic.className = 'fas ' + (unlocked ? 'fa-lock-open' : 'fa-lock'); tt.textContent = unlocked ? t.spOkT : t.spT; pd.textContent = unlocked ? t.spOkD : t.spD;
+    }
+    btn.appendChild(dots); btn.appendChild(lab); paint();
+    btn.addEventListener('click', function () {
+      if (unlocked) return;
+      sponsorCount++; saveSp();
+      window.open(SPONSOR_URL, '_blank', 'noopener,noreferrer');      // tiap klik masuk ke iklan
+      btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+      if (sponsorCount >= SPONSOR_NEED) {
+        unlocked = true; toast(t.spThanks);
+        lockRefs.forEach(function (r) { paintLock(r); r.a.classList.add('unlock'); setTimeout(function () { r.a.classList.remove('unlock'); }, 1200); });
+      }
+      paint();
+    });
+    box.appendChild(btn);
+    return box;
+  }
+
+  function note(kind, ic, text, strong, code) {
+    var n = el('div', 'note ' + kind); n.appendChild(icon(ic));
+    var s = el('div'); s.appendChild(document.createTextNode(text + (strong || code ? ' ' : '')));
+    if (strong) s.appendChild(el('b', null, strong));
+    if (code) s.appendChild(el('code', null, code));
+    n.appendChild(s); return n;
+  }
+
+  function renderSkeleton() {
+    clearAll();
+    var card = el('article', 'glass pack');
+    var cover = el('div', 'cover'); var sk = el('div', 'sk'); sk.style.cssText = 'width:120px;height:120px;border-radius:30px;position:relative;z-index:1'; cover.appendChild(sk); card.appendChild(cover);
+    var info = el('div', 'info');
+    [['60%', 22], ['85%', 34], ['40%', 14], ['100%', 60], ['100%', 56]].forEach(function (s, i) { var b = el('div', 'sk'); b.style.cssText = 'width:' + s[0] + ';height:' + s[1] + 'px;margin-top:' + (i ? 14 : 0) + 'px'; info.appendChild(b); });
+    card.appendChild(info); app.appendChild(card); sheen();
+  }
+
+  function renderError(t, notFound) {
+    clearAll();
+    var box = el('section', 'glass err');
+    var ic = el('div', 'ico'); ic.appendChild(icon(notFound ? 'fa-box-open' : 'fa-link-slash')); box.appendChild(ic);
+    box.appendChild(el('h1', null, notFound ? (loadErr === 'permission-denied' ? t.denyT : t.nfT) : t.errT));
+    box.appendChild(el('p', null, notFound ? (loadErr === 'permission-denied' ? t.denyD : t.nfD) : t.errD));
+    var a = el('a', 'btn'); a.href = '/'; var l = el('span', 'lbl'); l.appendChild(icon('fa-house')); l.appendChild(el('span', null, t.home)); a.appendChild(l);
+    box.appendChild(a);
+    if (notFound && slugReq) {
+      var dg = el('button', 'savelink', t.diagBtn); dg.type = 'button'; dg.style.cssText = 'display:block;margin:1rem auto 0;background:none;border:0;cursor:pointer;font:inherit;font-size:.8rem';
+      var pre = el('pre', 'diag');
+      dg.addEventListener('click', function () { dg.disabled = true; pre.style.display = 'block'; pre.textContent = '...'; runDiag(slugReq, '', pre); });
+      box.appendChild(dg); box.appendChild(pre);
+    }
+    app.appendChild(box);
+    document.title = (notFound ? t.nfT : t.errT) + ' - FaizCraftMC Marketplace'; sheen();
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('langTxt').textContent = lang.toUpperCase();
+    if (state === 'loading') return renderSkeleton();
+    if (!data) return renderError(t, !!slugReq && state === 'notfound');
+
+    clearAll();
+    var card = el('article', 'glass pack');
+
+    // sampul: gambar utuh (tidak terpotong) di atas latar blur dari gambar yang sama
+    var cover = el('div', 'cover');
+    function placeholder() { cover.textContent = ''; var ph = el('div', 'cover-ph'); ph.appendChild(icon(TYPE_ICON[data.t])); cover.appendChild(ph); }
+    if (data.img) {
+      var bg = el('div', 'cover-bg'); bg.style.backgroundImage = 'url("' + data.img.replace(/"/g, '%22') + '")'; cover.appendChild(bg);
+      var tilt = el('div', 'tilt');
+      var im = el('img'); im.alt = data.n; im.referrerPolicy = 'no-referrer'; im.src = data.img; im.onerror = placeholder;
+      tilt.appendChild(im); cover.appendChild(tilt);
+      if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        cover.addEventListener('pointermove', function (e) {
+          var r = cover.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          tilt.style.transform = 'rotateY(' + (x * 14).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg)';
+        });
+        cover.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+      }
+    } else placeholder();
+    card.appendChild(cover);
+
+    var info = el('div', 'info');
+    var head = el('div', 'head');
+    var badges = el('div', 'badges');
+    var bt = el('span', 'badge type'); bt.appendChild(icon(TYPE_ICON[data.t])); bt.appendChild(document.createTextNode(t.types[data.t])); badges.appendChild(bt);
+    if (data.v) { var bv = el('span', 'badge'); bv.appendChild(icon('fa-tag')); bv.appendChild(document.createTextNode('v' + data.v.replace(/^v/i, ''))); badges.appendChild(bv); }
+    if (data.mc) { var bm = el('span', 'badge'); bm.appendChild(icon('fa-cube')); bm.appendChild(document.createTextNode('MC ' + data.mc)); badges.appendChild(bm); }
+    head.appendChild(badges);
+    var cp = el('button', 'ib'); cp.type = 'button'; cp.title = t.copy; cp.setAttribute('aria-label', t.copy); cp.appendChild(icon('fa-link'));
+    cp.addEventListener('click', function () {
+      function ok() { toast(t.copied); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(location.href).then(ok, ok); else { var ta = el('textarea'); ta.value = location.href; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); ok(); }
+    });
+    head.appendChild(cp);
+    info.appendChild(head);
+
+    info.appendChild(el('h1', null, data.n));
+    info.appendChild(el('div', 'titlebar'));
+    if (data.c) { var by = el('p', 'by'); by.appendChild(document.createTextNode(t.by + ' ')); by.appendChild(el('b', null, data.c)); info.appendChild(by); }
+    if (data.desc) info.appendChild(el('p', 'desc', data.desc));
+
+    var single = data.f.length === 1;
+    var size = data.s || (single ? data.f[0].s : '');
+    var stats = el('div', 'stats');
+    function stat(ic, v, l) { var s = el('div', 'stat'); s.appendChild(icon(ic)); s.appendChild(el('b', null, v)); s.appendChild(el('span', null, l)); stats.appendChild(s); }
+    if (size) stat('fa-hard-drive', size, t.size);
+    if (data.v) stat('fa-tag', data.v.replace(/^v/i, ''), t.ver);
+    if (data.mc) stat('fa-cube', data.mc, t.mc);
+    if (stats.children.length) info.appendChild(stats);
+
+    card.appendChild(info); app.appendChild(card);
+
+    /* kartu kedua: unduh (iklan ada di antara dua kartu) */
+    var get = el('section', 'glass getcard ringed');
+    var gh = el('div', 'sechead');
+    var gi = el('span', 'secic'); gi.appendChild(icon('fa-cloud-arrow-down')); gh.appendChild(gi);
+    var gt = el('div'); gt.appendChild(el('h2', null, t.getTitle));
+    gt.appendChild(el('p', null, data.f.length + ' ' + t.nfiles + (size ? '  \u00b7  ' + size : ''))); gh.appendChild(gt);
+    get.appendChild(gh);
+    var body = el('div', 'getbody');
+    body.appendChild(sponsorBox(t));
+    if (/FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Line\/|; wv\)|WebView|MicroMessenger|GSA\//i.test(navigator.userAgent || '')) {
+      var ia = note('warn', 'fa-triangle-exclamation', t.inapp);
+      var cb = el('button', 'savelink', t.copyLinkBtn); cb.type = 'button'; cb.style.cssText = 'background:none;border:0;cursor:pointer;font:inherit;margin-left:.4rem';
+      cb.addEventListener('click', function () { var ta = el('textarea'); ta.value = location.href; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); toast(t.copied); });
+      ia.lastChild.appendChild(cb); body.appendChild(ia);
+    }
+
+    if (single) {
+      body.appendChild(dlButton(data.f[0], 0, 'big', t));
     } else {
-      bar.style.width = progress + "%";
+      var files = el('div', 'files'); files.appendChild(el('h2', null, t.pick));
+      data.f.forEach(function (f, i) {
+        var row = el('div', 'frow');
+        var fi = el('div', 'ficon'); fi.appendChild(icon(f.st ? 'fa-file-zipper' : extIcon(f.u))); row.appendChild(fi);
+        var tx = el('div', 'ftxt');
+        tx.appendChild(el('b', null, f.l || fnameOf(f) || ('File ' + (i + 1))));
+        var meta = el('span');
+        if (f.u.local) { var dot = el('i', 'dot' + (avail[i] === 'ok' ? ' ok' : avail[i] === 'missing' ? ' bad' : '')); meta.appendChild(dot); }
+        var em = /\.([a-z0-9]{2,8})$/i.exec(fnameOf(f) || ''); if (em) { meta.appendChild(el('span', 'ext', em[1].toUpperCase())); }
+        meta.appendChild(document.createTextNode([f.s, f.u.host].filter(Boolean).join('  \u00b7  '))); tx.appendChild(meta);
+        row.appendChild(tx); row.appendChild(dlButton(f, i, 'sm', t)); files.appendChild(row);
+      });
+      body.appendChild(files);
     }
-  },200);
-}
 
-// auto start
-window.onload = async () => {
+    // transparansi tujuan unduhan + peringatan file hilang
+    var seen = {};
+    data.f.forEach(function (f, i) {
+      var k = f.u.host + '|' + f.u.local; if (seen[k]) return; seen[k] = 1;
+      if (f.u.local) body.appendChild(note('ok', 'fa-shield-halved', t.local));
+      else if (isKnown(f.u.host)) body.appendChild(note('ok', 'fa-circle-check', t.trusted, f.u.host));
+      else body.appendChild(note('warn', 'fa-triangle-exclamation', t.unknown, f.u.host));
+    });
+    data.f.forEach(function (f, i) { if (avail[i] === 'missing') body.appendChild(note('bad', 'fa-circle-exclamation', t.missingNote, null, fnameOf(f) || f.u.href)); });
 
-  document.getElementById("status").innerText = "Memeriksa file...";
-  fileValid = file ? await checkFile(file) : false;
+    failRef = el('div', 'note bad'); failRef.style.display = 'none'; body.appendChild(failRef);
+    saveRef = el('div', 'note ok'); saveRef.style.display = 'none'; body.appendChild(saveRef);
 
-  startProgress(()=>{
-    document.getElementById("loader").style.display = "none";
+    var how = el('details', 'how');
+    var sm = el('summary'); sm.appendChild(icon('fa-circle-info')); sm.appendChild(document.createTextNode(t.how)); how.appendChild(sm);
+    var ol = el('ol', 'steps'); [t.s1, t.s2, t.s3].forEach(function (s) { ol.appendChild(el('li', null, s)); }); how.appendChild(ol);
+    body.appendChild(how);
 
-    if(fileValid){
-      document.getElementById("check").style.display = "block";
-      document.getElementById("title").innerText = "Download dimulai";
-      document.getElementById("status").innerText = "File sedang diunduh";
-      triggerDownload();
-    }else{
-      document.getElementById("title").innerText = "File tidak ditemukan";
-      document.getElementById("status").innerText = "Silakan coba manual";
+    get.appendChild(body); app2.appendChild(get);
+    document.getElementById('adLabel').textContent = t.adLabel;
+    adslot.classList.add('show'); loadAd();
+    document.getElementById('foot').textContent = 'FaizCraftMC Marketplace  \u00b7  ' + t.foot;
+    document.title = data.n + ' - Download - FaizCraftMC';
+    sheen();
+  }
+
+  function sheen() {
+    document.querySelectorAll('.glass').forEach(function (g) {
+      if (g._sheen) return; g._sheen = true;
+      g.addEventListener('pointermove', function (e) {
+        var r = g.getBoundingClientRect();
+        g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  (function cubes() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('cubes');
+    for (var i = 0; i < 14; i++) {
+      var c = el('span', 'cube'), s = 10 + Math.random() * 26;
+      c.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (16 + Math.random() * 22) + 's;animation-delay:-' + (Math.random() * 30) + 's;opacity:' + (.25 + Math.random() * .5);
+      box.appendChild(c);
+    }
+  })();
+
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'id' ? 'en' : 'id';
+    try { localStorage.setItem('faizcraft_language', lang); } catch (e) {}
+    render();
+  });
+
+  /* ---------- mulai ---------- */
+  // periksa apakah file di server benar-benar ada (supaya tidak "download gagal" tanpa penjelasan)
+  function checkFiles() {
+    avail = data.f.map(function () { return 'unknown'; });
+    return Promise.all(data.f.map(function (f, i) {
+      if (!f.u.local || f.st) { if (f.st) avail[i] = 'ok'; return null; }
+      return fetchOk(f.u.href).then(function (r) {
+        avail[i] = r.ok ? 'ok' : 'missing';
+        if (r.ok && r.size && !f.s) f.s = fmtBytes(r.size);
+      }).catch(function () { avail[i] = 'unknown'; });
+    }));
+  }
+
+  var long = q.get('d'), start;
+  if (long || q.get('file')) {
+    try {
+      data = long ? normalize(JSON.parse(b64urlDecode(long)))
+                  : normalize({ n:q.get('name'), t:q.get('type'), v:q.get('v'), mc:q.get('mc'), c:q.get('by'), s:q.get('size'), img:q.get('img'), desc:q.get('desc'), f:[{ l:q.get('label'), u:q.get('file'), s:q.get('size') }] });
+    } catch (e) { data = null; }
+    if (data) { render(); start = checkFiles().then(function () { state = 'ok'; }); }
+    else { state = 'invalid'; start = Promise.resolve(); }
+  } else if (slugReq) {
+    render();
+    start = loadBySlug(slugReq).then(function (d) { data = d; state = d ? 'ok' : 'notfound'; return d ? checkFiles() : null; });
+  } else { state = 'invalid'; start = Promise.resolve(); }
+
+  start.then(function () {
+    if (state === 'loading') state = data ? 'ok' : 'invalid'; render();
+    if (q.get('debug') && (data || slugReq)) {
+      var st0 = data ? (data.f.filter(function (f) { return f.st; })[0] || {}).st : null, pre = el('pre', 'diag'); pre.style.display = 'block'; pre.style.margin = '12px 20px';
+      app2.appendChild(pre); runDiag(st0 ? st0.slug : slugReq, st0 ? st0.fid : '', pre);
     }
   });
-};
-
-// manual download (selalu ulang)
-async function manualDownload(){
-  document.getElementById("loader").style.display = "block";
-  document.getElementById("check").style.display = "none";
-
-  document.getElementById("title").innerText = "Mengulang...";
-  document.getElementById("status").innerText = "Memeriksa file...";
-
-  const valid = file ? await checkFile(file) : false;
-
-  startProgress(()=>{
-    document.getElementById("loader").style.display = "none";
-
-    if(valid){
-      document.getElementById("check").style.display = "block";
-      document.getElementById("title").innerText = "Download dimulai ulang";
-      document.getElementById("status").innerText = "File sedang diunduh";
-      triggerDownload();
-    }else{
-      document.getElementById("title").innerText = "File tidak ditemukan";
-      document.getElementById("status").innerText = "Masih belum tersedia";
-    }
-  });
-}
-
-// trigger download
-function triggerDownload(){
-  const a = document.createElement("a");
-  a.href = file;
-  a.download = file.split("/").pop();
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
+})();
 </script>
-
 </body>
 </html>

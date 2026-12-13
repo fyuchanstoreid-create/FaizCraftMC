@@ -6,6 +6,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <meta name="theme-color" content="#0a0c15">
     <title>Content Details</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,165 +23,158 @@
         ::-webkit-scrollbar-track { background: #1a1d2e; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #ff4757, #ff6b81); border-radius: 10px; }
 
-        .detail-fullscreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c15; z-index: 2000; overflow-y: auto; display: block; }
-        .detail-fullscreen .detail-header { position: sticky; top: 0; background: rgba(10, 12, 21, 0.95); backdrop-filter: blur(20px); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,71,87,0.2); z-index: 10; }
-        .detail-fullscreen .detail-header h2 { background: linear-gradient(135deg, #ffa502, #ff4757); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.3rem; }
-        .detail-fullscreen .close-detail-full { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; font-size: 1.5rem; }
-        .detail-fullscreen .close-detail-full:hover { background: #ff4757; transform: rotate(90deg); }
-        .detail-fullscreen .detail-body-full { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        :root{--red:#ff4757;--red-2:#e84118;--pink:#ff6b81;--orange:#ffa502;--blue:#00a8ff;--blue-2:#0097e6;--green:#2ed573;--line:rgba(255,255,255,.09);--muted:rgba(255,255,255,.62);--surface:#121423;--surface-2:#191c2d}
+        :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+        button{font-family:inherit}
 
-        .detail-swiper-wrapper { position: relative; margin-bottom: 1.5rem; }
-        .detail-swiper-container { position: relative; width: 100%; border-radius: 28px; overflow: hidden; background: #0f111a; }
-        .detail-swiper { width: 100%; }
-        .swiper-slide { display: flex; justify-content: center; align-items: center; background: #0f111a; }
-        .swiper-slide img { width: auto; max-width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; }
-        .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .detail-fullscreen{position:fixed;inset:0;z-index:2000;overflow-y:auto;background:transparent}
+        .detail-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 2rem;background:rgba(10,12,21,.92);border-bottom:1px solid var(--line)}
+        .detail-header h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .close-detail-full{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+        .close-detail-full:hover{background:var(--red)}
+        .detail-body-full{max-width:1240px;margin:0 auto;padding:2rem 2rem 4rem}
 
-        .detail-swiper-container .swiper-button-next,
-        .detail-swiper-container .swiper-button-prev {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            border-radius: 50%;
-            border: 2px solid rgba(255, 71, 87, 0.5);
-            transition: all 0.3s ease;
-            z-index: 5;
-            cursor: pointer;
-            margin: 0;
+        .detail-loading{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+        .loader-ring{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--red);animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes layoutIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+        .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "gallery side" "desc side";gap:1.5rem 2rem;align-items:start;animation:layoutIn .5s ease both}
+        .detail-top{grid-area:top}
+        .detail-swiper-wrapper{grid-area:gallery;min-width:0}
+        .detail-side{grid-area:side;min-width:0}
+        .detail-desc{grid-area:desc;min-width:0}
+
+        .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+        .tag,.detail-flag{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .65rem;border-radius:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+        .tag{background:rgba(255,71,87,.16);color:var(--pink)}
+        .detail-flag.new{background:var(--red);color:#fff}
+        .detail-flag.pin{background:var(--orange);color:#0a0c15}
+        .link-status{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600}
+        .link-status::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+        .link-status i{display:none}
+        .link-status.available{color:var(--green)}
+        .link-status.unavailable{color:var(--red)}
+        .detail-top h1{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+        .detail-creator{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;font-size:.9rem;font-style:italic;font-weight:500;color:var(--blue)}
+
+        .detail-swiper-container{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#06080f;border:1px solid var(--line)}
+        .detail-swiper{width:100%}
+        .swiper-slide{display:flex;justify-content:center;align-items:center;aspect-ratio:16/9;background:#06080f}
+        .swiper-slide img{width:100%;height:100%;object-fit:contain;display:block}
+        .video-wrapper{position:relative;width:100%;height:100%;background:#000}
+        .video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+        .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;margin:0;border-radius:10px;background:rgba(10,12,21,.85);border:1px solid var(--line);z-index:5;cursor:pointer;transition:background .2s}
+        .detail-swiper-container .swiper-button-next{right:12px;left:auto}
+        .detail-swiper-container .swiper-button-prev{left:12px;right:auto}
+        .detail-swiper-container .swiper-button-next:hover,.detail-swiper-container .swiper-button-prev:hover{background:var(--red)}
+        .detail-swiper-container .swiper-button-next:after,.detail-swiper-container .swiper-button-prev:after{font-size:15px;font-weight:700;color:#fff}
+        .detail-swiper-container.hide-navigation .swiper-button-next,.detail-swiper-container.hide-navigation .swiper-button-prev,.detail-swiper-container.hide-navigation~.detail-swiper-pagination{display:none!important}
+        @media (hover:hover){
+            .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{opacity:0}
+            .detail-swiper-container:hover .swiper-button-next,.detail-swiper-container:hover .swiper-button-prev{opacity:1}
         }
-        .detail-swiper-container .swiper-button-next { right: 15px; left: auto; }
-        .detail-swiper-container .swiper-button-prev { left: 15px; right: auto; }
-        .detail-swiper-container .swiper-button-next:hover,
-        .detail-swiper-container .swiper-button-prev:hover {
-            background: rgba(255, 71, 87, 0.8);
-            border-color: rgba(255, 255, 255, 0.8);
-            transform: translateY(-50%) scale(1.1);
+        .detail-swiper-pagination{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem}
+        .pagination-bullets{position:relative;display:flex;gap:.55rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+        .pagination-bullets::-webkit-scrollbar{display:none}
+        .slide-thumb{position:relative;flex:0 0 auto;width:96px;aspect-ratio:16/10;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#06080f;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+        .slide-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+        .slide-thumb:hover{opacity:.9}
+        .slide-thumb.active{opacity:1;border-color:var(--red)}
+        .slide-thumb .thumb-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.4);color:#fff;font-size:.95rem}
+        .slide-counter{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+        .detail-side{display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+        .detail-side>*{padding:1.3rem 1.4rem}
+        .detail-side>*+*{border-top:1px solid var(--line)}
+        .detail-download-full{display:flex;flex-direction:column;gap:1rem}
+        .dl-row{display:flex;align-items:baseline;gap:.5rem}
+        .dl-count{font-size:2.1rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+        .dl-label{font-size:.85rem;color:var(--muted)}
+        .download-btn-full{width:100%;border:0;border-radius:12px;padding:1rem 1.4rem;font-size:1rem;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--red),var(--red-2));transition:filter .2s,transform .2s}
+        .download-btn-full:not(.disabled):hover{filter:brightness(1.1);transform:translateY(-1px)}
+        .download-btn-full.disabled{background:linear-gradient(135deg,#6c757d,#495057);cursor:not-allowed}
+
+        .detail-rating-full{display:flex;flex-direction:column;gap:1rem}
+        .rating-summary-box{display:flex;align-items:center;gap:1rem}
+        .rating-avg-number{font-size:2.5rem;font-weight:800;color:var(--orange);line-height:1}
+        .rating-avg-detail{display:flex;flex-direction:column;gap:.2rem}
+        .rating-stars-display{color:var(--orange);letter-spacing:3px;font-size:1.05rem}
+        .rating-count-text{font-size:.78rem;color:var(--muted)}
+        .rating-input-full{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem .9rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.85rem}
+        .rating-stars-input-full{display:flex;gap:.2rem}
+        .rating-stars-input-full i{font-size:1.4rem;color:rgba(255,255,255,.3);cursor:pointer;transition:color .15s}
+        .rating-stars-input-full i.active{color:var(--orange)}
+        .rating-stars-input-full:hover i{color:var(--orange);font-weight:900}
+        .rating-stars-input-full i:hover~i{color:rgba(255,255,255,.3);font-weight:400}
+
+        .detail-adsterra-wrap{overflow:hidden}
+        .detail-adsterra-label{display:block;margin-bottom:.5rem;color:rgba(255,255,255,.5);font-size:.7rem}
+        #adsterra-display-ad{width:320px;max-width:100%;min-height:50px;margin:0 auto;overflow:hidden;display:flex;justify-content:center;align-items:center}
+        #adsterra-display-ad iframe{display:block;width:320px;max-width:100%!important;height:50px;border:0}
+        .share-btn-full{width:100%;display:flex;justify-content:center;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:12px;font-weight:600;font-size:.92rem;color:#fff;cursor:pointer;background:transparent;border:1px solid rgba(0,168,255,.5);transition:background .2s}
+        .share-btn-full:hover{background:rgba(0,168,255,.14)}
+
+        .detail-desc{padding:1.5rem 1.6rem;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+        .desc-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem 1rem;margin-bottom:1.1rem}
+        .desc-head h3{display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:700}
+        .desc-head h3 i{color:var(--orange)}
+        .translate-section{display:flex;gap:.5rem;flex-wrap:wrap}
+        .language-select{max-width:100%;padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font-family:inherit;font-size:.85rem;cursor:pointer}
+        .language-select option{background:#10121c}
+        .translate-btn{border:0;padding:.5rem 1.1rem;border-radius:10px;background:var(--blue-2);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:filter .2s}
+        .translate-btn:hover{filter:brightness(1.15)}
+        .description-box p{max-width:75ch;font-size:1rem;line-height:1.8;color:rgba(255,255,255,.86);white-space:pre-wrap;overflow-wrap:anywhere}
+
+        .rec-section{margin-top:3rem;animation:layoutIn .5s ease .1s both}
+        .rec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+        .rec-head h3{display:flex;align-items:center;gap:.6rem;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+        .rec-head h3 i{color:var(--orange);font-size:1.15rem}
+        .rec-head p{margin-top:.25rem;font-size:.85rem;color:var(--muted)}
+        .rec-controls{display:flex;align-items:center;gap:.5rem}
+        .rec-all{display:inline-flex;align-items:center;gap:.4rem;margin-right:.6rem;font-size:.85rem;font-weight:600;color:var(--orange);text-decoration:none}
+        .rec-all:hover{text-decoration:underline}
+        .rec-nav{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+        .rec-nav:hover{background:var(--red)}
+        .rec-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .1rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .rec-track::-webkit-scrollbar{display:none}
+        .rec-card{flex:0 0 clamp(210px,23%,285px);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;text-decoration:none;color:#fff;background:var(--surface);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+        .rec-card:hover{transform:translateY(-3px);border-color:rgba(255,71,87,.5)}
+        .rec-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#06080f}
+        .rec-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+        .rec-card:hover .rec-thumb img{transform:scale(1.04)}
+        .rec-new{position:absolute;top:.6rem;left:.6rem;padding:.2rem .55rem;border-radius:6px;font-size:.65rem;font-weight:800;background:var(--red)}
+        .rec-info{display:flex;flex-direction:column;gap:.2rem;padding:.85rem .95rem .95rem}
+        .rec-info h4{font-size:.95rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .rec-by{font-size:.75rem;font-style:italic;color:var(--blue)}
+        .rec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;font-size:.8rem}
+        .rec-rate{color:var(--orange);font-weight:700}
+        .rec-dl{color:var(--muted)}
+
+        .toast{position:fixed;bottom:110px;right:30px;background:#1e1f2e;padding:.8rem 1.5rem;border-radius:50px;color:#fff;z-index:2500;animation:slideInRight .3s ease;border-left:4px solid var(--green);font-size:.85rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+        .toast.error{border-left-color:var(--red)}
+        @keyframes slideInRight{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+        @media (min-width:1025px) and (min-height:900px){.detail-side{position:sticky;top:5rem}}
+        @media (max-width:1024px){
+            .detail-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"top" "gallery" "side" "desc"}
         }
-        .detail-swiper-container .swiper-button-next:after,
-        .detail-swiper-container .swiper-button-prev:after { font-size: 20px; font-weight: bold; color: white; }
-
-        .detail-swiper-pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; padding: 8px 0; }
-        .custom-pagination-bullet { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: all 0.2s ease; }
-        .custom-pagination-bullet:hover { background: rgba(255, 71, 87, 0.6); transform: scale(1.2); }
-        .custom-pagination-bullet.active { background: #ff4757; transform: scale(1.2); }
-
-        .detail-swiper-container.hide-navigation .swiper-button-next,
-        .detail-swiper-container.hide-navigation .swiper-button-prev { display: none !important; }
-
-        .detail-info-full { display: flex; flex-direction: column; gap: 1rem; }
-        .detail-info-full h1 { font-size: 2rem; background: linear-gradient(135deg, #ffffff, #ff4757); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .detail-category-badge { display: inline-block; padding: 0.4rem 1.2rem; background: rgba(255,71,87,0.2); border-radius: 40px; font-size: 0.85rem; width: fit-content; border: 1px solid rgba(255,71,87,0.3); }
-
-        /* 🔥 CREATOR DISPLAY DI DETAIL */
-        .detail-creator {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.85rem;
-            font-style: italic;
-            color: rgba(0, 168, 255, 0.9);
-            background: rgba(0, 168, 255, 0.1);
-            padding: 0.35rem 0.9rem;
-            border-radius: 30px;
-            width: fit-content;
-            border: 1px solid rgba(0, 168, 255, 0.2);
-            font-weight: 600;
+        @media (max-width:768px){
+            .detail-header{padding:.7rem 1rem}
+            .detail-body-full{padding:1.2rem 1rem 3rem}
+            .detail-layout{gap:1.1rem}
+            .detail-side>*{padding:1.1rem}
+            .detail-desc{padding:1.2rem}
+            .slide-thumb{width:76px}
+            .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{width:36px;height:36px}
+            .rec-section{margin-top:2.2rem}
+            .rec-card{flex-basis:62%}
+            .rec-nav{display:none}
+            .toast{bottom:110px;right:15px;font-size:.75rem;padding:.6rem 1.2rem}
         }
-
-        /* Adsterra Display Banner 320x50 — same position, centered and responsive */
-        .detail-adsterra-wrap {
-            width: 100%;
-            box-sizing: border-box;
-            margin: 0.25rem 0 0.5rem;
-            padding: 0.75rem;
-            border: 1px solid rgba(255,255,255,0.09);
-            border-radius: 16px;
-            background: rgba(255,255,255,0.035);
-            overflow: hidden;
-        }
-        .detail-adsterra-label {
-            display: block;
-            margin: 0 0 0.5rem 0.15rem;
-            color: rgba(255,255,255,0.55);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        #adsterra-display-ad {
-            width: 320px;
-            max-width: 100%;
-            min-height: 50px;
-            margin: 0 auto;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        #adsterra-display-ad iframe {
-            display: block;
-            width: 320px;
-            max-width: 100% !important;
-            height: 50px;
-            border: 0;
-        }
-
-        .translate-section { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0; background: rgba(255,255,255,0.05); padding: 0.8rem 1rem; border-radius: 20px; }
-        .translate-section label { font-size: 0.85rem; opacity: 0.8; }
-        .language-select { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-family: 'Poppins', sans-serif; cursor: pointer; }
-        .translate-btn { background: linear-gradient(135deg, #00a8ff, #0097e6); border: none; padding: 0.5rem 1.2rem; border-radius: 30px; color: white; cursor: pointer; font-family: 'Poppins', sans-serif; transition: 0.3s; }
-        .translate-btn:hover { transform: translateY(-2px); }
-
-        .description-box { background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); line-height: 1.6; }
-        .description-box p { font-size: 0.95rem; opacity: 0.9; white-space: pre-wrap; word-wrap: break-word; line-height: 1.6; }
-
-        .detail-rating-full { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; }
-        .rating-stars-display { font-size: 1.2rem; color: #ffa502; letter-spacing: 3px; }
-        .rating-input-full { display: flex; align-items: center; gap: 0.8rem; }
-        .rating-stars-input-full i { font-size: 1.3rem; color: rgba(255,255,255,0.3); cursor: pointer; transition: 0.2s; }
-        .rating-stars-input-full i:hover, .rating-stars-input-full i.active { color: #ffa502; }
-
-        /* 🔥 RATING SUMMARY BOX */
-        .rating-summary-box { display: flex; align-items: center; gap: 0.8rem; }
-        .rating-avg-number { font-size: 1.8rem; font-weight: 900; color: #ffa502; line-height: 1; }
-        .rating-avg-detail { display: flex; flex-direction: column; gap: 0.1rem; }
-        .rating-avg-detail .rating-stars-display { font-size: 1rem; }
-        .rating-avg-detail .rating-count-text { font-size: 0.7rem; opacity: 0.6; }
-
-        .detail-download-full { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .download-btn-full { background: linear-gradient(135deg, #ff4757, #e84118); border: none; padding: 0.8rem 2rem; border-radius: 50px; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; }
-        .download-btn-full.disabled { background: linear-gradient(135deg, #6c757d, #495057); cursor: not-allowed; }
-        .download-btn-full:not(.disabled):hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,71,87,0.3); }
-
-        .share-section { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; display: flex; justify-content: center; align-items: center; gap: 1rem; }
-        .share-btn-full { background: linear-gradient(135deg, #00a8ff, #0097e6); border: none; padding: 0.8rem 2rem; border-radius: 50px; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; font-family: 'Poppins', sans-serif; }
-        .share-btn-full:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,168,255,0.4); }
-
-        .link-status { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; margin-left: 0.5rem; }
-        .link-status.available { background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid rgba(46, 213, 115, 0.3); }
-        .link-status.unavailable { background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid rgba(255, 71, 87, 0.3); }
-
-        .toast { position: fixed; bottom: 110px; right: 30px; background: #1e1f2e; padding: 0.8rem 1.5rem; border-radius: 50px; color: white; z-index: 1500; animation: slideInRight 0.3s ease; border-left: 4px solid #2ed573; font-size: 0.85rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .toast.error { border-left-color: #ff4757; }
-        @keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
-        @media (max-width: 768px) {
-            .swiper-slide img { max-height: 50vh; }
-            .detail-fullscreen .detail-body-full { padding: 1rem; }
-            .detail-info-full h1 { font-size: 1.4rem; }
-            .detail-swiper-container .swiper-button-next,
-            .detail-swiper-container .swiper-button-prev { width: 35px; height: 35px; }
-            .detail-swiper-container .swiper-button-next:after,
-            .detail-swiper-container .swiper-button-prev:after { font-size: 14px; }
-            .detail-swiper-container .swiper-button-next { right: 8px; }
-            .detail-swiper-container .swiper-button-prev { left: 8px; }
-            .custom-pagination-bullet { width: 8px; height: 8px; }
-            .toast { bottom: 110px; right: 15px; font-size: 0.75rem; padding: 0.6rem 1.2rem; }
+        @media (prefers-reduced-motion:reduce){
+            .bg-animation,.particle,.detail-layout,.rec-section,.toast{animation:none}
+            *{transition-duration:.01ms!important}
         }
     </style>
 </head>
@@ -190,8 +184,8 @@
 <div class="particles" id="particles"></div>
 
 <div id="detailFullscreen" class="detail-fullscreen">
-    <div class="detail-header"><h2><i class="fas fa-crown"></i> <span id="detailTitleText">Content Details</span></h2><div class="close-detail-full" id="closeDetailFull">&times;</div></div>
-    <div class="detail-body-full" id="detailBodyFull"></div>
+    <div class="detail-header"><h2><i class="fas fa-crown"></i> <span id="detailTitleText">Content Details</span></h2><button class="close-detail-full" id="closeDetailFull" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div class="detail-body-full" id="detailBodyFull"><div class="detail-loading"><div class="loader-ring"></div><span>Loading…</span></div></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -215,7 +209,7 @@ const USER_VOTES_KEY = "faizcraftmc_user_votes";
 
 const translations = {
     en: {
-        detailTitle: "Content Details",
+        detailTitle: "Content Details", descTitle: "Description", recTitle: "Recommended Addons", recSub: "More addons picked from this site", recAll: "View all",
         linkAvailable: "Link Available", linkNotAvailable: "Link Not Available", download: "Download Now",
         linkUnavailable: "Link Not Available", rating: "Rate It", translate: "Translate",
         share: "Share", copied: "Link copied to clipboard!", shareFail: "Failed to copy link",
@@ -226,7 +220,7 @@ const translations = {
         noRatings: "No ratings yet"
     },
     id: {
-        detailTitle: "Detail Konten",
+        detailTitle: "Detail Konten", descTitle: "Deskripsi", recTitle: "Rekomendasi Addon", recSub: "Addon pilihan lainnya dari web ini", recAll: "Lihat semua",
         linkAvailable: "Tautan Tersedia", linkNotAvailable: "Tautan Tidak Tersedia", download: "Unduh Sekarang",
         linkUnavailable: "Tautan Tidak Tersedia", rating: "Beri Rating", translate: "Terjemahkan",
         share: "Bagikan", copied: "Link berhasil di-copy!", shareFail: "Gagal copy link",
@@ -401,7 +395,8 @@ function getSlugFromUrl() {
 
 function goBackToMain() {
     sessionStorage.removeItem('detailItem');
-    window.location.href = '/';
+    sessionStorage.setItem('returnToMain', '1');
+    window.location.replace('/');
 }
 
 // ============================================================
@@ -435,6 +430,49 @@ function renderRatingSummary(item) {
 // ============================================================
 // 🔒 OPEN DETAIL
 // ============================================================
+
+const recCache = {};
+function buildRecommendations(current) {
+    const t = translations[currentLanguage];
+    const pool = allItems.filter(i => i.category === 'addon' && i.visible !== false && i.id !== current.id);
+    let ids = recCache[current.id];
+    if (!ids) {
+        const arr = pool.slice();
+        for (let n = arr.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [arr[n], arr[k]] = [arr[k], arr[n]]; }
+        ids = recCache[current.id] = arr.slice(0, 8).map(i => i.id);
+    }
+    const list = ids.map(id => pool.find(i => i.id === id)).filter(Boolean);
+    if (!list.length) return '';
+    const cards = list.map(i => {
+        const r = calculateAverageRating(i);
+        const href = '/shared/' + encodeURIComponent(getItemSlug(i));
+        return `<a class="rec-card" href="${safeEscape(href)}" data-id="${safeEscape(i.id)}">
+            <div class="rec-thumb">
+                <img src="${safeEscape(getValidImageUrl(i.imageUrl))}" alt="${safeEscape(i.title)}" loading="lazy" onerror="this.src='https://picsum.photos/id/20/400/200'">
+                ${i.isNew ? '<span class="rec-new">NEW</span>' : ''}
+            </div>
+            <div class="rec-info">
+                <h4>${safeEscape(i.title)}</h4>
+                <span class="rec-by">${i.creator ? 'by ' + safeEscape(i.creator) : '&nbsp;'}</span>
+                <div class="rec-foot">
+                    <span class="rec-rate"><i class="${r.avg > 0 ? 'fas' : 'far'} fa-star"></i> ${r.avg > 0 ? r.avg.toFixed(1) : '—'}</span>
+                    <span class="rec-dl"><i class="fas fa-download"></i> ${formatNumber(i.downloads || 0)}</span>
+                </div>
+            </div>
+        </a>`;
+    }).join('');
+    return `<section class="rec-section">
+        <div class="rec-head">
+            <div><h3><i class="fas fa-puzzle-piece"></i> ${safeEscape(t.recTitle)}</h3><p>${safeEscape(t.recSub)}</p></div>
+            <div class="rec-controls">
+                <a class="rec-all" href="/">${safeEscape(t.recAll)} <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="rec-nav rec-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="rec-nav rec-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <div class="rec-track" id="recTrack">${cards}</div>
+    </section>`;
+}
 
 async function openDetailFullscreen(item) {
     currentDetailItem = item;
@@ -480,27 +518,63 @@ async function openDetailFullscreen(item) {
     // User's existing vote
     const userVote = getUserVoteForItem(item.id);
     
-    body.innerHTML = `<div class="detail-swiper-wrapper">
+    body.innerHTML = `<div class="detail-layout">
+    <header class="detail-top">
+        <div class="meta-row">
+            <span class="tag">${icon} ${category}</span>
+            ${item.isNew ? '<span class="detail-flag new">NEW</span>' : ''}
+            ${item.pinned ? '<span class="detail-flag pin"><i class="fas fa-thumbtack"></i></span>' : ''}
+            ${linkValid ? '<span class="link-status available"><i class="fas fa-link"></i> ' + safeEscape(t.linkAvailable) + '</span>' : '<span class="link-status unavailable"><i class="fas fa-exclamation-triangle"></i> ' + safeEscape(t.linkNotAvailable) + '</span>'}
+        </div>
+        <h1>${title}</h1>
+        ${creatorHtml}
+    </header>
+    <div class="detail-swiper-wrapper">
         <div class="detail-swiper-container ${!hasMultipleSlides ? 'hide-navigation' : ''}">
-            <div class="detail-swiper swiper">
-                <div class="swiper-wrapper">${slidesHtml}</div>
-            </div>
+            <div class="detail-swiper swiper"><div class="swiper-wrapper">${slidesHtml}</div></div>
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
         </div>
         <div class="detail-swiper-pagination"></div>
     </div>
-    <div class="detail-info-full">
-        <h1>${title} ${linkValid ? '<span class="link-status available"><i class="fas fa-link"></i> ' + safeEscape(t.linkAvailable) + '</span>' : '<span class="link-status unavailable"><i class="fas fa-exclamation-triangle"></i> ' + safeEscape(t.linkNotAvailable) + '</span>'}</h1>
-        <div class="detail-category-badge">${icon} ${category}</div>
-        ${creatorHtml}
+    <aside class="detail-side">
+        <div class="detail-download-full">
+            <div class="dl-row"><span class="dl-count">${downloads}</span><span class="dl-label">downloads</span></div>
+            <button class="download-btn-full ${!linkValid ? 'disabled' : ''}" data-url="${safeEscape(item.downloadUrl)}" data-id="${safeEscape(item.id)}" ${!linkValid ? 'disabled' : ''}>
+                <i class="fas fa-download"></i> ${linkValid ? safeEscape(t.download) : safeEscape(t.linkUnavailable)}
+            </button>
+        </div>
+        <div class="detail-rating-full">
+            <div class="rating-summary-box">
+                <span class="rating-avg-number" id="ratingAvgNumber">${ratingSummary.avgText}</span>
+                <div class="rating-avg-detail">
+                    <span class="rating-stars-display" id="ratingStarsDisplay">${ratingSummary.starsHtml}</span>
+                    <span class="rating-count-text" id="ratingCountText">${ratingSummary.countText}</span>
+                </div>
+            </div>
+            <div class="rating-input-full">
+                <span><i class="fas fa-star" style="color:#ffa502;"></i> ${safeEscape(t.rating)}:</span>
+                <div class="rating-stars-input-full" id="ratingStarsInputFull">
+                    ${[1,2,3,4,5].map(r => {
+                        const isActive = userVote >= r;
+                        return `<i class="${isActive ? 'fas fa-star active' : 'far fa-star'}" data-rating="${r}" role="button" tabindex="0" aria-label="${r}/5"></i>`;
+                    }).join('')}
+                </div>
+            </div>
+        </div>
         <div class="detail-adsterra-wrap">
             <span class="detail-adsterra-label">Advertisement</span>
             <div id="adsterra-display-ad"></div>
         </div>
-        <div class="translate-section">
-            <label><i class="fas fa-language"></i> Translate Description:</label>
-            <select id="languageSelect" class="language-select">
+        <div class="share-section">
+            <button class="share-btn-full" id="shareBtn"><i class="fas fa-share-alt"></i> ${safeEscape(t.share)}</button>
+        </div>
+    </aside>
+    <section class="detail-desc">
+        <div class="desc-head">
+            <h3><i class="fas fa-align-left"></i> ${safeEscape(t.descTitle)}</h3>
+            <div class="translate-section">
+                <select id="languageSelect" aria-label="Translate description" class="language-select">
                 <option value="en">🇬🇧 English (Original)</option>
                 <option value="id">🇮🇩 Indonesia</option>
                 <option value="ar">🇸🇦 العربية</option>
@@ -519,41 +593,26 @@ async function openDetailFullscreen(item) {
                 <option value="vi">🇻🇳 Tiếng Việt</option>
                 <option value="ms">🇲🇾 Bahasa Melayu</option>
             </select>
-            <button id="translateBtn" class="translate-btn"><i class="fas fa-language"></i> ${safeEscape(t.translate)}</button>
-        </div>
-        <div class="description-box" id="descriptionBox">
-            <p id="descriptionText" style="white-space: pre-wrap; word-wrap: break-word;">${descText}</p>
-        </div>
-        <div class="detail-rating-full">
-            <div class="rating-summary-box">
-                <span class="rating-avg-number" id="ratingAvgNumber">${ratingSummary.avgText}</span>
-                <div class="rating-avg-detail">
-                    <span class="rating-stars-display" id="ratingStarsDisplay">${ratingSummary.starsHtml}</span>
-                    <span class="rating-count-text" id="ratingCountText">${ratingSummary.countText}</span>
-                </div>
-            </div>
-            <div class="rating-input-full">
-                <span><i class="fas fa-star" style="color:#ffa502;"></i> ${safeEscape(t.rating)}:</span>
-                <div class="rating-stars-input-full" id="ratingStarsInputFull">
-                    ${[1,2,3,4,5].map(r => {
-                        const isActive = userVote >= r;
-                        return `<i class="${isActive ? 'fas fa-star active' : 'far fa-star'}" data-rating="${r}"></i>`;
-                    }).join('')}
-                </div>
+                <button id="translateBtn" class="translate-btn"><i class="fas fa-language"></i> ${safeEscape(t.translate)}</button>
             </div>
         </div>
-        <div class="detail-download-full">
-            <span><i class="fas fa-download"></i> ${downloads} downloads</span>
-            <button class="download-btn-full ${!linkValid ? 'disabled' : ''}" data-url="${safeEscape(item.downloadUrl)}" data-id="${safeEscape(item.id)}" ${!linkValid ? 'disabled' : ''}>
-                <i class="fas fa-download"></i> ${linkValid ? safeEscape(t.download) : safeEscape(t.linkUnavailable)}
-            </button>
-        </div>
-        <div class="share-section">
-            <button class="share-btn-full" id="shareBtn">
-                <i class="fas fa-share-alt"></i> ${safeEscape(t.share)}
-            </button>
-        </div>
-    </div>`;
+        <div class="description-box" id="descriptionBox"><p id="descriptionText">${descText}</p></div>
+    </section>
+    </div>
+    ${buildRecommendations(item)}`;
+
+    const recTrack = body.querySelector('#recTrack');
+    if (recTrack) {
+        const step = () => Math.max(recTrack.clientWidth * 0.8, 240);
+        body.querySelector('.rec-prev').addEventListener('click', () => recTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
+        body.querySelector('.rec-next').addEventListener('click', () => recTrack.scrollBy({ left: step(), behavior: 'smooth' }));
+        recTrack.querySelectorAll('.rec-card').forEach(card => card.addEventListener('click', () => {
+            const r = allItems.find(x => x.id === card.dataset.id);
+            sessionStorage.setItem('detailLanguage', currentLanguage);
+            if (r) sessionStorage.setItem('detailItem', JSON.stringify(r));
+        }));
+    }
+
 
     // Load Adsterra Display Banner 320x50 after its container exists.
     const adsterraContainer = body.querySelector("#adsterra-display-ad");
@@ -598,6 +657,7 @@ async function openDetailFullscreen(item) {
     // 🔥 RATING INPUT (multi-user voting)
     const ratingInputStars = body.querySelectorAll("#ratingStarsInputFull i");
     ratingInputStars.forEach(star => {
+        star.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); star.click(); } });
         star.addEventListener("click", async () => { 
             const newRating = parseInt(star.dataset.rating); 
             await submitUserRating(item.id, newRating);
@@ -795,7 +855,8 @@ function setupAutoplayControl(swiper, hasVideo) {
 }
 
 function updateCustomPagination(swiper, container) { 
-    const totalSlides = swiper.slides.length; 
+    const realSlides = Array.from(swiper.slides).filter(s => !s.classList.contains('swiper-slide-duplicate')); 
+    const totalSlides = realSlides.length; 
     const currentIndex = swiper.realIndex; 
     let paginationContainer = container.querySelector('.detail-swiper-pagination'); 
     if (!paginationContainer) { 
@@ -803,14 +864,47 @@ function updateCustomPagination(swiper, container) {
         paginationContainer.className = 'detail-swiper-pagination'; 
         container.appendChild(paginationContainer); 
     } 
-    paginationContainer.innerHTML = ''; 
-    for (let i = 0; i < totalSlides; i++) { 
-        const bullet = document.createElement('div'); 
-        bullet.className = 'custom-pagination-bullet'; 
-        if (i === currentIndex) bullet.classList.add('active'); 
-        bullet.addEventListener('click', () => swiper.slideToLoop(i)); 
-        paginationContainer.appendChild(bullet); 
+    let bullets = paginationContainer.querySelector('.pagination-bullets'); 
+    if (!bullets || bullets.children.length !== totalSlides) { 
+        paginationContainer.innerHTML = ''; 
+        bullets = document.createElement('div'); 
+        bullets.className = 'pagination-bullets'; 
+        realSlides.forEach((slide, i) => { 
+            const thumb = document.createElement('button'); 
+            thumb.type = 'button'; 
+            thumb.className = 'slide-thumb'; 
+            thumb.setAttribute('aria-label', (i + 1) + ' / ' + totalSlides); 
+            const img = slide.querySelector('img'); 
+            const iframe = slide.querySelector('iframe'); 
+            let thumbSrc = img ? img.getAttribute('src') : ''; 
+            if (!img && iframe) { 
+                const m = (iframe.getAttribute('src') || '').match(/embed\/([^?&]+)/); 
+                if (m) thumbSrc = 'https://i.ytimg.com/vi/' + m[1] + '/mqdefault.jpg'; 
+            } 
+            if (thumbSrc) { 
+                const ti = document.createElement('img'); 
+                ti.src = thumbSrc; ti.alt = ''; ti.loading = 'lazy'; 
+                ti.onerror = () => { ti.style.display = 'none'; }; 
+                thumb.appendChild(ti); 
+            } 
+            if (iframe) { 
+                const play = document.createElement('span'); 
+                play.className = 'thumb-play'; 
+                play.innerHTML = '<i class="fas fa-play"></i>'; 
+                thumb.appendChild(play); 
+            } 
+            thumb.addEventListener('click', () => swiper.slideToLoop(i)); 
+            bullets.appendChild(thumb); 
+        }); 
+        const counter = document.createElement('span'); 
+        counter.className = 'slide-counter'; 
+        paginationContainer.append(bullets, counter); 
     } 
+    Array.from(bullets.children).forEach((b, i) => b.classList.toggle('active', i === currentIndex)); 
+    const active = bullets.children[currentIndex]; 
+    if (active) bullets.scrollTo({ left: active.offsetLeft - (bullets.clientWidth - active.clientWidth) / 2, behavior: 'smooth' }); 
+    const counterEl = paginationContainer.querySelector('.slide-counter'); 
+    if (counterEl) counterEl.textContent = (currentIndex + 1) + ' / ' + totalSlides; 
 }
 
 // ============================================================

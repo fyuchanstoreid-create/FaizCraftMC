@@ -27,21 +27,88 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
 .nav-search-box::placeholder { color: rgba(255, 255, 255, 0.5); font-size: 0.7rem; transition: opacity 0.3s ease; }
 .nav-search-wrapper i { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; pointer-events: none; z-index: 1; }
 
+/* ===== BOTTOM NAV - LIQUID GLASS ===== */
 .bottom-nav {
+    --nav-px: 0.45rem;
+    --nav-py: 0.45rem;
+    --nav-gap: 0.25rem;
     position: fixed;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(18, 20, 35, 0.95);
-    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.035);
+    -webkit-backdrop-filter: blur(2px) saturate(160%);
+    backdrop-filter: blur(2px) saturate(160%);
+    backdrop-filter: url(#lens) blur(0.6px) saturate(160%);
     border-radius: 60px;
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: var(--nav-gap);
+    padding: var(--nav-py) var(--nav-px);
     z-index: 1000;
-    border: 1px solid rgba(255, 71, 87, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 16px rgba(255, 255, 255, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.25);
+}
+/* kilap diagonal di permukaan kaca */
+.bottom-nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.12) 100%);
+    mix-blend-mode: soft-light;
+}
+/* pil kaca yang bergeser mengikuti tab aktif */
+.bottom-nav::before {
+    content: '';
+    position: absolute;
+    top: var(--nav-py);
+    bottom: var(--nav-py);
+    left: var(--nav-px);
+    width: calc((100% - 2 * var(--nav-px) - var(--nav-gap)) / 2);
+    border-radius: 50px;
+    background: rgba(255, 71, 87, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 14px rgba(255, 120, 130, 0.22),
+        0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1);
+    animation: none;
+}
+.bottom-nav:has(.nav-tab[data-tab="settings"].active)::before {
+    transform: translateX(calc(100% + var(--nav-gap)));
+    animation: navPillSquishB 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.bottom-nav:has(.nav-tab[data-tab="home"].active)::before {
+    animation: navPillSquishA 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes navPillSquishA {
+    0% { scale: 1 1; }
+    30% { scale: 1.14 0.9; }
+    65% { scale: 0.97 1.06; }
+    100% { scale: 1 1; }
+}
+@keyframes navPillSquishB {
+    0% { scale: 1 1; }
+    30% { scale: 1.14 0.9; }
+    65% { scale: 0.97 1.06; }
+    100% { scale: 1 1; }
+}
+@keyframes navPillSquish {
+    0% { scale: 1 1; }
+    30% { scale: 1.14 0.9; }
+    65% { scale: 0.97 1.06; }
+    100% { scale: 1 1; }
 }
 .nav-tab {
     display: flex;
@@ -50,7 +117,7 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
     gap: 0.2rem;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.6);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     font-family: 'Poppins', sans-serif;
@@ -58,32 +125,24 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
     padding: 0.6rem 1.2rem;
     border-radius: 50px;
     position: relative;
-    overflow: hidden;
+    z-index: 1;
+    min-width: 5rem;
+    -webkit-tap-highlight-color: transparent;
 }
 .nav-tab i { font-size: 1.3rem; transition: all 0.3s; }
 .nav-tab span { font-weight: 500; letter-spacing: 0.5px; }
-.nav-tab::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0%;
-    height: 3px;
-    background: linear-gradient(90deg, #ff4757, #ffa502);
-    transition: width 0.3s ease;
-    border-radius: 3px;
-}
 .nav-tab.active {
     color: #ff4757;
-    background: rgba(255, 71, 87, 0.1);
 }
-.nav-tab.active::before { width: 70%; }
-.nav-tab.active i { transform: translateY(-2px); text-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
+.nav-tab.active i { transform: translateY(-2px) scale(1.1); text-shadow: 0 0 10px rgba(255, 71, 87, 0.6); }
 .nav-tab:hover {
     color: #ff4757;
     transform: translateY(-3px);
-    background: rgba(255, 71, 87, 0.08);
+}
+.nav-tab:active { transform: scale(0.92); }
+.nav-tab:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+    .bottom-nav::before { transition: none; animation: none !important; }
 }
 
 .side-buttons-right {
@@ -1107,8 +1166,8 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
     .detail-swiper-container .swiper-button-next { right: 8px; }
     .detail-swiper-container .swiper-button-prev { left: 8px; }
     .custom-pagination-bullet { width: 8px; height: 8px; }
-    .bottom-nav { bottom: 15px; padding: 0.4rem 0.8rem; gap: 0.2rem; }
-    .nav-tab { padding: 0.4rem 0.8rem; }
+    .bottom-nav { bottom: 15px; --nav-px: 0.4rem; --nav-py: 0.35rem; --nav-gap: 0.15rem; }
+    .nav-tab { padding: 0.4rem 0.8rem; min-width: 4.2rem; }
     .nav-tab i { font-size: 1rem; }
     .nav-tab span { font-size: 0.55rem; }
     .side-btn { width: 50px; height: 50px; font-size: 1.4rem; }
@@ -1157,4 +1216,257 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
     .card::before {
         border-radius: 32px 32px 0 0;
     }
+}
+
+/* ===== SEARCH + KATEGORI (di bawah deskripsi) ===== */
+#homePage { padding-top: 90px; }
+.search-row { padding: 0 2rem; margin: 0.6rem 0 1.6rem; }
+.search-row-inner { position: relative; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 0.6rem; }
+.search-row .nav-search-wrapper { flex: 1; width: auto; min-width: 0; }
+.search-row .nav-search-wrapper > i { display: none; }
+.search-row .nav-search-box { padding: 0.8rem 1.4rem; font-size: 0.8rem; }
+.category-toggle {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.78rem 1.1rem; border-radius: 50px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 600; color: #fff;
+    background: rgba(255, 71, 87, 0.1); border: 1.5px solid rgba(255, 71, 87, 0.35);
+    transition: all 0.3s ease; -webkit-tap-highlight-color: transparent;
+}
+.category-toggle:hover { background: rgba(255, 71, 87, 0.2); border-color: rgba(255, 71, 87, 0.6); }
+.category-toggle:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
+.category-toggle[aria-expanded="true"] { background: linear-gradient(135deg, #ff4757, #ff6b81); border-color: transparent; box-shadow: 0 4px 14px rgba(255, 71, 87, 0.35); }
+.category-toggle > i:first-child { font-size: 1.05rem; }
+.category-toggle .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.category-caret { font-size: 0.65rem; transition: transform 0.3s ease; }
+.category-toggle[aria-expanded="true"] .category-caret { transform: rotate(180deg); }
+.category-panel {
+    position: absolute; top: calc(100% + 0.7rem); left: 0; right: 0; z-index: 60;
+    padding: 1rem; border-radius: 24px;
+    background: rgba(18, 20, 35, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 16px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98); transform-origin: top right;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.5, 1), visibility 0.25s;
+}
+.category-panel.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+@media (prefers-reduced-motion: reduce) { .category-panel, .category-caret { transition: none; } }
+@media (max-width: 768px) {
+    #homePage { padding-top: 95px; }
+    .search-row { padding: 0 1rem; }
+    .category-toggle { padding: 0.68rem 0.9rem; }
+}
+
+/* ===== NAMA BRAND DI NAVBAR (logo kiri, teks kanan) ===== */
+.nav-container { gap: 0.75rem; }
+.nav-brand { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.1; min-width: 0; cursor: default; }
+.nav-brand-title { font-size: 1.25rem; letter-spacing: 2px; white-space: nowrap; }
+.nav-brand-sub { font-size: 0.7rem; letter-spacing: 4px; white-space: nowrap; }
+@media (max-width: 768px) {
+    .nav-container { gap: 0.6rem; }
+    .nav-brand-title { font-size: 1.05rem; letter-spacing: 1.5px; }
+    .nav-brand-sub { font-size: 0.6rem; letter-spacing: 3px; }
+}
+
+/* ===== BANNER TOP DOWNLOAD (5 addon paling banyak diunduh) ===== */
+.banner-slide { position: relative; cursor: pointer; touch-action: pan-y; }
+.banner-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6, 8, 18, 0.94) 0%, rgba(6, 8, 18, 0.55) 40%, rgba(6, 8, 18, 0) 72%); pointer-events: none; }
+.banner-rank {
+    position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.9rem; border-radius: 50px; font-size: 0.72rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #ff4757, #ffa502); box-shadow: 0 4px 14px rgba(255, 71, 87, 0.4); pointer-events: none;
+}
+.banner-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem 1.6rem 3.4rem; text-align: left; pointer-events: none; }
+.banner-cat { font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; opacity: 0.85; }
+.banner-title { font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin: 0.25rem 0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.banner-desc { font-size: 0.82rem; line-height: 1.45; opacity: 0.8; max-width: 640px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.banner-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.55rem; font-size: 0.76rem; font-weight: 600; }
+.banner-meta i { color: #ffa502; margin-right: 0.2rem; }
+.banner-slide:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (max-width: 768px) {
+    .banner-rank { top: 10px; left: 10px; padding: 0.3rem 0.7rem; font-size: 0.62rem; }
+    .banner-info { padding: 0.8rem 1rem 2.2rem; }
+    .banner-title { font-size: 1.05rem; margin: 0.15rem 0; }
+    .banner-desc { display: none; }
+    .banner-meta { font-size: 0.68rem; margin-top: 0.3rem; }
+}
+
+/* ===== PERPINDAHAN TAB MULUS + NAVBAR LEBIH CANTIK ===== */
+@keyframes pageInRight { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes pageInLeft  { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+.page-in-right { animation: pageInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-in-left  { animation: pageInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+@keyframes navIconPop { 0% { transform: scale(0.8) translateY(2px); } 55% { transform: scale(1.3) translateY(-4px); } 100% { transform: translateY(-2px) scale(1.1); } }
+.bottom-nav::before {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.3), rgba(255, 165, 2, 0.16));
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 14px rgba(255, 120, 130, 0.25),
+        0 0 22px rgba(255, 71, 87, 0.3),
+        0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.nav-tab.active i { animation: navIconPop 0.5s cubic-bezier(0.34, 1.6, 0.5, 1) both; }
+.nav-tab.active span { font-weight: 700; text-shadow: 0 0 12px rgba(255, 71, 87, 0.55); }
+.nav-tab { font-size: 0.68rem; padding: 0.65rem 1.2rem; }
+.nav-tab i { font-size: 1.35rem; }
+@media (hover: none) {
+    .nav-tab:hover { transform: none; color: rgba(255, 255, 255, 0.6); }
+    .nav-tab.active:hover { color: #ff4757; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-in-right, .page-in-left { animation: none !important; }
+    .nav-tab.active i { animation: none; }
+}
+
+/* ===== NAVBAR BAWAH LEBIH KECIL ===== */
+.bottom-nav { --nav-px: 0.3rem; --nav-py: 0.3rem; --nav-gap: 0.2rem; bottom: 16px; }
+.nav-tab { padding: 0.42rem 0.9rem; min-width: 3.9rem; gap: 0.1rem; font-size: 0.6rem; }
+.nav-tab i { font-size: 1.05rem; }
+@media (max-width: 768px) {
+    .bottom-nav { --nav-px: 0.25rem; --nav-py: 0.25rem; --nav-gap: 0.15rem; bottom: 12px; }
+    .nav-tab { padding: 0.38rem 0.7rem; min-width: 3.4rem; font-size: 0.58rem; }
+    .nav-tab i { font-size: 1rem; }
+}
+
+/* ===== BERANDA: BARIS MENDATAR PER BAGIAN (KARTU KECIL) ===== */
+.content-grid.content-sections { display: block; }
+.row-section { margin-bottom: 1.7rem; }
+.row-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.75rem; }
+.row-title { display: flex; align-items: center; gap: 0.55rem; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.2px; }
+.row-title i { color: #ff4757; font-size: 0.9rem; }
+.row-tools { display: flex; align-items: center; gap: 0.4rem; }
+.row-arrow {
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: #fff; font-size: 0.65rem;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); transition: all 0.3s ease;
+}
+.row-arrow:hover { background: rgba(255, 71, 87, 0.25); border-color: rgba(255, 71, 87, 0.6); }
+@media (hover: none) { .row-arrow { display: none; } }
+.row-all {
+    display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; padding: 0.35rem 0.8rem; border-radius: 50px;
+    font-family: 'Poppins', sans-serif; font-size: 0.7rem; font-weight: 600; color: #ff6b81;
+    background: rgba(255, 71, 87, 0.1); border: 1px solid rgba(255, 71, 87, 0.3); transition: all 0.3s ease;
+}
+.row-all i { font-size: 0.6rem; }
+.row-all:hover { background: rgba(255, 71, 87, 0.22); color: #fff; }
+.row-track {
+    display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; padding: 0.3rem 0.15rem 0.7rem;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.row-track::-webkit-scrollbar { display: none; }
+.mini-card {
+    flex: 0 0 132px; scroll-snap-align: start; cursor: pointer; padding: 0.45rem; border-radius: 18px;
+    background: rgba(18, 20, 35, 0.65); border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; -webkit-tap-highlight-color: transparent;
+}
+.mini-card:hover { transform: translateY(-4px); border-color: rgba(255, 71, 87, 0.4); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35); }
+.mini-card:active { transform: scale(0.97); }
+.mini-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.mini-img { width: 100%; aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden; background: #12141f; }
+.mini-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini-title {
+    margin-top: 0.5rem; font-size: 0.78rem; font-weight: 600; line-height: 1.25; min-height: 2.5em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mini-type { margin-top: 0.3rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.3px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1024px) { .mini-card { flex-basis: 160px; } }
+.row-title { display: block; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-title i { margin-right: 0.45rem; }
+.row-tools { flex-shrink: 0; }
+.row-all { white-space: nowrap; flex-shrink: 0; }
+
+/* ===== KARTU KECIL MENGIKUTI PANJANG GAMBAR (TIDAK TERPOTONG) + TOMBOL DOWNLOAD BANNER ===== */
+.mini-card { flex: 0 0 auto; padding: 0.4rem; }
+.mini-img { width: auto; aspect-ratio: auto; height: 92px; border-radius: 12px; display: block; }
+.mini-img img { height: 100%; width: auto; min-width: 110px; max-width: 240px; object-fit: cover; display: block; }
+.mini-title, .mini-type { width: 0; min-width: 100%; }
+@media (min-width: 1024px) { .mini-card { flex-basis: auto; } .mini-img { height: 108px; } }
+.banner-info { padding-right: 11rem; }
+.banner-download {
+    position: absolute; right: 1.6rem; bottom: 3.3rem; z-index: 2; pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.3rem; border: none; border-radius: 50px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 700; color: #fff; white-space: nowrap;
+    background: linear-gradient(135deg, #ff4757, #e84118); box-shadow: 0 6px 18px rgba(255, 71, 87, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; -webkit-tap-highlight-color: transparent;
+}
+.banner-download:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255, 71, 87, 0.55); }
+.banner-download:active { transform: scale(0.95); }
+.banner-download.disabled { background: linear-gradient(135deg, #6c757d, #495057); box-shadow: none; cursor: not-allowed; }
+.banner-download:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 768px) {
+    .banner-info { padding-right: 7.2rem; }
+    .banner-download { right: 0.9rem; bottom: 2.1rem; padding: 0.5rem 0.9rem; font-size: 0.72rem; gap: 0.35rem; }
+}
+
+/* ===== NAVBAR ATAS: LOGO + NAMA DI KIRI (TIDAK MEPET POJOK) ===== */
+.navbar .nav-container { max-width: none; margin: 0; justify-content: flex-start; padding: 0 0 0 clamp(1.1rem, 5vw, 3rem); }
+
+/* ===== IKUTI FAIZCRAFTMC (FOOTER) ===== */
+.footer#mainFooter { opacity: 1; padding: 2rem 1.5rem 6rem; }
+.footer#mainFooter > p { opacity: 0.5; margin-top: 1.4rem; }
+.follow-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 0.3px; color: #fff; }
+.follow-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.follow-btn {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.65rem 1.25rem; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 600; color: #fff; text-decoration: none;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; -webkit-tap-highlight-color: transparent;
+}
+.follow-btn i { font-size: 1.05rem; }
+.follow-btn:hover { transform: translateY(-3px); }
+.follow-btn:active { transform: scale(0.96); }
+.follow-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.follow-tiktok:hover { background: rgba(37, 244, 238, 0.12); border-color: rgba(37, 244, 238, 0.55); box-shadow: 0 6px 18px rgba(254, 44, 85, 0.25); }
+.follow-youtube:hover { background: rgba(255, 0, 0, 0.14); border-color: rgba(255, 60, 60, 0.6); box-shadow: 0 6px 18px rgba(255, 0, 0, 0.25); }
+.follow-channel:hover { background: rgba(37, 211, 102, 0.14); border-color: rgba(37, 211, 102, 0.6); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25); }
+
+/* ===== JARAK KE BAGIAN IKUTI FAIZCRAFTMC LEBIH DEKAT ===== */
+#homePage .container { padding-bottom: 0.5rem; }
+.content-grid.content-sections .row-section:last-child { margin-bottom: 0; }
+.footer#mainFooter { padding-top: 1.2rem; }
+.main-content { margin-bottom: 0; }
+#settingsPage { margin-bottom: 90px; }
+
+/* ===== TANPA TEKS HAK CIPTA: RUANG BAWAH SECUKUPNYA UNTUK NAVBAR ===== */
+.footer#mainFooter { padding-bottom: 4.8rem; }
+#settingsPage { margin-bottom: 0; padding-bottom: 5rem; }
+
+/* ===== TRANSISI TAB: HALAMAN LAMA MEMUDAR SAAT HALAMAN BARU MASUK (TANPA JEDA KOSONG) ===== */
+@keyframes pageOutLeft  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-22px); } }
+@keyframes pageOutRight { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(22px); } }
+.page-out-left  { animation: pageOutLeft 0.28s cubic-bezier(0.4, 0, 0.8, 1) both !important; }
+.page-out-right { animation: pageOutRight 0.28s cubic-bezier(0.4, 0, 0.8, 1) both !important; }
+.page-in-right { animation: pageInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-in-left  { animation: pageInLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-leaving, .page-in-left, .page-in-right { will-change: opacity, transform; }
+@media (prefers-reduced-motion: reduce) { .page-out-left, .page-out-right { animation: none !important; } }
+/* Animasi lama fadeInUp di .settings-page.active ikut berulang saat kelas transisi dilepas (penyebab "muncul lagi seperti reload"); dimatikan, transisi kini dipegang kelas page-in/page-out */
+.settings-page.active { animation: none; }
+
+/* ===== HAPUS BAYANGAN HITAM DI BELAKANG NAVBAR ===== */
+.navbar { box-shadow: none; }
+.bottom-nav {
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 16px rgba(255, 255, 255, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.bottom-nav::before {
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 14px rgba(255, 120, 130, 0.25),
+        0 0 18px rgba(255, 71, 87, 0.28);
+}
+
+/* ===== HAPUS PERSEGI HITAM DI BELAKANG TOMBOL SAMPING & NAVBAR SAAT SCROLL =====
+   Bayangan hitam besar pada elemen fixed terpotong sebesar kotak layer-nya saat scroll di HP, jadi tampak seperti persegi hitam. */
+.side-btn { box-shadow: none; }
+.feedback-btn:hover, .admin-btn:hover, .tutorial-btn:hover { box-shadow: none; }
+.bottom-nav::before {
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 14px rgba(255, 120, 130, 0.25);
 }
