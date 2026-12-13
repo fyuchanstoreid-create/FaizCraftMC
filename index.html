@@ -1276,11 +1276,12 @@ function showTutorialList() {
 // 🔔 NOTIFIKASI HP (PUSH)
 // ============================================================
 // Isi dengan key dari Firebase Console > Project settings > Cloud Messaging > Web Push certificates
-const VAPID_KEY = "ISI_VAPID_KEY_DI_SINI";
+const VAPID_KEY = "BGJWA4Yv4muqoAGI74FFCPBKWkRGpAEXSmhV6eysnr1KPaH_MjzJ6rFpYeWEI2hc7DbihUvhmRYr3c9YjzxPRrw";
 const NOTIF_KEY = "faizcraftmc_push_on";
 
 const TOKEN_KEY = "faizcraftmc_push_token";
 let notifBusy = false;
+let notifError = "";  // alasan gagal tersambung, ditampilkan di Settings
 
 function notifSupported() {
     return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -1310,11 +1311,14 @@ async function saveSubscription(token, on) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, on, lang: currentLanguage })
     });
-    if (!res.ok) throw new Error('subscribe ' + res.status);
+    if (!res.ok) throw new Error(res.status === 404 ? '/api/subscribe belum ada (404)' : '/api/subscribe error ' + res.status + ', cek FIREBASE_SERVICE_ACCOUNT dan log Vercel');
 }
 
 // Daftarkan HP ini ke server supaya dapat notif pack baru
 async function registerPush(reg) {
+    notifError = "";
+    if (VAPID_KEY === "ISI_VAPID_KEY_DI_SINI") throw new Error('VAPID_KEY belum diisi di index.html');
+    if (!firebase.messaging.isSupported()) throw new Error('browser tidak mendukung push');
     const token = await firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
     await saveSubscription(token, true);
     localStorage.setItem(TOKEN_KEY, token);
@@ -1337,7 +1341,7 @@ function updateNotifUI(statusKey) {
         else if (!on) key = 'notifOff';
         else key = localStorage.getItem(TOKEN_KEY) ? 'notifOn' : 'notifLocalOnly';
     }
-    status.textContent = t[key];
+    status.textContent = t[key] + (key === 'notifLocalOnly' && notifError ? ' (' + notifError + ')' : '');
 }
 
 async function setNotifications(on) {
@@ -1380,6 +1384,7 @@ async function setNotifications(on) {
         }
     } catch (e) {
         console.error('Push error:', e);
+        notifError = e.message;
     } finally {
         notifBusy = false;
     }
@@ -1391,7 +1396,7 @@ function initNotifications() {
     toggle.addEventListener('change', () => setNotifications(toggle.checked));
     updateNotifUI();
     // Token bisa berganti, jadi disegarkan tiap buka web
-    if (isNotifOn()) getPushRegistration().then(registerPush).then(() => updateNotifUI()).catch(e => console.error('Push error:', e));
+    if (isNotifOn()) getPushRegistration().then(registerPush).then(() => updateNotifUI()).catch(e => { console.error('Push error:', e); notifError = e.message; updateNotifUI(); });
 }
 
 // Minta server cek pack baru / yang diedit, lalu muat ulang kalau ada perubahan
