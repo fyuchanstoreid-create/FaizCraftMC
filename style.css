@@ -832,10 +832,6 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 
 .db-status { background: rgba(46, 213, 115, 0.1); border: 1px solid rgba(46, 213, 115, 0.3); border-radius: 16px; padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
 
-.toast { position: fixed; bottom: 110px; right: 30px; background: #1e1f2e; padding: 0.8rem 1.5rem; border-radius: 50px; color: white; z-index: 1500; animation: slideInRight 0.3s ease; border-left: 4px solid #2ed573; font-size: 0.85rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-.toast.error { border-left-color: #ff4757; }
-.toast.new-item { border-left-color: #ffa502; background: linear-gradient(135deg, #2c1a0a, #1e1f2e); font-weight: bold; }
-.toast.warning { border-left-color: #ffa502; }
 @keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 .loader { text-align: center; padding: 2.5rem; }
 .loader i { font-size: 1.6rem; animation: spin 1s linear infinite; color: #ff4757; }
@@ -1173,7 +1169,6 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
     .side-btn { width: 50px; height: 50px; font-size: 1.4rem; }
     .side-buttons-right { right: 15px; bottom: 20px; gap: 12px; }
     .side-buttons-left { left: 15px; bottom: 20px; gap: 12px; }
-    .toast { bottom: 110px; right: 15px; font-size: 0.75rem; padding: 0.6rem 1.2rem; }
     .settings-page { margin-top: 90px; padding: 1rem; }
     .settings-card { padding: 1.5rem; }
     .settings-title { font-size: 1.4rem; }
@@ -1485,3 +1480,32 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 .switch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .switch:disabled { opacity: 0.4; cursor: not-allowed; }
 .notif-status { margin-top: 0.6rem; font-size: 0.75rem; line-height: 1.45; opacity: 0.65; }
+
+/* ===== Notifikasi di web (toast) ===== */
+.toast-stack {
+    position: fixed; z-index: 3000; top: calc(84px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    width: min(360px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+    --tone: #2ed573; position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
+    padding: 12px 12px 15px; border-radius: 20px; color: #fff; pointer-events: auto;
+    background: rgba(24, 26, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.toast.error { --tone: #ff4757; }
+.toast.new-item { --tone: #ffa502; }
+.toast-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--tone); color: #12141f; font-size: 1.05rem; }
+.toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.toast-body strong { font-size: 0.86rem; }
+.toast-body span { opacity: 0.75; }
+.toast-close { flex-shrink: 0; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; }
+.toast-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tone); transform-origin: left; animation: toastBar 4.5s linear forwards; }
+.toast.leaving { opacity: 0; transform: translateY(-12px); transition: opacity 0.25s, transform 0.25s; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-18px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes toastBar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } .toast-bar { display: none; } }
+
+.notif-test { margin-top: 0.8rem; width: 100%; padding: 0.65rem; border-radius: 50px; border: 1px solid rgba(255, 165, 2, 0.5); background: rgba(255, 165, 2, 0.12); color: #fff; font: 600 0.82rem 'Poppins', sans-serif; cursor: pointer; }
+.notif-test:disabled { opacity: 0.5; }
+.notif-test[hidden] { display: none; }
