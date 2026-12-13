@@ -961,8 +961,9 @@
         const LOCKOUT_TIME = 300000;
         const DEFAULT_IMAGE = "https://picsum.photos/id/20/400/200";
         
+        // Domain produksi resmi. Host lokal tetap diizinkan untuk pengembangan.
         const ALLOWED_DOMAINS = [
-            'faizcraftmc.vercel.app',
+            'www.faizcraftmc.my.id',
             'localhost',
             '127.0.0.1'
         ];
@@ -1001,7 +1002,7 @@
         
         function checkDomain() {
             const host = window.location.hostname;
-            isDomainAllowed = ALLOWED_DOMAINS.some(domain => host.includes(domain));
+            isDomainAllowed = ALLOWED_DOMAINS.includes(host);
             console.log(`🔍 Domain: ${host} → ${isDomainAllowed ? '✅ ALLOWED' : '❌ DENIED'}`);
             if (!isDomainAllowed) {
                 document.getElementById('accessDenied').style.display = 'block';
@@ -1833,7 +1834,7 @@
         
         console.log('%c🔒 FaizCraftMC Admin Panel v2.0', 'font-size: 20px; color: #ff4757; font-weight: bold;');
         console.log('%c🔑 Password 100% from server (not in HTML!)', 'font-size: 14px; color: #2ed573;');
-        console.log('%c🔐 Domain locked to: faizcraftmc.vercel.app', 'font-size: 14px; color: #ffa502;');
+        console.log('%c🔐 Domain locked to: www.faizcraftmc.my.id', 'font-size: 14px; color: #ffa502;');
         console.log('%c📌 Pin feature added!', 'font-size: 14px; color: #00a8ff;');
         console.log('%c✍️ Creator feature added!', 'font-size: 14px; color: #2ed573;');
     </script>
