@@ -1071,8 +1071,10 @@ console.log('⭐ Multi-user rating system active!');
     if (v && !box) {
       box = document.createElement('div');
       box.setAttribute('role', 'alertdialog');
-      box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#0b1220;color:#fff;font-family:system-ui,sans-serif';
-      box.innerHTML = '<div style="font-size:56px">&#128736;&#65039;</div><h2 style="margin:0">Under <span data-m>M</span>aintenance</h2><p style="margin:0;line-height:1.6">The website is currently under maintenance.<br>Please come back later.</p><small style="opacity:.6">FaizCraftMC</small>';
+      box.id = 'fcm-mt';
+      box.innerHTML = '<style>#fcm-mt{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0c15,#1a0b1a);z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;backdrop-filter:blur(10px);font-family:\'Poppins\',sans-serif;line-height:normal;color:#fff}#fcm-mt *{margin:0;padding:0;box-sizing:border-box}#fcm-mt .ic{font-size:4rem;color:rgba(255,165,2,.7);margin-bottom:1.2rem;animation:fcmPulse 2s ease infinite}#fcm-mt h2{font-size:1.8rem;margin-bottom:.8rem;font-weight:500;letter-spacing:1px;color:rgba(255,255,255,.9)}#fcm-mt h2 span{cursor:pointer;display:inline-block}#fcm-mt p{color:rgba(255,255,255,.5);max-width:400px;line-height:1.6;margin-bottom:.8rem;font-size:.9rem}#fcm-mt p.sm{font-size:.7rem;opacity:.3}@keyframes fcmPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.05);opacity:1}}@media (max-width: 768px){#fcm-mt .ic{font-size:3rem}#fcm-mt h2{font-size:1.4rem}}</style>'
+        + '<div class="ic"><i class="fas fa-tools"></i></div><h2>Under <span data-m>M</span>aintenance</h2>'
+        + '<p>The website is currently under maintenance.<br>Please come back later.</p><p class="sm">FaizCraftMC</p>';
       box.querySelector('[data-m]').onclick = function () {
         clearTimeout(timer);
         timer = setTimeout(function () { clicks = 0; }, 5000);
