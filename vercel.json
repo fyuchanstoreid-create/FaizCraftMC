@@ -1,4 +1,15 @@
 {
+    "redirects": [
+        {
+            "source": "/((?!$|shared/|admin\\.html).+)",
+            "has": [
+                { "type": "header", "key": "sec-fetch-dest", "value": "document" },
+                { "type": "header", "key": "sec-fetch-site", "value": "none" }
+            ],
+            "destination": "/",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         { "source": "/shared/:slug", "destination": "/api/share?slug=:slug" },
         { "source": "/((?!api/|files/).*)", "destination": "/index.html" }
