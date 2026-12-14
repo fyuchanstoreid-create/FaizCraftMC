@@ -669,6 +669,8 @@ async function openDetailFullscreen(item) {
         adFrame.width = 320;
         adFrame.height = 50;
         adFrame.scrolling = "no";
+        // Iklan tidak boleh pindah halaman sendiri, hanya kalau bannernya diklik
+        adFrame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
         adFrame.srcdoc = '<!DOCTYPE html><html><body style="margin:0">'
             + "<scr" + "ipt>atOptions = {'key':'68a7921eefd690e820781f2f084aff44','format':'iframe','height':50,'width':320,'params':{}};</scr" + "ipt>"
             + '<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/68a7921eefd690e820781f2f084aff44"></scr' + 'ipt>'
