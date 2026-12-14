@@ -1027,8 +1027,8 @@ function getUpdatedTime(item) {
     return typeof u === 'number' ? u : (Date.parse(u) || 0);
 }
 function isRecentlyUpdated(item) {
-    // Masuk "Update" hanya kalau dicentang di admin panel
-    return item.inUpdate === true;
+    // Masuk "Update" hanya kalau dicentang di admin panel, dan berhenti setelah 7 hari
+    return item.inUpdate === true && Date.now() - getUpdatedTime(item) < UPDATE_SHOW_DAYS * 24 * 60 * 60 * 1000;
 }
 
 function renderCategories() {
