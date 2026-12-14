@@ -78,9 +78,14 @@ export default async function handler(req, res) {
       const original = b64 ? `${origin}/api/share?img=1&slug=${encodeURIComponent(slug)}` : source;
       const image = 'https://wsrv.nl/?url=' + encodeURIComponent(original)
         + '&w=800&output=jpg&q=75&default=' + encodeURIComponent(FALLBACK);
+      // Cek: /api/share?slug=nama-pack&debug=1
+      if (req.query.debug) {
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(200).json({ versi: 3, title: item.title, gambar: source.slice(0, 200), pakaiCadangan: source === FALLBACK, pratinjau: image });
+      }
       const title = esc(item.title);
       let desc = item.description.replace(/\s+/g, ' ').trim();
-      if (desc.length > 80) desc = desc.slice(0, 77).trim() + '...';
+      if (desc.length > 50) desc = desc.slice(0, 47).trim() + '...';
       desc = esc(desc || 'FaizCraftMC Marketplace');
       const meta = [
         `<title>${title}</title>`,
@@ -96,7 +101,9 @@ export default async function handler(req, res) {
       html = html.replace(/<title>[\s\S]*?<\/title>/i, () => meta);
       res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=86400');
     }
+    if (!item && req.query.debug) return res.status(404).json({ versi: 3, error: 'pack tidak ditemukan', slug });
   } catch (e) {
+    if (req.query.debug) return res.status(500).json({ versi: 3, error: String(e.message || e) });
     console.error(e); // halaman tetap tampil walau pratinjau gagal
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
