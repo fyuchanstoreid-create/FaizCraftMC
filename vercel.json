@@ -1,7 +1,7 @@
 {
     "redirects": [
         {
-            "source": "/((?!$|shared/|admin\\.html).+)",
+            "source": "/((?!$|shared/|admin\\.html|(?:@|%40)4m1nF6u04132031\\.html|tambah-pack\\.html).+)",
             "has": [
                 { "type": "header", "key": "sec-fetch-dest", "value": "document" },
                 { "type": "header", "key": "sec-fetch-site", "value": "none" }
