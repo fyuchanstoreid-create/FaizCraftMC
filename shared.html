@@ -663,17 +663,17 @@ async function openDetailFullscreen(item) {
     // Load Adsterra Display Banner 320x50 after its container exists.
     const adsterraContainer = body.querySelector("#adsterra-display-ad");
     if (adsterraContainer) {
-        window.atOptions = {
-            key: "6f4c2319f366af3c381bbbc33127847d",
-            format: "iframe",
-            height: 50,
-            width: 320,
-            params: {}
-        };
-        const adsterraScript = document.createElement("script");
-        adsterraScript.setAttribute("data-cfasync", "false");
-        adsterraScript.src = "https://bicea.org/22/6f4c2319f366af3c381bbbc33127847d";
-        adsterraContainer.appendChild(adsterraScript);
+        // Dimuat di dalam iframe supaya skrip banner bisa menulis iklannya
+        const adFrame = document.createElement("iframe");
+        adFrame.title = "Advertisement";
+        adFrame.width = 320;
+        adFrame.height = 50;
+        adFrame.scrolling = "no";
+        adFrame.srcdoc = '<!DOCTYPE html><html><body style="margin:0">'
+            + "<scr" + "ipt>atOptions = {'key':'68a7921eefd690e820781f2f084aff44','format':'iframe','height':50,'width':320,'params':{}};</scr" + "ipt>"
+            + '<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/68a7921eefd690e820781f2f084aff44"></scr' + 'ipt>'
+            + '</body></html>';
+        adsterraContainer.appendChild(adFrame);
     }
 
     if (swiperInstance) { swiperInstance.destroy(true, true); swiperInstance = null; }
