@@ -1,7 +1,7 @@
 {
     "rewrites": [
         { "source": "/shared/:slug", "destination": "/api/share?slug=:slug" },
-        { "source": "/((?!shared|api|files|.*\\.).*)", "destination": "/index.html" }
+        { "source": "/((?!api/|files/).*)", "destination": "/index.html" }
     ],
     "headers": [
         {
