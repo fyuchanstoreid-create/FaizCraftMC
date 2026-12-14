@@ -1506,3 +1506,92 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 @keyframes toastBar { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } .toast-bar { display: none; } }
 
+
+/* ===== UPGRADE: Feedback & Tutorial (tampilan saja) ===== */
+#feedbackModal, #tutorialModal { background: rgba(6,7,13,.78); backdrop-filter: blur(14px); }
+#feedbackModal .modal-content, #tutorialModal .tutorial-modal-content {
+  --acc: #ff4757; --acc2: #e84118;
+  position: relative; padding: 1.4rem; border: 1px solid rgba(255,255,255,.09); border-radius: 28px;
+  background: radial-gradient(120% 45% at 50% 0%, color-mix(in srgb, var(--acc) 24%, transparent), transparent 70%), #141624;
+  box-shadow: 0 30px 70px rgba(0,0,0,.6);
+}
+#feedbackModal .modal-content { max-width: 480px; }
+#tutorialModal .tutorial-modal-content { max-width: 640px; --acc: #ffa502; --acc2: #e67e22; }
+#feedbackModal .modal-header h2, #tutorialModal .modal-header h2 { display: flex; align-items: center; gap: .75rem; font-size: 1.15rem; font-weight: 700; }
+#feedbackModal .modal-header h2 > i, #tutorialModal .modal-header h2 > i {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 15px; font-size: 1.15rem; color: #fff;
+  background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 40%, transparent);
+}
+#feedbackModal .close-modal, #tutorialModal .close-modal { flex: none; border: 1px solid rgba(255,255,255,.08); }
+#feedbackModal .close-modal:hover, #tutorialModal .close-modal:hover { background: var(--acc); }
+
+/* Feedback */
+#feedbackModal .form-group label { font-size: .75rem; color: rgba(255,255,255,.6); }
+#feedbackModal .form-group input, #feedbackModal .form-group textarea { background: rgba(255,255,255,.045); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+#feedbackModal .form-group input:focus, #feedbackModal .form-group textarea:focus { border-color: var(--acc); box-shadow: 0 0 0 4px rgba(255,71,87,.18); }
+#feedbackModal textarea { resize: vertical; min-height: 110px; }
+#feedbackModal .rating { justify-content: center; gap: .35rem; padding: .7rem; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); }
+#feedbackModal .rating i { padding: .25rem .35rem; font-size: 1.8rem; color: rgba(255,255,255,.3); transition: transform .15s, color .15s; }
+#feedbackModal .rating i.fas, #feedbackModal .rating i.active { color: #ffb627; filter: drop-shadow(0 0 8px rgba(255,182,39,.55)); }
+@media (hover: hover) {
+  #feedbackModal .rating i:hover { transform: translateY(-3px) scale(1.15); color: #ffb627; }
+  #feedbackModal .rating i:has(~ i:hover) { color: #ffb627; }
+}
+#feedbackModal .btn-submit { padding: .9rem; border-radius: 16px; box-shadow: 0 10px 24px rgba(255,71,87,.35); }
+#feedbackModal .btn-submit:active { transform: scale(.98); }
+
+/* Tutorial */
+#tutorialModal .tutorial-list { counter-reset: tut; gap: .7rem; }
+#tutorialModal .tutorial-item { counter-increment: tut; position: relative; gap: .85rem; padding: .85rem; border-radius: 20px; background: rgba(255,255,255,.045); transition: transform .2s, border-color .2s, background .2s; }
+#tutorialModal .tutorial-item:hover { transform: translateY(-2px); background: rgba(255,165,2,.1); border-color: rgba(255,165,2,.45); }
+#tutorialModal .tutorial-item:active { transform: scale(.98); }
+#tutorialModal .tutorial-item-icon { position: relative; flex: none; width: 56px; height: 56px; border-radius: 17px; color: #fff; background: linear-gradient(135deg, #ffa502, #e6601e); }
+#tutorialModal .tutorial-item-icon::after { content: counter(tut); position: absolute; top: -6px; left: -6px; min-width: 21px; height: 21px; border-radius: 11px; display: grid; place-items: center; background: #fff; color: #141624; font: 700 .68rem 'Poppins', sans-serif; }
+#tutorialModal .tutorial-item-info { min-width: 0; }
+#tutorialModal .tutorial-item-title { font-size: .92rem; line-height: 1.35; }
+#tutorialModal .tutorial-item-desc { font-size: .72rem; line-height: 1.45; }
+#tutorialModal .tutorial-item-duration { flex: none; white-space: nowrap; padding: .3rem .55rem; border-radius: 99px; background: rgba(255,165,2,.14); font-weight: 600; }
+#tutorialModal .back-to-list { border-radius: 99px; }
+#tutorialModal .video-wrapper-custom { border: 1px solid rgba(255,255,255,.1); box-shadow: 0 16px 36px rgba(0,0,0,.5); }
+
+@media (max-width: 600px) {
+  #feedbackModal, #tutorialModal { align-items: flex-end; }
+  #feedbackModal .modal-content, #tutorialModal .tutorial-modal-content { width: 100%; max-height: 90vh; max-height: 90dvh; border-radius: 28px 28px 0 0; padding: 1.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ===== Kunci scroll halaman saat Feedback/Tutorial terbuka ===== */
+html:has(#feedbackModal.show), html:has(#tutorialModal.show),
+html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflow: hidden; overscroll-behavior: none; }
+#feedbackModal, #tutorialModal { touch-action: none; overscroll-behavior: contain; }
+#feedbackModal .modal-content, #tutorialModal .tutorial-modal-content { touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; }
+#feedbackModal .modal-content::-webkit-scrollbar, #tutorialModal .tutorial-modal-content::-webkit-scrollbar { display: none; }
+
+/* ===== Polesan tambahan ===== */
+#feedbackModal .modal-content::before, #tutorialModal .tutorial-modal-content::before {
+  content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--acc), transparent);
+}
+#feedbackModal .modal-header, #tutorialModal .modal-header { padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+#feedbackModal .btn-submit { position: relative; overflow: hidden; letter-spacing: .4px; }
+#feedbackModal .btn-submit::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; left: -50%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); animation: fbShine 3s ease-in-out infinite; }
+@keyframes fbShine { 60%, 100% { left: 130%; } }
+#tutorialModal .tutorial-list { margin-top: 0; }
+#tutorialModal .tutorial-item { animation: tutIn .35s ease backwards; }
+#tutorialModal .tutorial-item:nth-child(2) { animation-delay: .06s; }
+#tutorialModal .tutorial-item:nth-child(3) { animation-delay: .12s; }
+#tutorialModal .tutorial-item:nth-child(n+4) { animation-delay: .18s; }
+@keyframes tutIn { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 600px) {
+  #feedbackModal .modal-content, #tutorialModal .tutorial-modal-content { padding-top: 1.6rem; animation: sheetUp .32s cubic-bezier(.2,.8,.2,1); }
+  #feedbackModal .modal-content::before, #tutorialModal .tutorial-modal-content::before { top: 9px; left: calc(50% - 22px); right: auto; width: 44px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); }
+  #feedbackModal .form-group { margin-bottom: .75rem; }
+  #feedbackModal textarea { min-height: 90px; resize: none; }
+}
+@keyframes sheetUp { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  #feedbackModal *, #tutorialModal * { animation: none !important; }
+}
+
+/* ===== Latar: web utama tetap kelihatan, diblur ===== */
+#feedbackModal, #tutorialModal { background: rgba(8,9,16,.35); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
