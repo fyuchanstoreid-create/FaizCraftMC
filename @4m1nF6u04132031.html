@@ -1772,6 +1772,18 @@
             }
         }
         
+
+        // ============================================================
+        // 🔗 MULTI-LINK (nama pack sama -> link digabung, konten ikut yang terbaru)
+        // ============================================================
+        function isUrlValid(u) { return !!u && u !== "#" && u !== "https://#" && u !== "http://#"; }
+        function normTitle(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+        function getItemLinks(item) {
+            if (Array.isArray(item.downloadLinks) && item.downloadLinks.length) return item.downloadLinks.map(l => ({ ...l }));
+            if (isUrlValid(item.downloadUrl)) return [{ url: item.downloadUrl, label: "Versi 1", addedAt: item.createdAt || null }];
+            return [];
+        }
+
         // ============================================================
         // 🔒 ADD ITEM - DI ATAS (ORDER TERTINGGI)
         // ============================================================
@@ -1806,6 +1818,47 @@
             if (extraImagesRaw) extraImages = extraImagesRaw.split(',').map(url => url.trim()).filter(url => url);
             extraImages = extraImages.concat(addExtraPicker.getValues());
             
+            const nowIso = new Date().toISOString();
+            
+            // 🔗 Cek nama pack + creator yang sama -> update item lama (id, rating, downloads, link shared tetap), link digabung
+            const existing = allItems.find(i => normTitle(i.title) === normTitle(title) && normTitle(i.creator) === normTitle(creator));
+            if (existing) {
+                const links = getItemLinks(existing);
+                if (isUrlValid(downloadUrl) && !links.some(l => l.url === downloadUrl)) {
+                    links.unshift({ url: downloadUrl, label: "Versi " + (links.length + 1), addedAt: nowIso });
+                }
+                const mergedData = {
+                    title: title,
+                    creator: creator || existing.creator || "",
+                    category: category,
+                    description: description,
+                    downloadUrl: links.length ? links[0].url : "#",
+                    downloadLinks: links,
+                    imageUrl: imageUrl || existing.imageUrl || DEFAULT_IMAGE,
+                    videoUrl: videoUrl,
+                    extraImages: extraImages,
+                    visible: isVisible,
+                    inUpdate: inUpdate,
+                    updatedAt: inUpdate ? nowIso : (existing.updatedAt || null)
+                };
+                try {
+                    await db.collection("items").doc(existing.id).update(mergedData);
+                    showToast("🔗 Pack dari creator yang sama sudah ada — konten diperbarui & link jadi " + links.length + " versi");
+                    notifySubscribers();
+                    document.getElementById("addItemForm").reset();
+                    addImagePicker.reset();
+                    addExtraPicker.reset();
+                    document.getElementById("itemVisible").checked = true;
+                    document.getElementById("itemInUpdate").checked = false;
+                    await loadItems();
+                    await loadStats();
+                } catch(e) {
+                    showToast("❌ Failed to merge item!", 'error');
+                    console.error(e);
+                }
+                return;
+            }
+            
             const maxOrder = allItems.reduce((max, i) => Math.max(max, (i.order || 0)), 0);
             
             const newItemData = {
@@ -1814,6 +1867,7 @@
                 category: category,
                 description: description,
                 downloadUrl: downloadUrl,
+                downloadLinks: isUrlValid(downloadUrl) ? [{ url: downloadUrl, label: "Versi 1", addedAt: nowIso }] : [],
                 imageUrl: imageUrl || DEFAULT_IMAGE,
                 videoUrl: videoUrl,
                 extraImages: extraImages,
@@ -1916,6 +1970,15 @@
                 updatedAt: inUpdate ? new Date().toISOString() : null
             };
             if (imageUrl) updatedData.imageUrl = imageUrl;
+            
+            // 🔗 Sinkronkan link utama (terbaru) dengan array downloadLinks
+            const curItem = allItems.find(i => i.id === id);
+            if (curItem && isUrlValid(downloadUrl)) {
+                const links = getItemLinks(curItem);
+                if (links.length) links[0] = { ...links[0], url: downloadUrl };
+                else links.push({ url: downloadUrl, label: "Versi 1", addedAt: new Date().toISOString() });
+                updatedData.downloadLinks = links;
+            }
             
             try {
                 await db.collection("items").doc(id).update(updatedData);
