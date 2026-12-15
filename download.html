@@ -11,8 +11,6 @@
 <link rel="shortcut icon" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7684426665177796"
-     crossorigin="anonymous"></script>
 <style>
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.68);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
@@ -158,10 +156,6 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 .titlebar{width:56px;height:4px;border-radius:4px;margin-top:.8rem;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(255,71,87,.5)}
 .cover-ph::after{content:"";position:absolute;inset:-16px;border-radius:38px;border:1px dashed rgba(255,255,255,.3);animation:spinSlow 20s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
-.adslot{display:none;width:100%;max-width:420px;margin:0 auto;padding:.7rem .4rem .9rem;text-align:center;border-radius:26px}
-.adslot.show{display:block;animation:rise .7s .05s both}
-.adlabel{display:block;margin-bottom:.45rem;font-size:.58rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.adbox{position:relative;z-index:3;min-height:50px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden;border-radius:12px}
 .getcard{width:100%;max-width:760px;margin:0 auto;padding:22px 20px 24px;animation:rise .7s .12s both}
 .sechead{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
 .secic{flex:none;width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.35)}
@@ -197,7 +191,6 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 .sd{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);transition:all .25s}
 .sd.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 10px rgba(255,71,87,.8)}
 @media (max-width:380px){.wrap{padding-left:14px;padding-right:14px}.getcard{padding:18px 14px 20px}}
-.adextra{position:relative;width:100%;max-width:420px;margin:12px auto;text-align:center}
 </style>
 </head>
 <body>
@@ -215,13 +208,8 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     <noscript><div class="glass err"><h1>JavaScript diperlukan</h1><p>Aktifkan JavaScript untuk membuka halaman unduhan ini.</p></div></noscript>
   </div>
 
-  <!-- Iklan banner: tepat di tengah antara info pack dan tombol unduh -->
-  <section class="adslot glass" id="adslot" aria-label="Advertisement">
-    <span class="adlabel" id="adLabel">Iklan</span>
-    <div class="adbox" id="adbox"></div>
-  </section>
-  <!-- Iklan tambahan: tampil di bawah banner -->
-  <div class="adextra"><iframe title="Advertisement" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" scrolling="no" style="border:0;width:100%;height:260px;display:block" srcdoc='<body style="margin:0"><script data-cfasync="false" src="https://abscloud.org/1/cc02b0148dcb7865c4f12b19e5461858"></script></body>'></iframe></div>
+  <!-- TEMPAT IKLAN SENDIRI (tengah, antara info pack dan tombol unduh) -->
+  <!-- TEMPAT IKLAN SENDIRI (bawah) -->
 
   <div id="app2"></div>
   <p class="foot" id="foot"></p>
@@ -241,7 +229,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     id: { dl:'Unduh', starting:'Memulai unduhan...', started:'Unduhan dimulai', pick:'Pilih file pack', size:'Ukuran', ver:'Versi', mc:'Minecraft', by:'oleh',
           local:'Diunduh langsung dari server FaizCraftMC.', trusted:'Sumber dikenal:', unknown:'Link menuju situs luar. Pastikan kamu percaya pada sumbernya:',
           how:'Cara pasang', s1:'Unduh file pack di atas.', s2:'Buka file .mcaddon / .mcpack / .mcworld. Minecraft akan mengimpornya otomatis.', s3:'Aktifkan pack di pengaturan dunia (Behavior Pack atau Resource Pack), lalu masuk ke dunia.',
-          getTitle:'Unduh', adLabel:'Iklan', spT:'Buka kunci unduhan', spD:'Klik tombol sponsor di bawah 5 kali. Setiap klik membuka link sponsor (iklan) di tab baru. Setelah 5 kali, tombol unduh terbuka.', spBtn:'Buka sponsor', spDone:'Terbuka', spOkT:'Unduhan terbuka', spOkD:'Terima kasih sudah mendukung! Silakan unduh pack-nya.', spThanks:'Terima kasih! Tombol unduh terbuka', locked:'Terkunci', needUnlock:'Klik tombol sponsor 5 kali dulu untuk membuka unduhan', nfiles:'file',
+          getTitle:'Unduh', spT:'Buka kunci unduhan', spD:'Klik tombol sponsor di bawah 5 kali. Setiap klik membuka link sponsor (iklan) di tab baru. Setelah 5 kali, tombol unduh terbuka.', spBtn:'Buka sponsor', spDone:'Terbuka', spOkT:'Unduhan terbuka', spOkD:'Terima kasih sudah mendukung! Silakan unduh pack-nya.', spThanks:'Terima kasih! Tombol unduh terbuka', locked:'Terkunci', needUnlock:'Klik tombol sponsor 5 kali dulu untuk membuka unduhan', nfiles:'file',
           diagBtn:'Diagnosa', failed:'Gagal mengunduh. Coba lagi.', saveHint:'Unduhan selesai. Jika file belum tersimpan, ketuk:', saveBtn:'Simpan', inapp:'Kamu membuka halaman ini dari dalam aplikasi (TikTok/Instagram/dll). Unduhan sering diblokir di sini. Jika gagal, buka link ini di Chrome atau Safari.', copyLinkBtn:'Salin link', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
           missingNote:'File pack belum ada di server. Admin: upload file ke folder files/ dengan nama persis:',
           denyT:'Pack tidak bisa dibuka', denyD:'Server menolak membaca data pack ini. Admin: periksa aturan Firestore (koleksi packs harus boleh dibaca publik), lalu coba lagi.', errT:'Link tidak valid', errD:'Halaman unduhan ini tidak punya data pack yang benar. Minta link baru ke admin, atau kembali ke beranda.',
@@ -250,7 +238,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     en: { dl:'Download', starting:'Starting download...', started:'Download started', pick:'Choose a pack file', size:'Size', ver:'Version', mc:'Minecraft', by:'by',
           local:'Downloaded directly from the FaizCraftMC server.', trusted:'Known source:', unknown:'This link goes to an outside site. Make sure you trust the source:',
           how:'How to install', s1:'Download the pack file above.', s2:'Open the .mcaddon / .mcpack / .mcworld file. Minecraft will import it automatically.', s3:'Enable the pack in the world settings (Behavior Pack or Resource Pack), then enter the world.',
-          getTitle:'Download', adLabel:'Advertisement', spT:'Unlock the download', spD:'Tap the sponsor button below 5 times. Each tap opens a sponsor link (ad) in a new tab. After 5 taps, the download button unlocks.', spBtn:'Open sponsor', spDone:'Unlocked', spOkT:'Download unlocked', spOkD:'Thanks for your support! You can download the pack now.', spThanks:'Thanks! Download unlocked', locked:'Locked', needUnlock:'Tap the sponsor button 5 times first to unlock the download', nfiles:'files',
+          getTitle:'Download', spT:'Unlock the download', spD:'Tap the sponsor button below 5 times. Each tap opens a sponsor link (ad) in a new tab. After 5 taps, the download button unlocks.', spBtn:'Open sponsor', spDone:'Unlocked', spOkT:'Download unlocked', spOkD:'Thanks for your support! You can download the pack now.', spThanks:'Thanks! Download unlocked', locked:'Locked', needUnlock:'Tap the sponsor button 5 times first to unlock the download', nfiles:'files',
           diagBtn:'Diagnose', failed:'Download failed. Please try again.', saveHint:'Download finished. If the file was not saved, tap:', saveBtn:'Save', inapp:'You are viewing this page inside an app (TikTok/Instagram/etc). Downloads are often blocked here. If it fails, open this link in Chrome or Safari.', copyLinkBtn:'Copy link', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
           missingNote:'The pack file is not on the server yet. Admin: upload the file to the files/ folder with this exact name:',
           denyT:'This pack cannot be opened', denyD:'The server refused to read this pack. Admin: check the Firestore rules (the packs collection must be publicly readable), then try again.', errT:'Invalid link', errD:'This download page has no valid pack data. Ask the admin for a new link, or go back home.',
@@ -515,28 +503,13 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
   /* ---------- DOM ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function icon(cls) { return el('i', 'fas ' + cls); }
-  var app = document.getElementById('app'), app2 = document.getElementById('app2'), adslot = document.getElementById('adslot');
-  // Iklan banner dijalankan di dalam iframe terpisah supaya skrip iklan tidak mengganggu tombol unduh.
-  var AD_SANDBOX = true;    // iklan hanya bisa pindah/buka tab kalau diklik pengunjung
-  var AD_HTML = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body>'
-    + '<scr' + 'ipt>atOptions = {\'key\' : \'68a7921eefd690e820781f2f084aff44\', \'format\' : \'iframe\', \'height\' : 50, \'width\' : 320, \'params\' : {}};</scr' + 'ipt>'
-    + '<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/68a7921eefd690e820781f2f084aff44"></scr' + 'ipt></body></html>';
-  var adLoaded = false;
-  function loadAd() {
-    if (adLoaded) return; adLoaded = true;
-    var f = document.createElement('iframe');
-    f.title = 'Advertisement'; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0');
-    if (AD_SANDBOX) f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
-    f.style.cssText = 'border:0;width:320px;height:50px;max-width:100%;background:transparent;display:block';
-    f.srcdoc = AD_HTML;
-    document.getElementById('adbox').appendChild(f);
-  }
+  var app = document.getElementById('app'), app2 = document.getElementById('app2');
   var saveRef = null;
   var SPONSOR_URL = 'https://araplhn.org/4/0d0752c125f42b101878da775a273611', SPONSOR_NEED = 5, sponsorCount = 0, unlocked = false, lockRefs = [], failRef = null, sponsorRef = null;
   try { sponsorCount = Math.min(SPONSOR_NEED, parseInt(sessionStorage.getItem('fc_sp') || '0', 10) || 0); unlocked = sponsorCount >= SPONSOR_NEED; } catch (e) {}
   function saveSp() { try { sessionStorage.setItem('fc_sp', String(sponsorCount)); } catch (e) {} }
   function clearAll() { lockRefs = []; failRef = null; sponsorRef = null; saveRef = null;
-    app.textContent = ''; app2.textContent = ''; document.getElementById('foot').textContent = ''; adslot.classList.remove('show'); }
+    app.textContent = ''; app2.textContent = ''; document.getElementById('foot').textContent = ''; }
   var toastT;
   function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2000); }
 
@@ -831,8 +804,6 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     body.appendChild(how);
 
     get.appendChild(body); app2.appendChild(get);
-    document.getElementById('adLabel').textContent = t.adLabel;
-    adslot.classList.add('show'); loadAd();
     document.getElementById('foot').textContent = 'FaizCraftMC Marketplace  \u00b7  ' + t.foot;
     document.title = data.n + ' - Download - FaizCraftMC';
     sheen();
