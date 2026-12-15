@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="author" content="FaizCraftMC">
-    <meta name="google-adsense-account" content="ca-pub-7684426665177796">
     <meta name="copyright" content="FaizCraftMC 2026">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
@@ -18,7 +17,7 @@
     <meta name="monetag" content="582a4d4a08d31c498419544b6d4848b3">
     <link rel="icon" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.png">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="/manifest.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -34,7 +33,7 @@
     <style>
         @font-face {
             font-family: 'DaFontMinecraft';
-            src: url('/Minecraft.ttf') format('truetype');
+            src: url('Minecraft.ttf') format('truetype');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -48,7 +47,7 @@
 
 <nav class="navbar">
     <div class="nav-container">
-        <div class="logo-icon"><img src="/icon1.png" alt="Logo"></div>
+        <div class="logo-icon"><img src="icon1.png" alt="Logo"></div>
         <div class="nav-brand"><span class="gradient-text nav-brand-title">FaizCraftMC</span><span class="subtitle-text nav-brand-sub">MARKETPLACE</span></div>
     </div>
 </nav>
@@ -134,12 +133,21 @@
             </div>
             
             <div class="settings-option">
-                <label><span><i class="fas fa-globe"></i> <span id="languageLabel">Language</span></span>
-                    <select id="languageSelectOption" class="lang-select">
-                        <option value="en">🇬🇧 English</option>
-                        <option value="id">🇮🇩 Indonesia</option>
-                    </select>
+                <label for="langBtn"><span><i class="fas fa-globe"></i> <span id="languageLabel">Language</span></span>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button type="button" id="langBtn" class="lang-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="flag flag-gb" id="langBtnFlag"></span><span id="langBtnText">English</span><i class="fas fa-chevron-down lang-caret"></i>
+                        </button>
+                        <div class="lang-menu" id="langMenu" role="listbox">
+                            <button type="button" class="lang-opt" role="option" data-lang="en"><span class="flag flag-gb"></span>English</button>
+                            <button type="button" class="lang-opt" role="option" data-lang="id"><span class="flag flag-id"></span>Indonesia</button>
+                        </div>
+                    </div>
                 </label>
+                <select id="languageSelectOption" class="lang-select" hidden>
+                    <option value="en">English</option>
+                    <option value="id">Indonesia</option>
+                </select>
             </div>
             <div class="settings-option">
                 <label for="notifToggle"><span><i class="fas fa-bell"></i> <span id="notifLabel">Update notifications</span></span>
@@ -899,8 +907,18 @@ function saveLanguagePreference() {
     localStorage.setItem("faizcraft_language", currentLanguage);
 }
 
+function syncLangUI() {
+    const isId = currentLanguage === "id";
+    const flag = document.getElementById("langBtnFlag");
+    const text = document.getElementById("langBtnText");
+    if (flag) flag.className = "flag " + (isId ? "flag-id" : "flag-gb");
+    if (text) text.textContent = isId ? "Indonesia" : "English";
+    document.querySelectorAll(".lang-opt").forEach(o => o.setAttribute("aria-selected", o.dataset.lang === currentLanguage ? "true" : "false"));
+}
+
 function applyLanguage() {
     const t = translations[currentLanguage];
+    syncLangUI();
     document.getElementById("navHomeText").innerText = t.navHome;
     document.getElementById("navSettingsText").innerText = t.navSettings;
     document.getElementById("heroDesc").innerText = t.heroDesc;
@@ -1749,6 +1767,30 @@ if (languageSelectOption) languageSelectOption.addEventListener("change", (e) =>
     saveLanguagePreference(); 
     applyLanguage(); 
 });
+
+(function () {
+    const dd = document.getElementById("langDropdown");
+    const btn = document.getElementById("langBtn");
+    const sel = document.getElementById("languageSelectOption");
+    if (!dd || !btn || !sel) return;
+    const box = dd.closest(".settings-option");
+    const setOpen = (open) => {
+        dd.classList.toggle("open", open);
+        if (box) box.classList.toggle("lang-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    btn.addEventListener("click", (e) => { e.preventDefault(); setOpen(!dd.classList.contains("open")); });
+    dd.querySelectorAll(".lang-opt").forEach(opt => opt.addEventListener("click", (e) => {
+        e.preventDefault();
+        sel.value = opt.dataset.lang;
+        sel.dispatchEvent(new Event("change"));
+        setOpen(false);
+        btn.focus();
+    }));
+    const lab = dd.closest("label");
+    document.addEventListener("click", (e) => { if (!lab || !lab.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+})();
 
 document.querySelectorAll('.nav-tab').forEach(btn => { 
     btn.addEventListener('click', () => { 
