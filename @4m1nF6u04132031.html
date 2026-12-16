@@ -801,6 +801,29 @@
                 
                 <hr style="margin: 1rem 0; border-color: rgba(255,255,255,0.05);">
                 
+                <!-- Pengumuman -->
+                <div class="section-title"><i class="fas fa-bullhorn"></i> Pengumuman</div>
+                <form id="announceForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Judul</label>
+                        <input type="text" id="annTitle" required maxlength="120" placeholder="Ex: Addon baru minggu ini!">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Pesan</label>
+                        <textarea id="annMessage" rows="4" required maxlength="2000" placeholder="Tulis pengumuman... (link https:// otomatis jadi bisa diklik)"></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="annPinned">
+                        <label for="annPinned">Sematkan di paling atas</label>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Pengumuman</button>
+                </form>
+                <div id="announceAdminList" class="admin-item-list" style="margin-top:1rem;">
+                    <div class="empty-state"><i class="fas fa-bullhorn"></i><p>Belum ada pengumuman</p></div>
+                </div>
+                
+                <hr style="margin: 1.5rem 0; border-color: rgba(255,255,255,0.05);">
+                
                 <!-- Add Item Form -->
                 <div class="section-title"><i class="fas fa-plus-circle"></i> Add New Item</div>
                 <form id="addItemForm">
@@ -1177,6 +1200,7 @@
             await loadStats();
             await loadMaintenanceStatus();
             await loadItems();
+            await loadAnnouncementsAdmin();
         }
         
         async function checkSession() {
@@ -1772,18 +1796,6 @@
             }
         }
         
-
-        // ============================================================
-        // 🔗 MULTI-LINK (nama pack sama -> link digabung, konten ikut yang terbaru)
-        // ============================================================
-        function isUrlValid(u) { return !!u && u !== "#" && u !== "https://#" && u !== "http://#"; }
-        function normTitle(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-        function getItemLinks(item) {
-            if (Array.isArray(item.downloadLinks) && item.downloadLinks.length) return item.downloadLinks.map(l => ({ ...l }));
-            if (isUrlValid(item.downloadUrl)) return [{ url: item.downloadUrl, label: "Versi 1", addedAt: item.createdAt || null }];
-            return [];
-        }
-
         // ============================================================
         // 🔒 ADD ITEM - DI ATAS (ORDER TERTINGGI)
         // ============================================================
@@ -1818,47 +1830,6 @@
             if (extraImagesRaw) extraImages = extraImagesRaw.split(',').map(url => url.trim()).filter(url => url);
             extraImages = extraImages.concat(addExtraPicker.getValues());
             
-            const nowIso = new Date().toISOString();
-            
-            // 🔗 Cek nama pack + creator yang sama -> update item lama (id, rating, downloads, link shared tetap), link digabung
-            const existing = allItems.find(i => normTitle(i.title) === normTitle(title) && normTitle(i.creator) === normTitle(creator));
-            if (existing) {
-                const links = getItemLinks(existing);
-                if (isUrlValid(downloadUrl) && !links.some(l => l.url === downloadUrl)) {
-                    links.unshift({ url: downloadUrl, label: "Versi " + (links.length + 1), addedAt: nowIso });
-                }
-                const mergedData = {
-                    title: title,
-                    creator: creator || existing.creator || "",
-                    category: category,
-                    description: description,
-                    downloadUrl: links.length ? links[0].url : "#",
-                    downloadLinks: links,
-                    imageUrl: imageUrl || existing.imageUrl || DEFAULT_IMAGE,
-                    videoUrl: videoUrl,
-                    extraImages: extraImages,
-                    visible: isVisible,
-                    inUpdate: inUpdate,
-                    updatedAt: inUpdate ? nowIso : (existing.updatedAt || null)
-                };
-                try {
-                    await db.collection("items").doc(existing.id).update(mergedData);
-                    showToast("🔗 Pack dari creator yang sama sudah ada — konten diperbarui & link jadi " + links.length + " versi");
-                    notifySubscribers();
-                    document.getElementById("addItemForm").reset();
-                    addImagePicker.reset();
-                    addExtraPicker.reset();
-                    document.getElementById("itemVisible").checked = true;
-                    document.getElementById("itemInUpdate").checked = false;
-                    await loadItems();
-                    await loadStats();
-                } catch(e) {
-                    showToast("❌ Failed to merge item!", 'error');
-                    console.error(e);
-                }
-                return;
-            }
-            
             const maxOrder = allItems.reduce((max, i) => Math.max(max, (i.order || 0)), 0);
             
             const newItemData = {
@@ -1867,7 +1838,6 @@
                 category: category,
                 description: description,
                 downloadUrl: downloadUrl,
-                downloadLinks: isUrlValid(downloadUrl) ? [{ url: downloadUrl, label: "Versi 1", addedAt: nowIso }] : [],
                 imageUrl: imageUrl || DEFAULT_IMAGE,
                 videoUrl: videoUrl,
                 extraImages: extraImages,
@@ -1971,15 +1941,6 @@
             };
             if (imageUrl) updatedData.imageUrl = imageUrl;
             
-            // 🔗 Sinkronkan link utama (terbaru) dengan array downloadLinks
-            const curItem = allItems.find(i => i.id === id);
-            if (curItem && isUrlValid(downloadUrl)) {
-                const links = getItemLinks(curItem);
-                if (links.length) links[0] = { ...links[0], url: downloadUrl };
-                else links.push({ url: downloadUrl, label: "Versi 1", addedAt: new Date().toISOString() });
-                updatedData.downloadLinks = links;
-            }
-            
             try {
                 await db.collection("items").doc(id).update(updatedData);
                 showToast("✅ Item updated successfully!");
@@ -1992,6 +1953,98 @@
                 console.error(e);
             }
         });
+        
+        // ============================================================
+        // 📢 PENGUMUMAN (koleksi "announcements" di Firestore)
+        // ============================================================
+        let adminAnnouncements = [];
+        
+        async function loadAnnouncementsAdmin() {
+            if (!db) return;
+            try {
+                const snap = await db.collection("announcements").get();
+                adminAnnouncements = [];
+                snap.forEach(doc => adminAnnouncements.push({ id: doc.id, ...doc.data() }));
+                adminAnnouncements.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+                renderAnnouncementsAdmin();
+            } catch (e) {
+                console.error(e);
+                showToast("❌ Gagal memuat pengumuman!", 'error');
+            }
+        }
+        
+        function renderAnnouncementsAdmin() {
+            const box = document.getElementById("announceAdminList");
+            if (!box) return;
+            if (!adminAnnouncements.length) {
+                box.innerHTML = `<div class="empty-state"><i class="fas fa-bullhorn"></i><p>Belum ada pengumuman</p></div>`;
+                return;
+            }
+            box.innerHTML = adminAnnouncements.map(a => {
+                const id = safeEscape(a.id);
+                const vis = a.visible !== false;
+                const pinned = !!a.pinned;
+                const date = a.createdAt ? new Date(a.createdAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+                const preview = String(a.message || "").slice(0, 90) + (String(a.message || "").length > 90 ? "..." : "");
+                return `<div class="admin-item">
+                    <div class="admin-item-content">
+                        <strong>📢 ${safeEscape(a.title)}</strong>
+                        ${pinned ? '<span class="pinned-badge">📌 PINNED</span>' : ''}
+                        ${!vis ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : `<span style="color:#2ed573; font-size:0.7rem;"><i class="fas fa-eye"></i> Public</span>`}
+                        <br><small>${safeEscape(date)} | ${safeEscape(preview)}</small>
+                    </div>
+                    <div class="admin-item-actions">
+                        <button class="${pinned ? 'unpin-btn' : 'pin-btn'}" onclick="toggleAnnouncePin('${id}', ${pinned})" title="${pinned ? 'Unpin' : 'Pin'}"><i class="fas fa-thumbtack" style="${pinned ? 'color:#ffa502;' : 'opacity:0.5;'}"></i></button>
+                        <button class="toggle-visibility-btn" onclick="toggleAnnounceVisible('${id}', ${vis})" title="Toggle Visibility"><i class="fas fa-${vis ? 'eye-slash' : 'eye'}"></i></button>
+                        <button class="delete-btn" onclick="deleteAnnouncement('${id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+        
+        document.getElementById("announceForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!db) { showToast("⚠️ Database belum siap!", 'error'); return; }
+            const title = document.getElementById("annTitle").value.trim();
+            const message = document.getElementById("annMessage").value.trim();
+            const pinned = document.getElementById("annPinned").checked;
+            if (!title || !message) { showToast("⚠️ Judul dan pesan wajib diisi!", 'error'); return; }
+            try {
+                await db.collection("announcements").doc(Date.now().toString()).set({
+                    title, message, pinned, visible: true, createdAt: new Date().toISOString()
+                });
+                showToast("✅ Pengumuman terkirim!");
+                document.getElementById("announceForm").reset();
+                await loadAnnouncementsAdmin();
+            } catch (err) {
+                showToast("❌ Gagal mengirim pengumuman!", 'error');
+                console.error(err);
+            }
+        });
+        
+        async function toggleAnnouncePin(id, current) {
+            try {
+                await db.collection("announcements").doc(id).update({ pinned: !current });
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal mengubah pin!", 'error'); console.error(e); }
+        }
+        
+        async function toggleAnnounceVisible(id, current) {
+            try {
+                await db.collection("announcements").doc(id).update({ visible: !current });
+                showToast(!current ? "✅ Pengumuman tampil" : "🔒 Pengumuman disembunyikan");
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal mengubah tampilan!", 'error'); console.error(e); }
+        }
+        
+        async function deleteAnnouncement(id) {
+            if (!confirm("Hapus pengumuman ini?")) return;
+            try {
+                await db.collection("announcements").doc(id).delete();
+                showToast("✅ Pengumuman dihapus!");
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal menghapus!", 'error'); console.error(e); }
+        }
         
         async function deleteItem(itemId) {
             if (!confirm("Delete this item?")) return;
