@@ -177,6 +177,17 @@
             background: rgba(255,71,87,0.9); color: #fff; cursor: pointer; font-size: 0.7rem; line-height: 1;
         }
         
+        /* ===== Gambar pengumuman ===== */
+        .img-remove-btn {
+            position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: none; border-radius: 50%;
+            background: rgba(255,71,87,0.92); color: #fff; cursor: pointer; font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .img-badge {
+            background: #00a8ff; color: #fff; font-size: 0.6rem; padding: 0.1rem 0.5rem;
+            border-radius: 30px; font-weight: 700; margin-left: 0.3rem;
+        }
+
         /* ===== Search ===== */
         .search-box { position: relative; margin-bottom: 0.8rem; }
         .search-box > i.fa-search {
@@ -811,6 +822,20 @@
                     <div class="form-group">
                         <label><i class="fas fa-align-left"></i> Pesan</label>
                         <textarea id="annMessage" rows="4" required maxlength="2000" placeholder="Tulis pengumuman... (link https:// otomatis jadi bisa diklik)"></textarea>
+                    </div>
+                    <div class="form-group" id="annImagePicker">
+                        <label><i class="fas fa-image"></i> Gambar (Opsional)</label>
+                        <div class="img-upload-box show">
+                            <input type="file" id="annImageFile" accept="image/*" hidden>
+                            <button type="button" class="img-pick-btn"><i class="fas fa-images"></i> Pilih dari Galeri</button>
+                            <span class="img-file-name">Belum ada gambar dipilih</span>
+                        </div>
+                        <div class="img-preview">
+                            <img alt="Preview">
+                            <button type="button" class="img-remove-btn" title="Hapus gambar"><i class="fas fa-times"></i></button>
+                            <div class="img-info"></div>
+                        </div>
+                        <p class="optional-hint">Otomatis dikompres. Di web, gambar tampil tapi tidak bisa di-download pengunjung.</p>
                     </div>
                     <div class="checkbox-group">
                         <input type="checkbox" id="annPinned">
@@ -1591,6 +1616,70 @@
             };
         }
         
+        // ---- Gambar pengumuman: 1 gambar, dipilih dari galeri ----
+        const MAX_ANN_SIDE = 1000;     // px sisi terpanjang
+        const MAX_ANN_BYTES = 300000;  // target ~300KB setelah kompres
+        const MAX_ANN_HARD = 600000;   // batas keras supaya dokumen Firestore (1 MB) aman
+        
+        function getImageSize(src) {
+            return new Promise((resolve, reject) => {
+                const im = new Image();
+                im.onload = () => resolve({ w: im.naturalWidth, h: im.naturalHeight });
+                im.onerror = () => reject(new Error('Gambar tidak valid'));
+                im.src = src;
+            });
+        }
+        
+        function createAnnounceImagePicker() {
+            const root = document.getElementById('annImagePicker');
+            const fileInput = document.getElementById('annImageFile');
+            const pickBtn = root.querySelector('.img-pick-btn');
+            const fileName = root.querySelector('.img-file-name');
+            const preview = root.querySelector('.img-preview');
+            const previewImg = preview.querySelector('img');
+            const info = preview.querySelector('.img-info');
+            const removeBtn = root.querySelector('.img-remove-btn');
+            const EMPTY = 'Belum ada gambar dipilih';
+            let data = '', w = 0, h = 0, busy = false, nameText = EMPTY;
+            
+            function render() {
+                fileName.textContent = nameText;
+                if (!data) { preview.classList.remove('show'); previewImg.removeAttribute('src'); info.textContent = ''; return; }
+                previewImg.src = data;
+                info.textContent = w + '×' + h + ' px (~' + Math.round(data.length * 0.75 / 1024) + ' KB)';
+                preview.classList.add('show');
+            }
+            function clear() { data = ''; w = 0; h = 0; nameText = EMPTY; render(); }
+            
+            pickBtn.addEventListener('click', () => fileInput.click());
+            removeBtn.addEventListener('click', clear);
+            fileInput.addEventListener('change', async () => {
+                const file = fileInput.files && fileInput.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) { showToast('⚠️ File harus berupa gambar!', 'error'); fileInput.value = ''; return; }
+                if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast('⚠️ Maksimal ' + MAX_UPLOAD_MB + ' MB!', 'error'); fileInput.value = ''; return; }
+                busy = true;
+                fileName.textContent = 'Memproses ' + file.name + '...';
+                try {
+                    const out = await compressImage(file, MAX_ANN_SIDE, MAX_ANN_BYTES, MAX_ANN_HARD);
+                    const size = await getImageSize(out);
+                    data = out; w = size.w; h = size.h; nameText = file.name;
+                } catch (err) {
+                    showToast('❌ ' + err.message, 'error');
+                } finally {
+                    busy = false;
+                    fileInput.value = '';
+                    render();
+                }
+            });
+            render();
+            return {
+                isBusy: () => busy,
+                getValue: () => data ? { data, w, h } : null,
+                reset: clear
+            };
+        }
+        
         function splitExtraImages(raw) {
             // pisahkan link (http) dan gambar upload (data:) dari data tersimpan
             const arr = Array.isArray(raw) ? raw : (raw ? String(raw).split(',') : []);
@@ -1600,12 +1689,13 @@
         }
         
         let addExtraPicker = null, editExtraPicker = null;
-        let addImagePicker = null, editImagePicker = null;
+        let addImagePicker = null, editImagePicker = null, annImagePicker = null;
         function initImagePickers() {
             addImagePicker = createImagePicker('addImagePicker', 'itemImage', 'itemImageFile');
             editImagePicker = createImagePicker('editImagePicker', 'editImageUrl', 'editImageFile');
             addExtraPicker = createExtraImagesPicker('addExtraPicker', 'itemExtraFiles');
             editExtraPicker = createExtraImagesPicker('editExtraPicker', 'editExtraFiles');
+            annImagePicker = createAnnounceImagePicker();
         }
         
         // ============================================================
@@ -1990,6 +2080,7 @@
                     <div class="admin-item-content">
                         <strong>📢 ${safeEscape(a.title)}</strong>
                         ${pinned ? '<span class="pinned-badge">📌 PINNED</span>' : ''}
+                        ${a.image ? '<span class="img-badge">🖼️ GAMBAR</span>' : ''}
                         ${!vis ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : `<span style="color:#2ed573; font-size:0.7rem;"><i class="fas fa-eye"></i> Public</span>`}
                         <br><small>${safeEscape(date)} | ${safeEscape(preview)}</small>
                     </div>
@@ -2009,12 +2100,15 @@
             const message = document.getElementById("annMessage").value.trim();
             const pinned = document.getElementById("annPinned").checked;
             if (!title || !message) { showToast("⚠️ Judul dan pesan wajib diisi!", 'error'); return; }
+            if (annImagePicker.isBusy()) { showToast("⏳ Gambar masih diproses, tunggu sebentar...", 'warning'); return; }
+            const img = annImagePicker.getValue();
+            const annData = { title, message, pinned, visible: true, createdAt: new Date().toISOString() };
+            if (img) { annData.image = img.data; annData.imageW = img.w; annData.imageH = img.h; }
             try {
-                await db.collection("announcements").doc(Date.now().toString()).set({
-                    title, message, pinned, visible: true, createdAt: new Date().toISOString()
-                });
+                await db.collection("announcements").doc(Date.now().toString()).set(annData);
                 showToast("✅ Pengumuman terkirim!");
                 document.getElementById("announceForm").reset();
+                annImagePicker.reset();
                 await loadAnnouncementsAdmin();
             } catch (err) {
                 showToast("❌ Gagal mengirim pengumuman!", 'error');
