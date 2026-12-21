@@ -1733,3 +1733,6 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
     .page-in-left, .page-in-right, .page-out-left, .page-out-right { animation-duration: 0.01s !important; animation-delay: 0s !important; }
     .bottom-nav::before { transition: none; }
 }
+
+/* ===== "IKUTI FAIZCRAFTMC" TAMPIL JUGA DI PENGUMUMAN & PENGATURAN ===== */
+#announcePage, #settingsPage { margin-bottom: 0; padding-bottom: 0.5rem; }
