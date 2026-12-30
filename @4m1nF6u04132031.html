@@ -395,6 +395,8 @@
             background: rgba(255,71,87,0.1);
             border: 1px solid rgba(255,71,87,0.3);
         }
+        .admin-item.no-link { border-left: 4px solid #ffa502; }
+        .no-link-badge { display: inline-block; background: #ffa502; color: #1a1a1a; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin: 0 4px; }
         .admin-item-content {
             flex: 1;
             min-width: 150px;
@@ -1752,14 +1754,17 @@
                 const visibility = item.visible !== false;
                 const icon = getCategoryIcon(item.category);
                 const isPinned = item.pinned || false;
+                const link = (item.downloadUrl || '').trim();
+                const noLink = !link || link === '#';
                 const pinnedBadge = isPinned ? '<span class="pinned-badge">📌 PINNED</span>' : '';
                 const creatorText = item.creator ? `by ${safeEscape(item.creator)}` : '';
                 const creatorBadge = item.creator ? `<span class="creator-badge">✍️ by ${safeEscape(item.creator)}</span>` : '';
                 
-                return `<div class="admin-item" data-id="${safeEscape(item.id)}" data-index="${idx}">
+                return `<div class="admin-item${noLink ? ' no-link' : ''}" data-id="${safeEscape(item.id)}" data-index="${idx}">
                     <div class="admin-item-content">
                         <strong>${icon} ${title}</strong>
                         ${pinnedBadge}
+                        ${noLink ? '<span class="no-link-badge"><i class="fas fa-unlink"></i> Belum ada link</span>' : ''}
                         ${creatorBadge}
                         ${isUpdateActive(item) ? '<span class="pinned-badge">🔄 UPDATE</span>' : ''}
                         ${!visibility ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : 
