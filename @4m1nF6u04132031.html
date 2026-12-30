@@ -1813,83 +1813,61 @@
         // 🔒 MOVE ITEM UP
         // ============================================================
         
-        async function moveItemUp(itemId) {
+        let movingItem = false;
+        
+        async function moveItem(itemId, step) {
             if (!db) {
                 showToast("⚠️ Database belum siap!", 'error');
                 return;
             }
-            try {
-                const item = allItems.find(i => i.id === itemId);
-                if (!item) return;
-                
-                const currentIndex = allItems.indexOf(item);
-                if (currentIndex <= 0) {
-                    showToast("⚠️ Item already at top!", 'warning');
-                    return;
-                }
-                
-                const aboveItem = allItems[currentIndex - 1];
-                
-                if (aboveItem.pinned && !item.pinned) {
-                    showToast("⚠️ Cannot move above pinned item!", 'warning');
-                    return;
-                }
-                
-                const tempOrder = item.order;
-                const aboveOrder = aboveItem.order;
-                
-                await db.collection("items").doc(itemId).update({ order: aboveOrder });
-                await db.collection("items").doc(aboveItem.id).update({ order: tempOrder });
-                
-                showToast(`⬆️ "${item.title}" moved up!`);
-                await loadItems();
-                
-            } catch(e) {
-                console.error("Failed to move up:", e);
-                showToast("Failed to move up!", 'error');
-            }
-        }
-        
-        // ============================================================
-        // 🔒 MOVE ITEM DOWN
-        // ============================================================
-        
-        async function moveItemDown(itemId) {
-            if (!db) {
-                showToast("⚠️ Database belum siap!", 'error');
+            if (movingItem) return; // cegah klik dobel saat masih menyimpan
+            const from = allItems.findIndex(i => i.id === itemId);
+            if (from === -1) return;
+            const to = from + step;
+            if (to < 0 || to >= allItems.length) {
+                showToast(step < 0 ? "⚠️ Pack sudah paling atas!" : "⚠️ Pack sudah paling bawah!", 'warning');
                 return;
             }
+            const item = allItems[from];
+            const other = allItems[to];
+            if (!!item.pinned !== !!other.pinned) {
+                showToast("⚠️ Pack yang di-pin selalu di atas. Unpin dulu untuk memindahkan.", 'warning');
+                return;
+            }
+            
+            movingItem = true;
+            const list = allItems.slice();
+            list[from] = other;
+            list[to] = item;
+            
             try {
-                const item = allItems.find(i => i.id === itemId);
-                if (!item) return;
-                
-                const currentIndex = allItems.indexOf(item);
-                if (currentIndex >= allItems.length - 1) {
-                    showToast("⚠️ Item already at bottom!", 'warning');
-                    return;
+                // Nomori ulang urutan (atas = angka terbesar) supaya nomor kembar/kosong ikut beres
+                const changes = list
+                    .map((it, i) => ({ it, order: list.length - i }))
+                    .filter(c => c.it.order !== c.order);
+                for (let i = 0; i < changes.length; i += 450) {
+                    const batch = db.batch();
+                    changes.slice(i, i + 450).forEach(c => batch.update(db.collection("items").doc(c.it.id), { order: c.order }));
+                    await batch.commit();
                 }
-                
-                const belowItem = allItems[currentIndex + 1];
-                
-                if (belowItem.pinned && !item.pinned) {
-                    showToast("⚠️ Cannot move below pinned item!", 'warning');
-                    return;
-                }
-                
-                const tempOrder = item.order;
-                const belowOrder = belowItem.order;
-                
-                await db.collection("items").doc(itemId).update({ order: belowOrder });
-                await db.collection("items").doc(belowItem.id).update({ order: tempOrder });
-                
-                showToast(`⬇️ "${item.title}" moved down!`);
-                await loadItems();
-                
+                changes.forEach(c => c.it.order = c.order);
+                allItems = list;
+                const box = document.getElementById("adminItemList");
+                const scroll = box.scrollTop;
+                renderAdminItems();
+                box.scrollTop = scroll;
+                showToast(`${step < 0 ? '⬆️' : '⬇️'} "${item.title}" ${step < 0 ? 'naik' : 'turun'}`);
             } catch(e) {
-                console.error("Failed to move down:", e);
-                showToast("Failed to move down!", 'error');
+                console.error("Failed to move item:", e);
+                showToast("Gagal memindahkan pack!", 'error');
+                await loadItems();
+            } finally {
+                movingItem = false;
             }
         }
+        
+        function moveItemUp(itemId) { return moveItem(itemId, -1); }
+        function moveItemDown(itemId) { return moveItem(itemId, 1); }
         
         // ============================================================
         // 🔒 ADD ITEM - DI ATAS (ORDER TERTINGGI)
