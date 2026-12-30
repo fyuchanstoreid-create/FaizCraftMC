@@ -1164,7 +1164,10 @@ function renderSections(items, t) {
     grid.querySelectorAll(".row-track").forEach(el => { if (saved[el.dataset.key]) el.scrollLeft = saved[el.dataset.key]; });
 }
 
+let itemsLoaded = false; // true setelah data pack selesai diambil
+
 function renderItems() {
+    if (!itemsLoaded) return; // biarkan "Loading marketplace..." tetap tampil
     let filtered = allItems.filter(i => { 
         const isVisible = i.visible !== false; 
         return (activeCategory === "all" || (activeCategory === "updated" ? isRecentlyUpdated(i) : i.category === activeCategory)) && 
@@ -1541,6 +1544,7 @@ async function startApp() {
 async function loadItems() {
     if (!db) { 
         allItems = []; 
+        itemsLoaded = true;
         renderCategories(); 
         renderItems(); 
         updateStats(); updateTopBanner(); 
@@ -1554,7 +1558,8 @@ async function loadItems() {
         
         checkAndNotifyNewItems(newItems);
         allItems = newItems; 
-    } catch(e) { allItems = []; }
+    } catch(e) { console.error(e); } // kalau gagal, pack yang sudah tampil tidak dihapus
+    itemsLoaded = true;
     renderCategories(); 
     renderItems(); 
     updateStats(); updateTopBanner(); 
