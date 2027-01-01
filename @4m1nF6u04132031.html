@@ -1342,10 +1342,10 @@
             if (!db) return;
             try {
                 const snap = await db.collection("items").get();
-                allItems = [];
-                snap.forEach(doc => allItems.push({ id: doc.id, ...doc.data() }));
-                const visibleItems = allItems.filter(i => i.visible !== false);
-                const totalDownloads = allItems.reduce((sum, i) => sum + (i.downloads || 0), 0);
+                const items = []; // jangan timpa allItems: urutannya dipakai tombol naik/turun
+                snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+                const visibleItems = items.filter(i => i.visible !== false);
+                const totalDownloads = items.reduce((sum, i) => sum + (i.downloads || 0), 0);
                 document.getElementById("totalItems").textContent = visibleItems.length;
                 document.getElementById("totalDownloads").textContent = totalDownloads.toLocaleString();
             } catch(e) { console.error(e); }
