@@ -11,7 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
+:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#f26d80;--acc2:#fbaab5;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -48,10 +48,10 @@ label{font-size:.7rem;font-weight:600;letter-spacing:.4px;color:var(--dim)}
 label em{color:var(--acc);font-style:normal}
 input,select,textarea{width:100%;padding:.72rem .9rem;border-radius:16px;color:#fff;font:500 .85rem 'Poppins',sans-serif;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);outline:none;transition:border-color .25s,background .25s}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,.35)}
-input:focus,select:focus,textarea:focus{border-color:rgba(255,71,87,.7);background:rgba(255,255,255,.1)}
+input:focus,select:focus,textarea:focus{border-color:rgba(242,109,128,.7);background:rgba(255,255,255,.1)}
 select option{background:#14091a;color:#fff}
 textarea{resize:vertical;min-height:84px;line-height:1.5}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff;text-decoration:none;font:700 .85rem 'Poppins',sans-serif;background:linear-gradient(135deg,rgba(255,71,87,.96),rgba(232,65,24,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.3);transition:transform .25s,box-shadow .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff;text-decoration:none;font:700 .85rem 'Poppins',sans-serif;background:linear-gradient(135deg,rgba(242,109,128,.96),rgba(238,95,116,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(242,109,128,.3);transition:transform .25s,box-shadow .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.55;pointer-events:none}
@@ -70,13 +70,13 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .src span{min-width:0;overflow-wrap:anywhere}
 .src b{color:#fff;font-weight:600}
 .hint{font-size:.68rem;line-height:1.4;color:var(--dim)}
-.del{flex:none;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,71,87,.18);color:#fff;cursor:pointer}
-.del:hover{background:rgba(255,71,87,.4)}
+.del{flex:none;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(242,109,128,.18);color:#fff;cursor:pointer}
+.del:hover{background:rgba(242,109,128,.4)}
 .empty{padding:1rem;text-align:center;font-size:.8rem;color:var(--dim);border:1px dashed rgba(255,255,255,.2);border-radius:18px}
 .prog{display:none;margin-top:1rem}
 .prog.show{display:block}
 .pbar{height:12px;border-radius:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);overflow:hidden}
-.pbar i{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(255,71,87,.6);transition:width .25s}
+.pbar i{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(242,109,128,.6);transition:width .25s}
 .ptxt{margin-top:.45rem;font-size:.74rem;color:var(--dim);display:flex;justify-content:space-between;gap:.5rem}
 .result{display:none}
 .result.show{display:block}
@@ -94,19 +94,19 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .vnote i{margin-top:.15rem}
 .vnote.ok,.vnote.bad,.vnote.wait{display:flex}
 .vnote.ok{color:#8ff0b3;background:rgba(46,213,115,.1);border-color:rgba(46,213,115,.3)}
-.vnote.bad{color:#ffb3ba;background:rgba(255,71,87,.12);border-color:rgba(255,71,87,.4)}
+.vnote.bad{color:#ffb3ba;background:rgba(242,109,128,.12);border-color:rgba(242,109,128,.4)}
 .vnote.wait{color:var(--dim);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
 .more{margin-top:1rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:.2rem .9rem .5rem}
 .more summary{cursor:pointer;padding:.6rem 0;font-size:.78rem;font-weight:600;color:var(--dim)}
-.err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;line-height:1.5;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
+.err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;line-height:1.5;color:#ffb3ba;background:rgba(242,109,128,.12);border:1px solid rgba(242,109,128,.4)}
 .err.show{display:block}
-.rules{display:none;margin-top:.9rem;padding:.9rem;border-radius:18px;background:rgba(255,165,2,.08);border:1px solid rgba(255,165,2,.35)}
+.rules{display:none;margin-top:.9rem;padding:.9rem;border-radius:18px;background:rgba(251,170,181,.08);border:1px solid rgba(251,170,181,.35)}
 .rules.show{display:block}
 .rules p{font-size:.76rem;line-height:1.55;color:#ffd47a;margin-bottom:.6rem}
 .rules textarea{font:500 .68rem/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:210px;white-space:pre}
 .hist{display:flex;flex-direction:column;gap:.6rem}
 .hitem{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
-.hicon{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,71,87,.4),rgba(142,92,255,.35));border:1px solid rgba(255,255,255,.2)}
+.hicon{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(242,109,128,.4),rgba(142,92,255,.35));border:1px solid rgba(255,255,255,.2)}
 .htxt{flex:1;min-width:0}
 .htxt b{display:block;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .htxt span{font-size:.66rem;color:var(--dim)}
@@ -169,7 +169,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       </div>
     </div>
     <p class="hint" style="margin-bottom:.7rem">File dari perangkat diupload otomatis ke server (maksimal <span id="maxMb">30</span> MB per file). Untuk file lebih besar, upload ke MediaFire/Drive lalu pakai tombol <b>Pakai link</b>.</p>
-    <p class="hint" id="detNote" role="status" style="margin-bottom:.7rem;color:#ffa502"></p>
+    <p class="hint" id="detNote" role="status" style="margin-bottom:.7rem;color:#fbaab5"></p>
     <input id="picker" type="file" multiple accept=".mcaddon,.mcpack,.mcworld,.mctemplate,.zip" hidden>
     <div class="rows" id="rows"></div>
 
